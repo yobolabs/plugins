@@ -93,6 +93,8 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
+- When a paid proof tap is cleared up to a credit cap, the rig reads the cost on the card before tapping. A card that shows no cost is not tapped: the missing cost is the finding.
+
 ## Fast Swap proof source
 
 For a Fast Swap proof, use a real dev ready-ad clip with a visible product, scaled to the target size. A synthetic test pattern may get no Just swap offer, so the proof cannot start.

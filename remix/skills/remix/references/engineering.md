@@ -40,6 +40,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - A `skipped` answer is logged as skipped, never as a woken or successful turn.
 - A wake's fact reaches the owner as `context.agentHandoff.fact`. The runtime lets a turn end with no text only from `context.tap.silentEnd`, so a `silentEnd` on a wake fact changes nothing. Before building on a new fact field, check the receiver reads it.
 - A recorded ask is not a shown ask. The web chat draws only delivered messages. Give a stored ask a post path (the owner posts it) or draw it on the stage page, and prove the buttons render on each surface the merchant uses.
+- A wake that a web action causes (a Needs-page pick, a pane tap) puts `surface: 'web'` on its fact, set by the server route, never from client input. Without it, agent-turn re-routes a remix wake of a run in a WhatsApp chat whose web was never seen (wa_owed) to WhatsApp, msg-api can answer `skipped`, and no owner turn runs.
+- A wake proof reads the wake's own status (`started`), and checks that no `remix_wake_web_unseen_to_whatsapp` line exists for its key. A "wake fired" log line alone proves nothing.
 
 ## Shipping and proving
 
@@ -49,6 +51,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
   wait_reason 'staff_retry' violated remix_run_steps_wait_ck; tsc passed, the staff retry threw on dev). Use the
   real union type (`satisfies RemixWaitReason`), and run a real-PG test on any new path that writes a row with a CHECK constraint.
 - **Run state is parsed with strict schemas** (`RemixProjectSchema` is `.strict()`). A new state field ships in the same commit as its schema entry and a test that writes the field and reads the run back. A read that returns null after a write is this bug: every later read of the row fails and the run breaks silently.
+- **A decision stored once per source carries a rule version** (crop, panel mark, any analysis keyed by file hash or copied from a template's donor row). A fix that changes the rule bumps the version, and the flow re-decides a stale row the next time it reads it, through the same decide path as a new row, with a log of old vs new. Never a backfill script. Why: the stored decision outlives the fix, and template runs keep the old answer.
+- A check that runs on the web host cannot re-run a worker-only decision (ffmpeg). It lets a stale stored decision through when the worker guard re-checks before any money moves.
 - **Tests use the real data shape.** A fixture with an invented field passes while prod reads a field that does not
   exist (2026-11-06: `storyboard.jobUuid` vs the real `storyboard.ref.jobUuid` made every set-check tap silent). Back
   every reader change with a free read-only replay of real runs (old view vs new view, 0 diffs).
@@ -760,6 +764,7 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 ## Tracing a stuck run
 
 - Vercel runtime logs are read per deployment: `vercel logs -d <deployment id>` with a time window. Without the deployment id the command filters to the current git branch. Each row's logs array holds every console line of that request. Get the id from the inspect command for the environment's domain.
+- To see what a web request did on dev: `vercel logs <deployment-id> --no-branch --since <N>m --query <event word> --json` from the yobo checkout. Retention is short: read it within the hour of the rig step, and copy the lines you cite into the results file.
 - Before tracing one run, check that the step has ever succeeded: count its jobs by status on prod and dev. Zero ever means a code path bug, not a merchant case.
 - A press on a still-open ask reuses its first receipt. Any start or refusal keyed on that receipt is the same key on every retry; the platform dedupes the line and the press looks silent. Key on the press instead.
 
