@@ -263,6 +263,7 @@ listings; do not try to reuse or reassign one.
   environment. Nothing fails at save time — it fails at spawn. Verify uuids
   against the target with `cadra tool find` / `cadra skill find` before applying
   to a new environment.
+- After a promote, a lock-vs-lock diff of toolDescriptions contentHash also changes for untouched tools (description metadata is re-frozen). Before refusing a cut, compare each changed tool's head tool_version with the live release's pinned version; equal = metadata only. The release pin diff (EXCEPT ALL both ways) is the real check.
 
 ## Role tool text is frozen in the role lock
 
