@@ -170,6 +170,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
   real size, no other brand, no garbled faces/text), spend stays inside the day's budget. No paid third-party vendor
   (music libraries etc.) without the owner naming one. Ask the owner only for what the CLAUDE.md money/customer/delete rules name.
 - **Fetching an ad link through the paid Apify account is a standing decision.** Any downloadable ad link (Instagram, TikTok, YouTube, Facebook, Threads, any source Apify supports) falls back to Apify when our own fetch fails, before the merchant sees a failure. Nobody asks the owner about that spend. (Staff template fills on the house org still use free reads only.)
+  - Pinterest fetch tool: actor easyapi~pinterest-video-downloader, body {links:[url]}; video = result.medias[i].url where type 'video' (mp4). Do not use actors that return only HLS (.m3u8): the remix fetch needs an mp4 file.
 - **No paid render without a cleared budget** (pictures, draft clips, finals all bill the platform key, dev too).
   When the owner has given a budget for the day, the ledger owner (the remix lead) clears each run inside it and logs it in
   the day's paid-budget ledger; never ask the owner again per run. A small paid DEV proof inside the standing dev budget runs without an ask; name the cost (pictures/seconds) in the proof line; prod spend, customer sends and above-budget still ask. Prove with unit tests and
