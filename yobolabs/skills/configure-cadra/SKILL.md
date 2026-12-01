@@ -66,6 +66,7 @@ gate-log row, so writes from scripts or the app UI are caught too. Standard the 
 The guard also denies a release that adds words banned from merchant-facing text. Cut with `deploy:false`, then move the pointer: a cut that deploys in one call is refused for checked agents.
 
 Pinned-release cut, diff, deploy-pointer, spent-id handling, the ~5 min config cache and how to prove a turn: `references/prod-releases.md`. Spent id: ask the lead for a new one, never `AGENT_GATE_OVERRIDE`.
+- A change with several writes (new tool row, key mint, release cut, pointer move) runs as ONE script under `AGENT_GATE=<id>` (`AGENT_GATE=<id> bash <script>`), read-back and key shred inside it. Separate commands would each spend the id.
 
 **The agents lead owns Cadra/Yobo agents:** improving and optimizing agents is the lead's
 work. Message the lead for: (a) a review — a plan before you build an agent change, or the §2 request for a
@@ -508,6 +509,7 @@ Full guide: https://claude.ai/artifact/LWA8vL3QmKaKLcL3koFEfB (repo: `_context/c
 - **A team's lead needs a release cut after the team has its member rows.** A team root run loads the lead's deployed release; when that release does not pin the team, the run fails with `RELEASE_TEAM_NOT_PINNED`. A cut pins only teams where the agent has a `team_members` row with `is_lead`; creating a team with `leadAgentUuid` alone does not write that row. Order: create the team, set `memberAgentUuids` to include the lead (`teams.update`), cut and deploy a new release of the lead, then read back `snapshot.harness.teams`. Redeploying an already-deployed agent cuts nothing.
 - **A UI-minted dev API key is org-admin.** It has no scope picker, and it cannot read prompts (`prompt:read` missing, prompt reads return 403). Revoke it on the API Keys page when the read job ends.
 - **A deployed agent is listed only in workspaces the viewer can reach.** An agent in another user's personal workspace stays out of a member's agent list even when deployed; move it to the org's default workspace (`agents.moveToWorkspace`) to share it. tRPC `agents.deploy` cuts a pinned release when release pins are on; `agents.undeploy` sets visibility draft and status DRAFT, so an undo that must keep ACTIVE also calls `agents.update {status:'ACTIVE'}`.
+  - Before a scripted config write with an org API key, check the agent's workspace type. A personal workspace is invisible to a userless key even when the agent is deployed; ask the owner to move it to the org default workspace (Agent > Settings > Workspace). Deploying does not help.
 
 ## Errors
 
