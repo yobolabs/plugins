@@ -91,6 +91,9 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 
 - A dev proof rig never switches the org of a shared dev account. The current org is stored per user, so every session on that account moves. Use a business that account already acts for, or a dedicated rig account; if a switch is unavoidable, record the previous org and restore it before the rig ends.
 
+- When only one dev login is available, run every proof on it as ONE rig, steps in order. The login has one Main Chat and one current org, so parallel rigs post into each other's chat and one rig's org switch breaks the other's proof.
+- Read each log line by the turn's executionId or conversation, never by time alone: shared dev and prod logs interleave other orgs' turns in the same second.
+
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
 - When a paid proof tap is cleared up to a credit cap, the rig reads the cost on the card before tapping. A card that shows no cost is not tapped: the missing cost is the finding.
