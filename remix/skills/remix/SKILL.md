@@ -97,6 +97,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
 - When a paid proof tap is cleared up to a credit cap, the rig reads the cost on the card before tapping. A card that shows no cost is not tapped: the missing cost is the finding.
+- A "card never reached the chat" finding is re-read at least 10 minutes after the ask (delivery row and chat) before it is carded; a late card is a latency finding, not a missing one.
 
 ## Fast Swap proof source
 

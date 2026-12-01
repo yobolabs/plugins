@@ -21,6 +21,7 @@ The prod-watch session tracks every real prod remix run. The detail (stall, staf
 15. **Test orgs and fictional-contact runs are not merchants.** Leave them out of every count.
 
 A Stop hook enforces rule 2 for sessions named `*prodwatch*` (chief-of-staff `hooks/prodwatch-stop-guard.py`). It blocks a stop whose last message asks the owner whether to forward or send.
+- Sweep msg-api `messages.metadata->'dropped'` reasons for remix kinds (remix_needs, review_storyboards, review_videos) daily. A rising count of any reason means merchants are missing a card: check whether the drop was intended (her own turn) or a wake answer, and card the gap.
 
 ## Prod watch traps
 
