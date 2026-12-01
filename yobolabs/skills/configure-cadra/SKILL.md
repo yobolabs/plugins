@@ -579,7 +579,9 @@ Source and target in the same org share every object, so a promote between them 
 
 ## Browser write scripts
 
-A browser-run write script larger than about 2 KB: pass it as `eval --script "$(cat <file>)"` with the gate variable on the same command, and treat the write as done only when the returned JSON shows the guard checks passed.
+Run a browser write script with the gate variable on the same command, and treat the write as done only when the returned JSON shows the guard checks passed.
+- cmux browser eval fails above about 5.5 KB ("Socket closed before reply"; nothing runs), and a gated command still spends its id. Keep every gated eval under 5 KB: first an ungated eval stages the payload in the page (window.__x = '<base64>'), then the gated eval reads window.__x, checks its length, and writes. Read the DB after any eval error before asking for a new id.
+- A readback inside the gated script (cut text == approved text) must fail closed: if the read route errors, do not move the pointer; read the release text from the DB, then ask the lead for the move id.
 
 ## Dev writes on the no-net-growth agents
 
