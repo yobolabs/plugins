@@ -26,6 +26,10 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 ## Gate id traps (agent-gate-guard)
 
 - One id = one change. It is **spent only by the deploy/promote write**, not by earlier edits.
+  - Each command that carries a deploy or promote signal spends its id: a role re-promote (`promoteGolden`), a golden
+    set, a pointer move, a body with `deploy: true`. A release that re-promotes roles and then moves the pointer needs
+    one id per such command: ask the lead for all of them in one request, with the same footprint row. Text edits
+    with no promote or deploy reuse the id.
 - **Spent id: ask the lead for a new id.** Never use `AGENT_GATE_OVERRIDE`; the architect logs an override as a
   deviation.
 - The guard treats any `GET` whose path contains `/releases` as a config write: it needs the gate tag in the
