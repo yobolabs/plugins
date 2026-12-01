@@ -63,6 +63,8 @@ the deploy-pointer (`action: rollback`) needs no id. A daily audit matches every
 gate-log row, so writes from scripts or the app UI are caught too. Standard the review checks:
 `cadra:agents` -> `references/agent-structure-best-practices.md`.
 
+The guard also denies a release that adds words banned from merchant-facing text. Cut with `deploy:false`, then move the pointer: a cut that deploys in one call is refused for checked agents.
+
 Pinned-release cut, diff, deploy-pointer, spent-id handling, the ~5 min config cache and how to prove a turn: `references/prod-releases.md`. Spent id: ask the lead for a new one, never `AGENT_GATE_OVERRIDE`.
 
 **The agents lead owns Cadra/Yobo agents:** improving and optimizing agents is the lead's
