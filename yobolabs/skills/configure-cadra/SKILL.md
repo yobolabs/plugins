@@ -178,6 +178,7 @@ Rules:
 - **Dev test keys (agents lead decision):** minted only through the CadraOS API Keys page (the key-create route in cadra-web `src/server/api/root.ts`, `apiKeysRouterConfig`, hashed and audited). Never by direct DB write. The worker mints from its own cmux browser login, with the smallest role that has the verbs it needs. It revokes the key on the same page when the step ends. The key name carries the worker, the purpose and the date. No scripted mint route exists; revisit only if a scripted mint is needed three times, which then needs its own card.
   **Check the host exactly:** `location.host === 'app-dev.cadraos.com'`, never a prefix or `startsWith` (a prefix check minted a Yobo dev key on `app-dev.yobolabs.ai`). Revoke a stray key on that app's API Keys page (audit trail), never by DB.
 - **Keys are full org admin.** The Cadra API Keys page offers no smaller role, so a minted key can do everything in its org. Mint, use and revoke it in one step.
+  - After revoking a scripted dev key, read api_keys.revoked_at for its id from the DB before reporting done; a revoke in a finally block can fail silently. Put the revoke in the main path and read it back.
 - A 401 `INVALID_API_KEY` on a key copied from the dialog usually means the copied text is not the secret: check that the sha256 of the copied value equals the stored key hash before anything else.
 Keys are **org-scoped** — every call only sees and edits that key's organization.
 The key inherits its **role's** permission set, so pick a role that has the verbs
