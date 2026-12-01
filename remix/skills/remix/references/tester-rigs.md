@@ -40,3 +40,7 @@ Before a dev remix proof, count the proof org's open runs. Run proofs in an org 
 ## WebKit pane and entry links
 
 Web login for a WhatsApp test phone's own org: mint a dev chat-entry link through the msg-api caller route. A cmux WKWebView pane does not keep the entry session, so prove it in Chromium.
+
+## Web rig: held hero ask and the button path
+
+- Web rig, held hero ask: the buttons are in the remix pane (chat card → "Open What we need" → chip). The button path draws storyboards in the worker with no Storyboard role run; a role-speed proof needs owner handoff turns (or a local replay), not gallery runs.
