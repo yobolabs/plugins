@@ -20,7 +20,24 @@ No one needs keys: the MCP is authenticated through OAuth, and users work in the
 Check: ask Claude to search the Remix knowledge base for "how remix works"; it should cite `HOW-REMIX-WORKS.md`.
 Sign-in refused or no results → your Cadra account is not in the org that owns it: ask the owner (one line).
 Claude Code in a terminal (rare): `claude mcp add -s user --transport http --client-id cadra-claude-code
---callback-port 33418 remix-context <the URL above>`, then `/mcp` → Authenticate. Never paste a key anywhere.
+--callback-port 33418 remix-context <the URL above>`, then `/mcp` → Authenticate. Never paste a key into a chat.
+
+**Many Claude Code sessions on one Mac (optional).** All sessions share one sign-in, and when several refresh it at the
+same moment the sign-in is cancelled for every session. One or two sessions never hit this. With more, use a personal
+key instead of the sign-in:
+
+1. In Cadra: Settings → Security → **Personal keys** → create one. It lasts 90 days: make a new one before it expires.
+2. Save it in a file only you can read: `mkdir -p ~/.config/claude-kb && chmod 700 ~/.config/claude-kb`, put the key
+   in `~/.config/claude-kb/key` with an editor, then `chmod 600 ~/.config/claude-kb/key`.
+3. Create `~/.config/claude-kb/headers.sh` (then `chmod 700` it):
+   ```sh
+   #!/bin/sh
+   printf '{"Authorization":"Bearer %s"}\n' "$(cat "$HOME/.config/claude-kb/key")"
+   ```
+4. Replace the server: `claude mcp remove remix-context -s user`, then
+   `claude mcp add-json -s user remix-context '{"type":"http","url":"<the URL above>","headersHelper":"'"$HOME"'/.config/claude-kb/headers.sh"}'`.
+
+Check: `claude mcp list` shows `remix-context … ✔ Connected`.
 
 **Auto KB push (hook).** `hooks/remix-kb-push.mjs` runs on every prompt: on remix work (keyword in the prompt, or
 `remix` in the cwd) it queries the Remix KB REST route and adds the top 3 docs to context as "Remix KB (auto, read
