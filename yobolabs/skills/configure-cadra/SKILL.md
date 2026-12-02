@@ -98,6 +98,8 @@ For an agent on the no-net-growth list, the gate-log row carries `footprint: bef
 
 ## Compare an agent between two environments (`cadra agent diff`, read-only)
 
+- Before calling a brief or format regression new, diff the prod agent's served release against its dev twin. A feature can ship its yobo half (runner task text that names a section or tool) while its Cadra half (agent template and skill) stays on dev; the model then improvises or drops that section.
+
 Use it before a promote, to gate a release ("does dev run what local proved?"), or to find drift. It writes nothing.
 
 ```bash
@@ -110,7 +112,7 @@ cadra agent diff --help                                 # usage and the full lis
 - **Same env vars as promote:** `CADRA_<ENV>_API_URL` + `CADRA_<ENV>_BUILDER_API_KEY` per side; `agents:read`, plus `prompt:read` for the AI functions.
 - **Release:** `@<releaseId>` per side. Omitted = the deploy pointer, which only works where `GET /agents/{id}` returns it; otherwise the CLI stops and asks for `@<releaseId>`.
 - **One row per object:** agent, channel profile, harness, role lock, the role's prompt versions, skill, each skill file (manifest sha), tool, and AI function (golden version: content, system prompt, variables, output schema, model, params). AI functions compared: every key a bundle names, every `remix_*`, and any `--function KEY`. Prompt text, system prompt, model and params need a key with `prompt:read`; a UI-minted key lacks it, so the CLI compares the public descriptor (title, description, output kind, parameters, output schema), warns what was not compared and exits 2 when nothing else differs.
-- **Mapping:** same uuid, then the twin map, then exact name. Hash = sha256 of the canonical JSON after ignored fields (ids, org ids, credential/provider/connector ids, timestamps, version counters) are removed; the list is in `--help`.
+- **Mapping:** same uuid, then the twin map, then exact name. A twin can exist with no twin-map row: look up the same uuid on the target first, and never promote a second copy before that check. Hash = sha256 of the canonical JSON after ignored fields (ids, org ids, credential/provider/connector ids, timestamps, version counters) are removed; the list is in `--help`.
 - **Hosts:** a consistent env pair (dev `app-dev.yobolabs.ai` on side A, prod `app.yobolabs.ai` on side B; a local `127.0.0.1:<port>` and the dev host) is learned from the mapped objects (same field, same path after the host, majority both ways, at least 2 values) or given with `--host a=b`, and reads as one host when comparing. It is listed at the top (`env hosts: ...`). **A host in the wrong env is a difference, not noise:** a prod value holding the dev host, a dev value holding the prod host, a value whose host is not its pair's host, or a loopback host on a side that is not local is row status `wrong-env-host` (exit 1) with the field path and the stored value. Printed values are always the stored ones.
 - A `differs` row with no `--fields` names only the object. Read the diff before calling two sides "the same".
 
@@ -478,6 +480,8 @@ Tool rows are **per-org** and agent uuids differ per environment. A definition
 exported from dev carries a dev uuid; applying it to prod points the task at an
 agent that does not exist there. Re-resolve `agent_uuid` per environment, and
 run the three checks above against **that** origin.
+
+- Harness values that name a host (`numbers.guard.shareableUrlPrefixes`) are per environment too: a dev agent gets the dev app host, a prod agent the prod host. A prod host on a dev agent is a wrong-env value.
 
 ## Link a board to Notion or Jira (Cadra MCP)
 

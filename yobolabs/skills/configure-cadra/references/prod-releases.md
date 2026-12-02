@@ -80,6 +80,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
   "deploy": true, "expectedFromId": <live> }` and check the diff shows only that pin. Name the never-deployed probe
   release in the lock row.
 - **`harnesses.update` returns a version number, not the `harness_versions` id a pin needs.** Read the new id from the DB, then cut with it. It is two gated steps (update, then cut): ask the lead for both ids up front.
+  - When update and cut run in one gated eval, use `max(harness_versions.id) + 1` read just before it, and read the release pin (harness id and numbers) from the DB before the gated pointer move.
 - **A tool-row PUT never reaches a pinned agent, including tools its spawned roles use.** The PUT mints a new
   `tool_versions` row; the deployed release keeps its pins (rows with `source='spawn'` and a `viaRoleLockId` for
   role tools). Proofs after a PUT alone run the OLD tool bytes (waiting out the config cache does not help). One
