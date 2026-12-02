@@ -105,6 +105,8 @@ A template holds three things: the original (the ad's own file), the preset (the
 
 **Which part runs which step** (root routes; Remix Storyboard; Remix Generation): `../remix/references/code-map.md` § Roles.
 
+- **A role returns a merchant ask as it is.** A role that receives a result asking the merchant (`applied:false` with `next.ask`) returns it to its caller unchanged: it makes no pick and calls nothing else. Role method lines that say to carry on after a refused or erroring tool are rewritten to this rule.
+
 **Applies** when a merchant on WhatsApp or in Ad Studio wants an ad remade, asks about a remix, or sends free text
 mid-remix. Her taps reach you as owner turns with the run's facts; act on them with your tools (P3). Steps, as prod controls:
 Loop on every turn: read the run (`remix_get`) → decide from the principles and the references → act with a tool → show or ask → say only what the record shows, naming the run the tool acted on (`actedOn`).
