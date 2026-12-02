@@ -32,7 +32,7 @@ Write to the user in plain words. No code, no ids unless they ask, no internal n
 ## Make a ready ad
 
 1. **Pick the ad.** It must be an Instagram reel or post link and 30 s or shorter. A file with no Instagram post, an
-   Ad Library cut or a brand-site video cannot become a ready ad: say so and ask for the Instagram post. A plan that keeps 100% of the ad (no remade part) or splits into many sub-second picture parts is not a ready-ad candidate (no product slot, or fragmented).
+   Ad Library cut or a brand-site video cannot become a ready ad: say so and ask for the Instagram post. The post must be a single public reel, not a carousel and not age- or region-restricted: it is the picture the merchant sees in WhatsApp. A staff house run reads only social links (Instagram, TikTok, Facebook, YouTube, Threads, Pinterest) or a direct https .mp4; a Google Drive share link fails `bad_link`. A plan that keeps 100% of the ad (no remade part) or splits into many sub-second picture parts is not a ready-ad candidate (no product slot, or fragmented).
 2. **Run it in the Remix Lab** with `?ad=<Instagram link>`, the full remix, with a sample product. Follow the `remix`
    skill's lab steps. This is a small paid run: say the number of pictures and video seconds before you press Make.
 3. **Look at the result** (frame strip, as in `lab.md` step 7): product real and right size, kept parts free of the old
