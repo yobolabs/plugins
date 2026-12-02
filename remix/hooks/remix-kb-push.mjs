@@ -91,6 +91,7 @@ async function main() {
   try { input = JSON.parse(await readStdin() || '{}'); } catch { return done('bad_input'); }
   const prompt = String(input.prompt || '').trim();
   if (!prompt) return done('empty');
+  if (prompt.startsWith('\u27e6CK\u27e7')) return done('ck'); // a check-in / keep-warm ping adds nothing
   if (!isRemix(prompt, input.cwd)) return done('skip');
 
   const q = prompt.slice(0, QUERY_MAX_CHARS);
