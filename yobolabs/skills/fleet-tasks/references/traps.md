@@ -235,3 +235,7 @@ Cadra brief tool tagged `read` (not `generative`), or free orgs stay blocked. Tr
 `is_active` definition exists (scanner `definitions:0` = none) → run `status_reason`
 (`payment-required`, `data-gate-empty`) → gateway message status for the wamid → the tap execution's
 `metadata.entitlement.refusals` in Cadra. Test on a paid or `is_admin_override` org.
+
+- **A run skipped as `tool-results-missing` is usually a restart, not a bad prompt.** A service restart mid-run leaves a tool call with no result, and the fabrication gate skips the run (`skipped_unreliable`) even with zero tool failures. Check `toolFailureCount` and the restart time before editing the task text; re-run after the deploy window.
+- **A new opening label on a skill's output block is added to `SKILL_BLOCK_LABELS`** (`morning-brief-artifact.ts`) in the same change, with a test that a brief opening with that label passes validity. Otherwise the validity gate drops the whole brief as not brief-shaped.
+- **A scheduled brief is live only after its real run.** Run a no-send preview on prod against the exact task text on the deployed build, get the item-by-item check passed, then confirm the real scheduled run went out. Code review does not replace the preview; a blocker it finds goes back into the release train before the deadline.
