@@ -86,6 +86,7 @@ For an agent on the no-net-growth list, the gate-log row carries `footprint: bef
   applies them: undo file before, read-back after, dev first, then prod under your task's approval rules and
   the gate above. Route them through the release captain only when they ship bundled with code or system
   changes in the same release.
+- **Speed and cache contract on every agent write.** Before saving an agent, role, skill or tool change, check: root instructions within the agent's size budget (an index of skills, detail in skill references); tool text within budget, rarely used tools deferred; one model and one provider key for the whole chat path (root, roles, fallback); no preview models; nothing that rewrites earlier conversation text. Report each check as a fact in the write result; show a breach to the owner with the measured value, never save it silently.
 - **Before touching a live prod agent:**
   1. Add a root `STATE.md` DEPLOY-LOCK row `cadra · prod agent <id>`. One session per agent at a time.
   2. Save the current version/pin and an undo file.
