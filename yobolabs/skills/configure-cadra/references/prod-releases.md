@@ -17,7 +17,8 @@ link) changes the working copy only; nothing live moves until a release is cut a
 4. **Foreign drafts**: the working copy may carry someone else's unreleased edits. Hold them out of your cut with
    `pinOverrides`; read the **last DEPLOY-LOCK row** for the held pins and its NEXT CUT FROM base, and write the
    new row when you finish.
-5. A rollback is the same pointer call with `action:"rollback"` and needs no gate id.
+5. **Diff the working copy against the deployed release before a working-copy cut** (tools, persona mode, code mode). A working copy with no agent tools drops every pinned tool. Persona mode and code mode are release content: change them by a cut, never by the row alone.
+6. A rollback is the same pointer call with `action:"rollback"` and needs no gate id.
 
 Agent REST routes take the **uuid**. The numeric id that `list` prints returns `422 "Invalid uuid"`.
 
