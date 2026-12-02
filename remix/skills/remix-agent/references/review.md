@@ -85,7 +85,7 @@ invented person through: check for repeats explicitly.)
 
 | Check | Fails when |
 |---|---|
-| scenes = measured shots | a scene has no shot, or two shots share one scene |
+| one scene per clip (a clip = one continuous shot between hard cuts; a template run splits at the ready ad's own cuts) | a clip has no storyboard sheet of its own, or one sheet stands for several clips |
 | beats map to audio | a beat sits outside its scene; scene windows leave gaps/overlaps; total != audio length |
 | every scene has its picture/clip | missing or failed storyboard |
 | dialogue across scenes (one LLM pass over ALL lines in order) | contradiction, repeat, speaker change without reason, line longer than its window |
