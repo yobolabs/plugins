@@ -165,6 +165,8 @@ Testing the gate guard with a real approved, unused gate id on the live hook mar
 
 `harnesses.update` merges the policy keys you send (unset removes). `on_new_message` and `continue_step` are locked and refuse any write, so never resend a whole stored policy. Send only the changed keys, then read the new `harness_versions` row, because the update returns no version id.
 
+To change one harness number on a served release, compare the harness head with the version the served release pins. If they differ, write the head as the served numbers plus the one change, cut from the served release with `pinOverrides` to that new version, move the pointer, then write the head back to its previous numbers so another lane's draft stays. `harnesses.update` does not return the new version id: read `harness_versions` for it before the cut, outside the gated command.
+
 ## Removing or swapping a skill
 
 A cut from a version can add a skill but not remove one; a skill pin with `versionId` null is refused. To remove or swap a skill, set the agent's own working-copy skill links (per agent; other agents keep theirs), then cut from `working_copy` with `pinOverrides` holding every other pin at its live version.
