@@ -93,6 +93,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 
 - When only one dev login is available, run every proof on it as ONE rig, steps in order. The login has one Main Chat and one current org, so parallel rigs post into each other's chat and one rig's org switch breaks the other's proof.
 - Read each log line by the turn's executionId or conversation, never by time alone: shared dev and prod logs interleave other orgs' turns in the same second.
+- An ad-path proof (remix_start, discover_ad_sources, the static offer) runs in an org past onboarding: an org still in onboarding answers with setup steps and never calls those tools. Check the org's onboarding state before the first proof turn.
 
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
