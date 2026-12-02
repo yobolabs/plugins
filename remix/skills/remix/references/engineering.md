@@ -36,6 +36,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - Remix code never writes a merchant-facing sentence. A fixed line can land in a language the merchant did not choose, promise work that has not started, or leave the merchant with no next step.
 - To tell the merchant something, code wakes the owner through `requestAgentTurn` with: a neutral task line (`turnText`), the facts, and the `next` step and `options` when the merchant has a choice. The owner writes the words.
 - Cards (pictures and buttons) stay yobo's. There is one general owner rule for every kind: no per-kind persona line and no new fixed merchant sentence. Route any new one through a wake.
+- A video-ready wake goes to the business that owns the chat, never to the same user's web business. A finished run that was never delivered is opened on web, not re-sent.
 - Every wake path carries a non-empty `turnText`, including beside-open and pending-request wakes. msg-api skips a wake without one (`owner_text_missing`).
 - A `skipped` answer is logged as skipped, never as a woken or successful turn.
 - A wake's fact reaches the owner as `context.agentHandoff.fact`. The runtime lets a turn end with no text only from `context.tap.silentEnd`, so a `silentEnd` on a wake fact changes nothing. Before building on a new fact field, check the receiver reads it.
