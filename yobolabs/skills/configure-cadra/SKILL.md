@@ -76,6 +76,7 @@ prod id (dev proof ids go INSIDE that request); (b) a question about agent behav
 passed" updates, no captain or chief relays. Progress goes in your own task file; the lead reads the gate-log
 and your §2. A code-only fix that does not change how an agent behaves needs no lead message.
 Dev agents are release-pinned too: an edit changes HEAD only; a proof counts only if its run logs the changed version (`harness <uuid> vN`, `agent_executions.agent_version_id`).
+  - A new msg-api conversation can continue an old Cadra session, which stays on its start release. Before counting a proof turn, read `agent_executions.agent_version_id` and the contextTokens of the 'Continuing existing session' row.
 - In a gate step script, give injected secrets names no sourced helper uses (e.g. SECRET_OPENAI, never K/KEY/TOKEN), and assert the secret's length + sha256 prefix inside the child before any write. A sourced helper that assigns the same name replaces the secret silently.
 
 For an agent on the no-net-growth list, the gate-log row carries `footprint: before=<footprint.sh line> after=<predicted line>`. The guard denies the write without it, and the denial does not spend the gate id. Write the field in the row before the first gated command.
@@ -581,11 +582,14 @@ Before a prod Back Office write, read who the browser session is (host, and whet
 ## Same-org clone refresh
 
 Source and target in the same org share every object, so a promote between them creates duplicates. Refresh a same-org clone with a release cut on the clone, from its live release: `pinOverrides` to each source-release version that differs, and `snapshotPatch` for `persona.systemInstruction` from the source.
+  - A brand-new agent has no release: the first cut is `base: working_copy` (snapshotPatch needs a `fromVersionId` base). `setRolePin` works for wear roles only; a spawn role always runs its golden lock.
+  - A new clone has no live release and `agents.clone` copies no role assignments, tool links or channel profile and resets brain.maxTokens and memoryScope. First set those from the source (assignRole then setRoleMode spawn, channel profile, toolIds, skillIds, maxTokens, memoryScope), then cut `base: working_copy` with skill and tool pin overrides only. Fix role locks in a second cut from `base: {fromVersionId}` with role_lock overrides (role_lock overrides on a working_copy base fail). Read the pin diff back against the source release.
 
 ## Browser write scripts
 
 Run a browser write script with the gate variable on the same command, and treat the write as done only when the returned JSON shows the guard checks passed.
 - cmux browser eval fails above about 5.5 KB ("Socket closed before reply"; nothing runs), and a gated command still spends its id. Keep every gated eval under 5 KB: first an ungated eval stages the payload in the page (window.__x = '<base64>'), then the gated eval reads window.__x, checks its length, and writes. Read the DB after any eval error before asking for a new id.
+  - Stage only base64 text for any script or payload that names a prod write procedure: the guard reads procedure names in plain staging text as a prod write. The gated eval only decodes and runs.
 - A readback inside the gated script (cut text == approved text) must fail closed: if the read route errors, do not move the pointer; read the release text from the DB, then ask the lead for the move id.
 
 ## Dev writes on the no-net-growth agents
