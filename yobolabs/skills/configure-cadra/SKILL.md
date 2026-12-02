@@ -180,6 +180,7 @@ Rules:
   **Check the host exactly:** `location.host === 'app-dev.cadraos.com'`, never a prefix or `startsWith` (a prefix check minted a Yobo dev key on `app-dev.yobolabs.ai`). Revoke a stray key on that app's API Keys page (audit trail), never by DB.
 - **Keys are full org admin.** The Cadra API Keys page offers no smaller role, so a minted key can do everything in its org. Mint, use and revoke it in one step.
   - After revoking a scripted dev key, read api_keys.revoked_at for its id from the DB before reporting done; a revoke in a finally block can fail silently. Put the revoke in the main path and read it back.
+  - Mint a temporary API key from a signed-in session in the same org the key will act for. Check that the revoke path is reachable from that session before minting. A session in another org cannot revoke the key.
 - A 401 `INVALID_API_KEY` on a key copied from the dialog usually means the copied text is not the secret: check that the sha256 of the copied value equals the stored key hash before anything else.
 Keys are **org-scoped** — every call only sees and edits that key's organization.
 The key inherits its **role's** permission set, so pick a role that has the verbs
