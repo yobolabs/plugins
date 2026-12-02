@@ -75,6 +75,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - **`RELEASE_MOVED: deployed release moved (x != y)`** on a cut = another lane deployed after you read the live id
   (sometimes with no DEPLOY-LOCK row). Read `GET …/releases/<old>/diff/<new>`, then cut again **from the current live
   release** with only your override; never roll their release back. Report it to the agents lead.
+  - At the pointer move: check the new cut's diff is your pin only, move with `expectedFromId` = the new live id, and name the never-deployed first cut on the lock row. A harness numbers change is built on the served harness version's numbers, never on the head: heads carry other lanes' parked drafts.
 - **A tool PUT does not return the new tool version id.** Read it with a probe cut from the working copy (no `base`,
   `deploy:false`): the response pins show the tool's head `versionId`. Then cut
   `{ "base": { "fromVersionId": <live> }, "pinOverrides": [{ "kind": "tool", "subjectId": <tool id>, "versionId": <head> }],

@@ -583,6 +583,7 @@ Prod Yobo agent writes: open the cmux login profile that is a member of the agen
 
 Before a prod Back Office write, read who the browser session is (host, and whether it is a personal account rather than the agent account) in the same eval as the write; never write through a personal session. Use the fixed agent account (its login profile, or its REST route) after checking it has Back Office admin. A flag row whose absence already means the default needs no write: prove ON by a prod row of the guarded path and note "row not needed (default on)".
 - Before any agent config write through a session or key shared with other lanes, switch to the target org (`userOrg.switchOrg`), read back the active org, then write, and name the org on the DEPLOY-LOCK row. A 404 "Agent not found" for an agent that exists means the session is on another org, not a missing agent.
+- Harness writes (`harnesses.update`) need a system user on every env (`assertSystemUser`); the agent account on each env holds Super User. A session token minted before a role grant shows only the old roles: run `userOrg.switchOrg` and `POST /api/auth/session {data:{currentOrgId}}` once to refresh it, then read `session.user.roles` before the write.
 
 ## Same-org clone refresh
 
