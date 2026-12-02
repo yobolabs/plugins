@@ -172,6 +172,7 @@ Rules:
 - A session tRPC write from a shared cmux browser profile checks `location.host` and the server org in the SAME eval as the write; the profile's org can change between two of your calls. Never switch the org without restoring it: record the org before, switch, write, switch back, and log both times.
 - The server org is the DB `users.current_org_id`, not the session's `currentOrgId`. Check the DB value before a session write: a write in the wrong org can silently no-op. `userOrg.switchOrg` changes the org for every session on that login, so switch, write and switch back in one eval, and read the DB value back after.
   - Yobo app sessions differ: their tRPC runs in the JWT currentOrgId, so `userOrg.switchOrg` alone does not move an org-scoped write there. Switch through the app's org switcher (JWT update) or use a session whose JWT org is the target, and read the target object (id and org) in the same eval as the write; stop if it is not the target org's.
+  - Some Cadra writes also take the org from the session token (credentials, keys): after `userOrg.switchOrg`, refresh the session (POST `/api/auth/session` with `{csrfToken, data:{}}`), then GET it and check `user.currentOrgId` is the target org before the write. Until then such a write lands in the old org even though `users.current_org_id` shows the new one. A Connect sign-in resets `current_org_id` to the account's home org.
 
 ## Setup
 
