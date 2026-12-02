@@ -113,8 +113,8 @@ Second by second, never one frame per scene: 1 fps strip, source over result; ag
 ## The QA reviewer (one AI reviewer next to the original ad)
 
 One Cadra AI function (`remix_qa_review`) checks the storyboards, each made part and the final joined video **next to
-the original ad's own frames**, so a fault the original also shows passes. Switch: yobo config
-`ads_gen.remix_qa_function_key` (`''` = off, the old checks run). Order of fixes: free first (re-trim at the join,
+the original ad's own frames**, so a fault the original also shows passes. The reviewer is the AI function named by yobo config
+`ads_gen.remix_qa_function_key` (a value, not an on/off switch; never blank it to turn QA off). Order of fixes: free first (re-trim at the join,
 redraw a storyboard), then ONE paid re-render of a part per approved go (our cost; the cap has a `LIMITS.md` row),
 then hold the video and ask the merchant ONE question with [Remake it] / [Keep it]. A fixed video reaches the chat with
 exactly one plain fix line, never a list of checks.
@@ -135,7 +135,7 @@ Rules that cost a prod incident to learn:
 - **A replay proof must include the consumer's read.** Replaying a gate inside the worker proves the reviewer; it does
   not prove slides parses and applies the result. Before calling a QA change proven, run the produced result through
   slides' own `RemixJobResultSchema` and `applyRemixJob`, or watch one real run reach the chat.
-- **Turn the switch off first when the chat goes quiet.** `''` restores the old checks at once; fix, prove, then on again.
+- **When the chat goes quiet, roll back the release, never a switch.** The captain's undo (the previous deploy) restores the old checks; fix, prove on one real run, ship through the train. Why: a switch left off makes dev and prod drift.
 
 ## Sheets are never picked by the merchant
 

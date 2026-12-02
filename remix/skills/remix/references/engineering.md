@@ -290,15 +290,9 @@ Facts from the 2026-11-06 recovery (investor org 4115):
 Never a human takeover reply for a pipeline failure. Harm if not: the merchant sees silence, then a person
 apologising, instead of a product that works.
 
-## The yobo start switch waits for the yobo-path bundle (2026-11-06)
+## The yobo path is the only remix start path
 
-`ads_gen.remix_owner_at_start = yobo` is ON for dev (global) and, since 2026-11-06 13:13Z, ON for prod too (global row,
-system_config 23867; yobo main 0037ded3f carried the bundle). The rule stays for any future rollback or new env:
-**do NOT copy it by switch parity** until these yobo-path fixes are on prod main, checked by content:
-analyze start after a native source read (build-49, the 'reading' stall), part record at part start (7b505f735),
-retry consumes its ask without re-billing parts (115607fe4 + d51b44674 + c89791249), join startKey
-`<pressRunId>:main`. Harm if not: every new prod remix waits at 'reading' forever, or re-bills parts, or never
-joins. This is the one named exception to switch parity, and it ends when the bundle ships.
+The yobo path is the only remix start path on dev and prod. `ads_gen.remix_owner_at_start` is a leftover switch on the CAD-1252 delete list (prod value becomes the code). Never add a new start switch; a rollback is a release rollback.
 
 ## Ready ads (approved templates): stock and quality
 
@@ -420,14 +414,12 @@ The first yobo run past storyboard approval hit six gaps in a row. Each rule bel
   (`sheet-photo-bind.ts`), consumes it as the `retry:sheet` press, and wakes the run.
 - **Every key a part start puts on its input outside the go params must be listed in the job's run-key list** (`jobs.ts` RUN_KEYS). Otherwise the paid go check reads it as a changed parameter and refuses the start as changed since approval. Check this for any new input key on the part-start body.
 
-## Switches a remix prod release must carry (2026-11-06)
+## Settings a remix prod release must carry
 
-Check each one on prod by name before calling a remix release done (switch parity):
+Check each one on prod by name before calling a remix release done:
 - yobo `SLIDES_API_URL` + `SLIDES_API_KEY` (slides PROD key): the one Ad Library adapter reads slides with them.
   Missing → every staff read fails "That ad could not be read." (log `remix_adlib_read_failed …unset`).
 - yobo `REMIX_HOUSE_ORG_ID` = the prod YoboLabs org (<org-id> on prod; 1 on dev). Prod org 1 is a merchant.
-- `ads_gen.remix_owner_at_start`: global `yobo` on dev and prod (prod since 2026-11-06). The bundle check above applies
-  before setting it on any env. The owner is read uncached at each remix_start, and a run keeps the owner it started with.
 
 
 ## Storyboard plan rules and proof traps (2026-11-06, m-remix-build-54)
@@ -594,7 +586,7 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 
 - Every paid video part passes the storyboard gate before it starts. Each remade scene needs an approved storyboard of that exact picture and a passed AI set review.
 - The one exception is a fast swap the merchant chose (the just-swap-product tap, which carries the needs-swap ask). The run's mode never grants it.
-- A ready-ad or card template start goes through the full storyboard path, behind its feature switch.
+- A ready-ad or card template start goes through the full storyboard path.
 - A set check that cannot start never counts as a pass.
 - Lead check before any template or card data or rule change: confirm the universal, free-first template still reaches new merchants.
 
@@ -637,7 +629,7 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 - The Homebrew aws CLI is broken on the Mac (`_cffi_backend`). Use `@aws-sdk/client-s3` through `createRequire('<yobo-repo>/package.json')` under `secret-run`.
 - `secret-run ENVF=file:<path>` puts the whole file into `$ENVF`; it does not export the variables. Parse the file in the child process.
 - Payment tools (`remix_payment_options`, `remix_checkout`) work only inside a live WhatsApp turn. A direct call cannot prove them. Never put them in a cut without that proof.
-- Dev test credits are unlimited through the dev-only `ads_gen.credits_unlimited` switch (dev seed script). Never set it on prod.
+- Dev test credits are unlimited through the dev-only `ads_gen.credits_unlimited` switch (dev seed script). Never set it on prod. It is a dev-only test setting on the CAD-1252 review list, the one intended dev/prod difference until that list rules.
 - Local loop: saving a tsx-watch worker file restarts it and kills in-flight renders (BullMQ marks them completed). Check that no run is in `rendering` or `queued` before saving.
 - Local loop: `next dev` under memory pressure gets SIGKILLed by the system guardian. Use a built `next start` with the rebuild script.
 - Local loop: Cadra image URLs must be https on a public host (cadra-api `stored-url.ts`, cadra-web `attachments-s3.ts`). yobo's download refuses http.
