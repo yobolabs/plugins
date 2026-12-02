@@ -576,6 +576,7 @@ meaningless until descriptions pass (a role with no when-to-use never overlaps).
 ## Release guard and tool copies
 
 - A release refused with `footprint_grew` keeps the guard on. In the same cut, drop text whose fact a tool result already serves (check the live result first), then cut again. An exception id is only for growth with no such offset.
+  - The footprint guard checks root size (si) and net served chars separately: a cut whose root grows is refused as si_growth even when net served chars fall. Shrinking a skill description or tool text does not offset root growth; trim the root itself to at most the deployed release's si, or ask the owner for the exception.
 - Before removing an app-side copy of a tool's description or parameter schema, diff it against the live Cadra tool row (requestBody/schema and text). Port anything the app copy has that the row lacks into the row first (function into requestBody, how-to into the role's reference doc), then delete the app copy. Cadra's requestBody is a whitelist: a parameter only the app copy names never reaches the tool.
 
 ## Prod agent writes through the org profile
@@ -599,9 +600,13 @@ Run a browser write script with the gate variable on the same command, and treat
   - Stage only base64 text for any script or payload that names a prod write procedure: the guard reads procedure names in plain staging text as a prod write. The gated eval only decodes and runs.
 - A readback inside the gated script (cut text == approved text) must fail closed: if the read route errors, do not move the pointer; read the release text from the DB, then ask the lead for the move id.
 
+- A role_lock pinOverride takes the numeric agent_role_locks.id; listGoldenLocks and getPromotionStatus return only uuid and lockId. Promote first in its own gated step and read the id from the DB by lock uuid, or ask the agents lead for one id per step; never plan promote + cut in one command.
+
 ## Dev writes on the no-net-growth agents
 
 Dev writes to an agent on the no-net-growth list (443, 362) need a root footprint line in the command: `FOOTPRINT='footprint: before=<line> after=<line>' <command>`, both lines from the footprint script.
+
+- The FOOTPRINT after-line is measured, not predicted: tooltext = description + agentInstructions + definition.schema of native tools; args under endpoints[].requestBody count 0. Compute the new tool_version's value with that formula (read-only) before the gated command.
 
 ## Gate guard reads the local gate log
 
