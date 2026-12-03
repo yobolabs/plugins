@@ -68,6 +68,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 ## Final QA
 
 - The audio check runs `ffmpeg -hide_banner -i <export> -af volumedetect -vn -f null -` at info level (never `-v error`, which hides the result); not silent = mean_volume above -60 dB.
+- An overlay added after the join (her logo, a badge, a caption) never covers our own mark. When she names only "the corner", use a corner the mark does not occupy and keep captions out of the mark's box.
 - The join lays our own mark in its one ffmpeg pass, so no unmarked file exists. The final QA grabs its frames with the mark's box covered and gets one fact line naming the box. Our own mark is never a finding and never offered as a change, on the draft or the final join.
 
 ## A generated part that covers several ad shots
