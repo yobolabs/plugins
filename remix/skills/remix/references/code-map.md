@@ -129,6 +129,7 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
   `plan-pass.ts`) → plan ask (`plan-repost.ts` `postPlanAsk`) → the go press → storyboards. A step missing from
   `brief-start.ts` `defaultBriefDeps.ported` refuses with `<step>:input_not_ported`. Before P148-1.17 no yobo run ever
   got past brief (0 of 12 dev runs had `beats`): check `remix_runs.state->project->beats` before trusting a "stuck" run.
+  - Brief before beats has two gates. `briefRewriteState` covers the §8 rewrite and returns skip for a kept brief (a script run). The product-sheet refresh (`ensureProductBrief`, `productEvidenceSig` against the approved sheet) still runs for such a run. A step that starts the plan beats asks the product-brief port first and holds the beats while a refresh is out (log `remix_beats_wait_brief`, reason `product_brief`); otherwise the beats run on the old brief and run again after the refresh.
 - **A key-deduped start returns the SAME applied job.** `startRemixJob` with an unchanged start key hands back the job
   that already landed, so `started:false` can mean "current", not "nothing to do". Check `jobs.applied` to tell them
   apart (the brief rewrite re-asked forever because only `pending` was checked).
