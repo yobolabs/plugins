@@ -66,6 +66,7 @@ must get the same transform as the plate.
 - **Remotion** for every graphic and composite (house stack: `content-creation:remotion-overlays` — animate only
   with `useCurrentFrame` + `interpolate`/`spring`; props carry brand colours and copy; transparent ProRes 4444).
 - **FFmpeg** for grades, blurs, keying, scaling and the final mux.
+  - A long filter graph lives in a file and is passed with `-/filter_complex <file>` (ffmpeg 7+; `-filter_complex_script` no longer exists).
 - **Proven components** live in `content-creation:remotion-overlays` → `src/effects/` (`WordCaptions`, `PromptBar`,
   `GradeSliderReveal`, `TextBehindSubject`, `MagazineCover`, `matte.tsx`). Proof entries `src/effects/root-proof1.tsx`
   and `root-proof2.tsx` show the wiring: `npx remotion render src/effects/root-proof1.tsx <id> out.mp4 --public-dir <media dir> --props=<json>`.
