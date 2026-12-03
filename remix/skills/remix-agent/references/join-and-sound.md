@@ -54,6 +54,8 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 
 ## Sound and cuts 
 
+- An edit request that names clips ("clip 2", "the third shot") counts the shots she sees: measure the export's hard cuts (scene detect on the exported file) and number the shots between them. Slot edges in the plan or the card's expected cuts include held stills split into several slots, so they do not match what she calls a clip.
+
 - "Anytime we use the audio from the ad, the edit MUST match."
 - With the ad's own audio, every cut sits on the source cut frame (`analysis.hardCuts`), frame-exact. The original editor already cut to that audio.
 - Never move cuts to a computed beat grid. Beat snapping is only for a new track, from beats found by Cadra and stored in the template.
