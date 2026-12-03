@@ -54,6 +54,8 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 
 ## Prod cut: from the sealed live release only
 
+- A skill change in a gated cut: `files.put` (expectedCurrentVersion = applied version), then `skills.update` (baseVersion = the version files.put returned), then pin the skill_versions row id. Both writes return version numbers only: read max(skill_versions.id) just before the gated script, pin max+1 / max+2, and read the rows back (skill, version, template hash) before the pointer move. A NULL files_manifest on the new version means files unchanged since the last manifest. `skills.update` builds on the applied version, not a 'suggested' head row: check the new template hash equals the pinned one.
+
 - **Never cut prod from `base: "working_copy"`.** A prod working copy can drift far from its releases. A working-copy cut ships that drift and also sweeps newer tool versions into the release.
 - Cut from the live release: `base: {fromVersionId: <live>}` with `expectedFromId: <live>`. Hold every other pin at its live version with `pinOverrides`.
 - Change the prompt with `snapshotPatch: {persona: {systemInstruction}}`. It is allowed only with a `fromVersionId` base. Every base pin is kept, and the working copy is never read or written. The agent's working copy then keeps the old text, and the next working-copy cut reverts the change: follow every such release write with a sync of the working copy (its own gate id).
