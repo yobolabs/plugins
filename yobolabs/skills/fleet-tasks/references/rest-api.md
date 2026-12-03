@@ -148,6 +148,14 @@ Change the audience between 2 and 4 and step 4 answers:
 `reason` is one of `missing` · `expired` · `audience-changed` · `bad-signature` · `malformed` ·
 `no-secret`. They need different fixes, which is why they are not one 403.
 
+### Editing an existing definition
+
+Send the full current definition (`GET /definitions/{id}`) with its `id` plus the changed fields: an upsert of an existing task without `id` answers 500 `internal` and writes nothing. Read it back after.
+
+### Resending one merchant's brief as a once task
+
+Copy the definition, then before activation `POST /definitions/{newId}/enrolments` with the original task's per-merchant destination (from `GET /definitions/{origId}/enrolments`): recipients are per task id. Require preflight `destination: pass`; `destination: warn` means the run will skip with `skipped_no_destination`.
+
 ### Rolling back
 
 Instant, needs no token, never refused:
