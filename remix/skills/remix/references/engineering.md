@@ -48,6 +48,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 ## Shipping and proving
 
 - A change that deletes remix imports lowers the import-boundary counts: run `npx tsx src/extensions/remix/__tests__/import-boundaries.lower.ts` and commit the baseline in the same change (never raise it by hand). A rebase conflict in `import-boundaries.baseline.json`: take develop's file, run lower.ts again, commit.
+  - The ratchet counts each dynamic `import()` site. Reach a module already imported in the file through one helper per module (`const svc = () => import('<module>')`) instead of a new `import()` line; use a static import when the module is in the same home and has no load-time side effects.
+- Code that needs a ready ad's shot measure reads it through `templateMeasureFromOf` (teardown-finish.ts): the pinned re-read, else the reading its runs copy (`donorBlueprintOf`), else its own `config.cuts` on the template media frame grid (`configMeasureOf`). Most ready ads have no live reading, so a pinned-only read skips them. Never build pieces on a millisecond grid: a run splits only more than one frame from an edge. Spans in `config.plan.dropped` (the creator end card) are never run scenes and need no per-piece work.
 - **"On prod" is checked by content, never by git ancestry.** Grep the changed line on `main`. A release can hold code
   out while its commits stay ancestors (2026-11-06: slides typed-product fix was "on main" by history, absent by content).
 - **No `as never` on a ledger, state or wait-reason value.** The cast hides a value the DB CHECK refuses (2026-11-06:
