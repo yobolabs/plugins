@@ -50,6 +50,8 @@ Every change to a **prod** Cadra agent's config needs an approved review id from
 before it is written: root prompt, intent, model, harness / run rules, a role (content, belt, promote),
 a skill (template, reference, link), a tool row, or a deploy-pointer promote. Dev needs no id.
 
+- A harness change on a gated agent is three gated commands: write (harnesses.update), cut (pinOverrides harness → the new harness_versions.id), move. The update response and harnesses.get carry only the version number, never the row id: read it with a read-only select (harness_id + version) between the write and the cut, and ask the lead for a cut id and a move id up front.
+
 1. Prove on dev first (N >= 3 real channel runs, execution ids).
 2. Send ONE `agent-review:` request to the agents lead (`m-agents-lead-N`, check the chief-of-staff LEADS file; was m-agent-architect) (SendMessage) in the format of
    `_context/cadra/_specs/p152-agent-architecture/3-review-gate.md` §2: agent + live base release,
