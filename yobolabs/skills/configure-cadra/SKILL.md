@@ -85,6 +85,7 @@ For an agent on the no-net-growth list, the gate-log row carries `footprint: bef
 
 ## Agent config is applied by you, not the release captain
 
+- A new task kind whose instructions live in a skill reference gets ONE trigger line in the agent's root instruction ("A task that starts with <MARKER> …: activate skill <name> and follow references/<file>.md"), placed before any root rule that could answer that task first. Skills load just-in-time: without the trigger the agent never opens the reference. Prove it on dev by the run log showing activate_skill and a read of that file.
 - Agent config changes (roles, skills, tool rows, agent settings, prompts) are not a deploy. Your own session
   applies them: undo file before, read-back after, dev first, then prod under your task's approval rules and
   the gate above. Route them through the release captain only when they ship bundled with code or system
