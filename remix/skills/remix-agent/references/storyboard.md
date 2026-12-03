@@ -12,9 +12,7 @@ image-to-video with the start picture as `image_url` and the end picture as `end
 shots uses Seedance reference-to-video: ordered `image_urls` (start picture first, end picture last), bound by @ tags
 in the prompt. Reference-to-video takes no first/last frame field and must not be mixed with one.
 
-**What a storyboard set must hold:** one image for every UNIQUE shot (a shot that comes back, the same setup and framing,
-reuses its image rather than getting a new one), PLUS an image for the first and the last frame of every video part
-(clip) sent to the video model. The review fails a set that is missing any of these.
+**What a storyboard set must hold:** one storyboard for every clip (a clip = one continuous shot between hard cuts; a template run splits at the ready ad's own cuts, so a scene never holds two clips). A moving clip's storyboard is ONE timed keyframe sheet (first frame, every beat start, every ★, last frame); a still is one picture from its one source frame. A shot that comes back (same setup and framing) reuses its storyboard. PLUS a start and an end edge picture for every video part sent to the video model, drawn from that part's own first and last frame; a keyframe sheet is never an edge picture. The review fails a set missing any of these. (Dropping edge pictures for sheet clips, STORYBOARD-SPEC F4d, is not built.)
 
 People who speak: one picture per shot, see `types/people-dialogue.md`.
 
