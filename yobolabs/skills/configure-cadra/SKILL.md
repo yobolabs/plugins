@@ -535,6 +535,7 @@ Full guide: https://claude.ai/artifact/LWA8vL3QmKaKLcL3koFEfB (repo: `_context/c
 | 404 on a record `list` just returned | server predates the tools item-route fix (see Server requirements) | update the origin, or work through `list` |
 | 405 (empty body) | wrong HTTP verb for that item route | use the helper; it picks PUT vs PATCH per entity |
 | 409 | duplicate name in this org | rename, or use `apply` (which updates instead of colliding) |
+| 500 on `remote-agent get/update <numericId>` | the remote-agents item route reads a uuid | call it with the remote agent's uuid (`cadra remote-agent list` shows it) |
 | 412 | agent not published yet | `cadra agent deploy <id>`, not `activate` |
 
 A key minted from the UI carries the **role's** permission set. Deploying needs
