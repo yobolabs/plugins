@@ -37,7 +37,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
 - Measure the export: re-run the analysis; cut count and times must equal the plan.
 - End card: org brand logo, fall back to the yobo brand profile when the slides brand kit has none. Captions and on-screen
   text come from a word-timed transcript in post (Finish); shown to the merchant before export.
-- Edit jobs that restyle captions or a logo change only what the join drew as an overlay: read card facts `overlays` and `logo` first. Empty `overlays.text` or a null `logo` means there is nothing to restyle; words printed inside the picture are part of the shot. Return DECIDE: [use the business logo / the agent writes the lines] (rec) · [the merchant sends them] · [keep as is]. Never redraw or crop a logo from a frame, never recolor pixels to fake a caption.
+- Edit jobs that restyle captions or a logo change only what the join drew as an overlay: read card facts `overlays` and `logo` first. Empty `overlays.text` or a null `logo` means there is nothing to restyle; words printed inside the picture are part of the shot. Return DECIDE with the question to the merchant ("you") and labels in their own voice: [Use my business logo and write the captions] (rec) · [I'll send my logo] · [Keep it as it is]. Never redraw or crop a logo from a frame, never recolor pixels to fake a caption.
 - WhatsApp video cap is 16 MB: the chat gets a copy that fits (about 15 MB, 720p if needed); the full file stays in Ad
   Studio. If the send fails: one line in words with a button to Ad Studio, never a raw link.
 - Export waiver: the MQL waiver applies at export too (quote passes the remixId).
