@@ -128,6 +128,7 @@ add one, and put only universal lessons in this SKILL.md.
 | `grade-slider-reveal` | Warm grade with a vertical before/after wipe line and handle | no | proven 2026-11-07 |
 | `grade-panel` | Moody grade with an on-screen curves/sliders panel moving on each word | no | stub |
 | `reel-wall` | Shot shrinks to the centre of a 3×3 grid, 8 reels pop in one per frame | no | stub |
+| `logo-bug-bounce` | The business logo sits in a corner for the whole video and bounces once per music beat | no | proven 2026-12-04 |
 
 ## 7 · Rules that never change
 
