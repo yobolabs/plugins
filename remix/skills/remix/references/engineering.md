@@ -516,6 +516,7 @@ Builder files: yobo `stages/video/part-edges.ts`, `part-starts.ts`, `advance/edg
   (templateId, templatePlanVersion, templatePlanMode, qaPlan) are dropped from client state, and every waiver is bound to
   the run's server-written source, never to a state key alone.
 - **Paid ad set consent is the tap on its own card.** Consent is the turn's inbound tap on start_ad_set's own priced card (option `ad_set_yes:<requestUuid>`). `ad_set_jobs.credit_prompt_start` is a different msg-api credit prompt and proves nothing about that card; never count it as consent.
+- **A money count names its columns.** Before a money count reaches the chief, write one line per column used ("X means Y, written by Z"). Before a refund list, join credit_transactions rows with amount > 0 and type <> 'purchase' for the same org and set, and subtract them.
 - **The merchant picks the product, never the agent.** On a card tap the agent sometimes passes a catalog product; drop it
   (keep it only if the merchant's own message names it) so the product ask is posted.
 - **A repeat "Make a video ad" re-posts fresh cards.** The "cards already in chat" guard is for a re-run of the same ask, a
