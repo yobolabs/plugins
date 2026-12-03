@@ -101,6 +101,8 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 - When a paid proof tap is cleared up to a credit cap, the rig reads the cost on the card before tapping. A card that shows no cost is not tapped: the missing cost is the finding.
 - A "card never reached the chat" finding is re-read at least 10 minutes after the ask (delivery row and chat) before it is carded; a late card is a latency finding, not a missing one.
 
+- A rig that sends a turn and then taps the new card takes its set of existing buttons only after the thread stops loading, and picks the new card by an ancestor holding that card's own text, never by "not seen before" alone: history rows that render late look new. Read the card text before any paid tap.
+
 ## Fast Swap proof source
 
 For a Fast Swap proof, use a real dev ready-ad clip with a visible product, scaled to the target size. A synthetic test pattern may get no Just swap offer, so the proof cannot start.
