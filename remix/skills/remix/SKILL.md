@@ -98,6 +98,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 - Before counting a dev proof turn, read the root's `agent_executions.agent_version_id`; it must equal the served release. Web Main Chat keeps one Cadra session per user and org pinned to the release it started on, so a turn on an older release is not evidence.
   - After each rig send, read for its root agent_executions row within 3 minutes. No row means the turn was lost (often a dev deploy window): stop, report it, and resend in a fresh conversation once runs are created again. Never count or wait on a turn with no row.
   - A rig turn acts on the run the chat is pinned to, which can differ from the remix in the page URL. Count a root only when its remix tool calls' `inputs.remixId` equals the target; send from the target remix's own pane in a fresh conversation.
+  - A change with no merchant-visible behaviour (a move, a refactor) needs no rig of its own: ask the session holding the dev login for the first remix_* exec id after your LIVE time (tool, returned or error) and use it as the proof.
 
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
