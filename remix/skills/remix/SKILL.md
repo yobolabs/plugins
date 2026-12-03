@@ -71,6 +71,7 @@ Decide from the reading, before the brief: people who SPEAK -> people-dialogue; 
 | `references/engineering.md` | builders: shipping and proof rules, who decides, budget, pricing |
 | `references/code-map.md` | where each step runs in slides / yobo / msg-api / Cadra |
 | `references/learnings.md` | after every finished or failed paid remix: the learnings note + Remix KB upload |
+| `references/team-craft.md` | before writing stills or shot prompts and before paying for motion: craft rules the team's own builds proved |
 | `references/setup.md` | first use on a machine: connect the Remix KB MCP (nothing else) |
 | `../remix-agent/references/types/*.md` | one per ad type |
 

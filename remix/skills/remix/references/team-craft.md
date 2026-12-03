@@ -1,0 +1,16 @@
+# Team craft (from #media-production builds)
+Rules the team's own remixes proved (2+ posts or a seen result). Source and evidence per rule: golden wiki team-learnings.md. A rule here never overrides Settled or P1-P8.
+- Check every still against the real product photo at full size before paying for motion (count, text, marks, hands, levitation, steam). Fix cheapest first: crop or reuse, one edit pass, then reroll; else drop. Harm guarded: paying for motion on a wrong still.
+- The real product photo is the reference: edit it, never redraw it. Add a second real photo when a detail drifts (sauce, print).
+- Write counts in capitals with the layout ("EXACTLY SIX, three by two"); models over-fill.
+- On branded or embossed products write "plain, NO lettering" and avoid flat lays; they invite readable marks.
+- Keep only the clean 1-1.5 s of each generated clip; pours and stretches go wrong after about 2 s.
+- Read the reference ad's camera behaviour (cut length, light, lens, movement) and write it into every shot prompt.
+- Keep light fixtures and pop-out objects out of food prompts; a dark subject beside a dark tool merges into one shape.
+- One subject per cut, filling the frame; never a collage.
+- Surface-morph transitions last at most half a beat, dark and blurred.
+- Measure the beat grid from the audio; pick music neutral for the brand's culture.
+- Keep text in the Instagram safe zone (y 250-1520, x < 940 on 1080x1920).
+- Image-to-video starts from the brand's own stills; a real hook stays real footage.
+- Last pass: delete anything that reads as generated (drawn effects, CGI props, cut-out plates).
+- Motion graphics (hyperframes route): write the motion plan with a ban list and a seam ledger before animating.
