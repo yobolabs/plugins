@@ -24,8 +24,8 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
 
 **P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too.
 - Why: every extra question is a place the merchant stops. The best experience asks the least of the merchant.
-- Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, with the cost shown on that same message. Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Every paid step shows its cost on the message that starts it.
-- Harm guarded: a remix that waits on a confirmation the merchant already gave, and a cost the merchant did not see.
+- Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, its credits on that button. Money moves only on the merchant's tap, never on typed words (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
+- Harm guarded: a remix that waits on a confirmation the merchant already gave, and money spent without the merchant's tap.
 
 **P1 The storyboard is the contract.** Once there is a storyboard, it holds every element needed to generate the video.
 - Why: a clean storyboard (clear scenes, picture or clip each, lines that make sense, beats mapped to the audio)
