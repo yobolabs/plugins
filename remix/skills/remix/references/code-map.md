@@ -42,6 +42,8 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
 
 ## Traps
 
+- **yobo remix code has three homes that import each other:** `src/extensions/remix`, `src/server/services/video/remix` and `src/server/tools/remix-*.ts`. Most cross-home imports are `await import(...)`, so a search for static `from` lines finds a small part of a file's users. Before changing or moving a function, grep its name across all three homes and `src/app`, static and dynamic.
+- **Before adding a rule to a menu, a typed-reply matcher, a tap handler or a tool result, list every builder of that thing** (grep the output shape, not one function name) and put the rule in the one shared function they call. A rule added to one builder leaves the others on the old behaviour.
 - yobo's remote has a branch named `integration`, so any `integration/<x>` push fails "directory file conflict": name
   integration branches `integration-<x>`.
 - Typecheck on the mini needs `NODE_OPTIONS=--max-old-space-size=12288`: without it tsc runs out of memory and a
