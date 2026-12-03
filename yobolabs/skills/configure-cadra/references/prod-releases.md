@@ -49,6 +49,8 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - A gated change needs its `footprint:` line in the gate-log row before the first prod write (skill create or update, cut with `deploy:false`), not only before the pointer move. Ask the lead for a predicted after-line (before plus the added pins and description chars), then measure the `deploy:false` cut with `footprint.sh` and stop if it differs.
   - A change that does not move the footprint (a harness number) still carries the line: the measured line as both before and after, with the reason in words. The lead writes it into the row when it issues the id.
 - A new skill pin adds its description to skillindex. Offset it in the same release (shorter descriptions of pinned skills, templates untouched) and prove the trimmed skills' behaviour by the right tool call on the phrasings removed, not by the skill load.
+- Right before a gated browser eval, read `document.readyState` in its own ungated eval and run the gated command only when it returns "complete". A gated eval that times out on page readiness never ran its call but still spends the id.
+- Before a gate request that names a tool id, resolve the tool on the target environment from the agent's served release pins (by name), never from the source environment's id: ids differ per environment and a source id can name another tool on the target.
 
 ## Prod cut: from the sealed live release only
 

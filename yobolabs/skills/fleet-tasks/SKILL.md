@@ -246,6 +246,7 @@ Four learned 2026-10-12 (YMS-508), all silent on prod:
   item params (`v=`, `id=`). An https-only matcher returns 0 links.
 - **A team member with no thread on a platform line always fails** with msg-api 409 "no conversation on any
   active platform WhatsApp line". There is no fallback by design. Detail in `references/traps.md`.
+- A brief preview graded against a merchant's agreed example checks number format (currency word, decimals, percent places, units) as well as sections, and reads the takeaway against the numbers above it: a takeaway cause the numbers contradict is a fail. A per-merchant layout lives in that merchant's override text, with the format rules written out.
 
 ## Multi-brand owners
 

@@ -167,6 +167,7 @@ Rules:
 - **Platform (org-null) objects** (for example higgsfield tools) cannot be twinned (`TARGET_NOT_IN_ORG`) and break closure when their uuids differ. Use `--keep role:<id>` for that role.
 - **Target roles whose skills differ from source:** `--overwrite` re-freezes the lock and fails `ROLE_LOCK_MISMATCH`. Use `--keep role:<id>` (p151 keep flag) for every role not meant to change.
 - **Dev labels ride into the target.** The persona name and description, the core role name and any dev email binding are copied. Rename the dev source to the prod labels and cut a new release before promoting. Snapshot `channelBindings` are audit-only: prove the change with `channel_connections` and `agent_channel_bindings` row counts before and after.
+  - Porting tool text from dev to prod: grep the dev text for environment-specific names (dev role or agent names, dev hosts, a DEV suffix) and replace each with the target's name before the write.
 - Roles with a deployed-release pin: a role promote does not reach an agent pinned to a release. Cut a new release after promoting a role (`cadra:agents` → `agent-releases.md` § *A role promote does NOT reach an agent pinned to a release*).
 
 ## Session writes from a shared browser profile
