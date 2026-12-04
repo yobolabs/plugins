@@ -247,6 +247,8 @@ Four learned 2026-10-12 (YMS-508), all silent on prod:
 - **A team member with no thread on a platform line always fails** with msg-api 409 "no conversation on any
   active platform WhatsApp line". There is no fallback by design. Detail in `references/traps.md`.
 - A brief preview graded against a merchant's agreed example checks number format (currency word, decimals, percent places, units) as well as sections, and reads the takeaway against the numbers above it: a takeaway cause the numbers contradict is a fail. A per-merchant layout lives in that merchant's override text, with the format rules written out.
+- A per-task fact the agent must read (an inputTemplate setting such as closingQuestion) is returned by get_org_context through the shared readTaskSettings helper, matched by the run's cadra execution id. Scheduled runs are told not to call get_daily_brief, so a fact only that tool returns never reaches a scheduled brief. Prove a new setting on a scheduled (headless) run, not an ops-triggered one.
+- A runner change that reads a new inputTemplate key ships with the key added to taskInputTemplateSchema (strict) and to the preflight known-keys list, plus a test through the REST create entry. Otherwise ops and REST refuse the key with 400 'Unrecognized key(s)' and the runner path is dead on every env.
 
 ## Multi-brand owners
 
