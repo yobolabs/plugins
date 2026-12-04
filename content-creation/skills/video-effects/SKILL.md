@@ -39,6 +39,8 @@ Before touching footage, write the whole video as a table and get it approved:
 - Matte quality decides every matte effect. Check edges on hair and hands on 3 frames before building on it.
   A matte that flickers frame to frame shows as a shimmering halo; smooth it over time or pick a video model.
 
+- A logo from a brand profile may have no alpha channel. Read its channels first (`magick identify`, `file`); before any mask or rounded-corner composite run `-alpha set`, or the cut-away corners render black. Check one frame of the result for the corners before the full render.
+
 ## 3 · Layer stack (same order for every effect)
 
 1. **Plate** (the take, possibly scaled, moved or graded)
