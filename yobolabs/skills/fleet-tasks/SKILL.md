@@ -215,6 +215,7 @@ editing a task in the UI, read `references/ops-surface.md`.**
 
 `/api/v1/internal/agent-tasks` with `X-Internal-API-Key`; activation needs a signed `previewToken`
 (`412 preview_required` otherwise). **Before scripting any fleet-task change, read `references/rest-api.md`.** Never psql.
+- `GET /runs` caps at 200 rows and has no paging (offset is ignored; a limit over 200 is a 400). Read one day with `fromLocalDate=toLocalDate=<day>`, filter on `runLocalDate`, and fetch a missing org with `orgId=<id>`; a cross-day comparison that hits 200 on either day is incomplete.
 
 ## "Sent" is not "delivered" — three layers each fake success
 
@@ -249,6 +250,8 @@ Four learned 2026-10-12 (YMS-508), all silent on prod:
 - A brief preview graded against a merchant's agreed example checks number format (currency word, decimals, percent places, units) as well as sections, and reads the takeaway against the numbers above it: a takeaway cause the numbers contradict is a fail. A per-merchant layout lives in that merchant's override text, with the format rules written out.
 - A per-task fact the agent must read (an inputTemplate setting such as closingQuestion) is returned by get_org_context through the shared readTaskSettings helper, matched by the run's cadra execution id. Scheduled runs are told not to call get_daily_brief, so a fact only that tool returns never reaches a scheduled brief. Prove a new setting on a scheduled (headless) run, not an ops-triggered one.
 - A runner change that reads a new inputTemplate key ships with the key added to taskInputTemplateSchema (strict) and to the preflight known-keys list, plus a test through the REST create entry. Otherwise ops and REST refuse the key with 400 'Unrecognized key(s)' and the runner path is dead on every env.
+- A task with `inputTemplate.composeChecks` can leave its run `running` after the execution completes (no delivery). Until the runner fix ships, never set composeChecks on a task that must deliver; prove any compose-check change on a no-send preview whose run reaches a terminal status.
+- `get_org_context` returns `you: null` on every scheduled run (no chat sender). A brief skill's stop rule keys on `businessProfile.name` being empty, never on a bound client; the stop text matches `HEADLESS_STOP_OUTPUT` exactly so the run is not marked delivered.
 
 ## Multi-brand owners
 
