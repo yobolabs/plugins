@@ -110,6 +110,7 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 - Right after writing your lock row for a shared dev login, re-read STATE.md: another unreleased row for the same login means a race; release yours as void and wait. Turns from two rigs in one window are void for both.
 - A rig prompt template never states tap or paid permissions itself; it says "taps and paid steps only as the brief allows (default none)". A template line overrides the brief and the rig proves nothing.
 - Before a tap rig, read the run's stored chat (state.conversationUuid) and its msg-api status. A closed stored chat means the run pane shows dead cards; Main Chat shows buttons only on the newest remix card, so the target card must be the newest at tap time. No tappable card → no tap, report the surface fact.
+- A dev Back Office config write without a browser pane: Playwright channel 'chrome', credentials from secret-run env (never argv), the two-step sign-in (email, Continue, password, Sign in), the row's own Save, then a read-back after reload. The shared dev rig login needs its lock row first and never switches org.
 
 ## Fast Swap proof source
 
