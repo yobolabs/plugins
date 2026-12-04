@@ -76,6 +76,7 @@ install anything locally." The lab page is the engine; a teammate's Claude sessi
 If a step seems to need something from the right-hand column, the lab is missing a feature: tell the user in one line
 and report it (the lab owner). Never work around it on the user's machine. SKILL.md's pipeline and the stage references describe
 what the lab and Ad Studio do inside; they are for builders, not steps for a user's session to run.
+- The team page pays with one dev Cadra API key held as the Worker secret `CADRA_TEAM_KEY`. It has an expiry, listed in `_devtools/key-expiry-watch/keys.tsv` (a no-model check warns the chief 3 days before) and in its LIMITS.md row. Renew before it lapses: mint a new key as the dev agent account with explicit permissions (agents:read, agents:execute, tools:read) and a dated expiry (cadra:credentials § Getting a Cadra API key), replace the Worker secret, vault it, then update keys.tsv and the LIMITS row. Own-key calls keep working when it lapses; team-key calls answer 401.
 
 ## The lab twin is a gate for our tests (temporary)
 

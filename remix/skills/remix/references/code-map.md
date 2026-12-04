@@ -313,6 +313,7 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
 - **There is no source length cap.** The source fetch reads the whole video up to a fixed byte cap; over it, the first part that fits is read and the reading carries the trimmed flag. The reference byte cap sets the analysis-copy size, not a fetch limit.
 
 - **Turn kind:** a wake (agentHandoff, automationIngress) never carries an inbound message id, on any channel. yobo treats a present id with unreadable words as her turn (turn-kind.ts merchantInboundOf), so a wake with an id takes the her-turn branch of every remix tool. When a tool acts as if she spoke on a wake, read the trusted X-Inbound-Message-Id source first.
+- New data on a merchant remix run (a record, a manifest, job facts) is a sibling key of `remix_runs.state.project`, never a field inside it. `RemixProjectSchema` is strict: an unknown key fails every `safeParse` of the project (advance, apply-port), and an older build after a rollback rejects the run. Readers take `state.project` / `state.templateId` by key and ignore siblings.
 
 ## Video parts
 
