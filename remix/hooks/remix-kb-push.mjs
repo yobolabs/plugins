@@ -59,6 +59,10 @@ function readStdin() {
 
 function isRemix(prompt, cwd) {
   if (process.env.REMIX_KB_HOOK === '1') return true;
+  // A chief-spawned worker (COS_WORKER) gets the push only in a remix or video-job lane; other lanes that merely
+  // mention remix words (skills, ops, chief) do not use the hits. A session with no COS_WORKER keeps the word trigger.
+  const worker = process.env.COS_WORKER || '';
+  if (worker) return /remix|video|job|ad-?prod/i.test(worker);
   if (TRIGGER.test(prompt)) return true;
   const places = [cwd, process.env.CLAUDE_PROJECT_DIR, process.env.PWD];
   if (places.some((p) => p && /remix/i.test(p))) return true;
