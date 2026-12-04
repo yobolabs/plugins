@@ -52,6 +52,7 @@ The simplest and most common shape:
 - `agentInstructions` is where call-time policy lives (when to call, when not to,
   what to do on failure). Keep it out of the agent's system instruction so it
   travels with the tool.
+  - On an agent with code mode on, a script-only tool is shown by the first sentence of its description alone. Put what the model needs to call it right (its action ids, its required input) in that one sentence; agentInstructions and later sentences reach the model only through get_tool_info.
 - `authCredentialId` points at a stored credential. **Never inline a key** into
   `endpoint` or `headers`.
 
