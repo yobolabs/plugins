@@ -107,7 +107,7 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 
 - A rig that sends a turn and then taps the new card takes its set of existing buttons only after the thread stops loading, and picks the new card by an ancestor holding that card's own text, never by "not seen before" alone: history rows that render late look new. Read the card text before any paid tap.
 - An edit-job proof answers the job through the merchant surface (the job card's button or her typed reply in the remix chat). A board-side answer as the jobs account is a different path and does not prove the yobo answer flow.
-  - Right after writing your lock row for a shared dev login, re-read STATE.md: another unreleased row for the same login means a race; release yours as void and wait. Turns from two rigs in one window are void for both.
+- Right after writing your lock row for a shared dev login, re-read STATE.md: another unreleased row for the same login means a race; release yours as void and wait. Turns from two rigs in one window are void for both.
 
 ## Fast Swap proof source
 
