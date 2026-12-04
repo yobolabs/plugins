@@ -36,6 +36,7 @@ Before touching footage, write the whole video as a table and get it approved:
 
 - Measure cuts and beats with `content-creation:analyze-video` when music matters. Talking-head edits cut on
   **words**, not on beats.
+- Whisper invents a stock line ("thank you for watching", "please subscribe") on music-only audio. Before treating a track as speech, check `avg_logprob` (below about -0.8 is suspect) and split stems locally (`uvx --python 3.11 --from demucs --with soundfile demucs --two-stems=vocals -n htdemucs -o <out> <in.wav>`): a vocal stem that is only short bursts on the beats is music bleed, not a voice.
 - Matte quality decides every matte effect. Check edges on hair and hands on 3 frames before building on it.
   A matte that flickers frame to frame shows as a shimmering halo; smooth it over time or pick a video model.
 
