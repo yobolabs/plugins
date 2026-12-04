@@ -526,6 +526,7 @@ Full guide: https://claude.ai/artifact/LWA8vL3QmKaKLcL3koFEfB (repo: `_context/c
 - **A UI-minted dev API key is org-admin.** It has no scope picker, and it cannot read prompts (`prompt:read` missing, prompt reads return 403). Revoke it on the API Keys page when the read job ends.
 - **A deployed agent is listed only in workspaces the viewer can reach.** An agent in another user's personal workspace stays out of a member's agent list even when deployed; move it to the org's default workspace (`agents.moveToWorkspace`) to share it. tRPC `agents.deploy` cuts a pinned release when release pins are on; `agents.undeploy` sets visibility draft and status DRAFT, so an undo that must keep ACTIVE also calls `agents.update {status:'ACTIVE'}`.
   - Before a scripted config write with an org API key, check the agent's workspace type. A personal workspace is invisible to a userless key even when the agent is deployed; ask the owner to move it to the org default workspace (Agent > Settings > Workspace). Deploying does not help.
+- Before a channel-profile cut, read the deployed cadra-web channel-profile schema for the field you change: the cut is validated by the web, not by the api or msg-api that consume it. A new shape ships its web schema change first.
 
 ## Errors
 
@@ -582,6 +583,7 @@ meaningless until descriptions pass (a role with no when-to-use never overlaps).
 
 - A release refused with `footprint_grew` keeps the guard on. In the same cut, drop text whose fact a tool result already serves (check the live result first), then cut again. An exception id is only for growth with no such offset.
   - The footprint guard checks root size (si) and net served chars separately: a cut whose root grows is refused as si_growth even when net served chars fall. Shrinking a skill description or tool text does not offset root growth; trim the root itself to at most the deployed release's si, or ask the owner for the exception.
+  - The footprint guard measures served config text only: a removal in code never offsets growth, and a footprintReason passes only when it starts with "sean-exception <minute>". Offset in the same cut's config text, or ask the owner for the exception.
 - Before removing an app-side copy of a tool's description or parameter schema, diff it against the live Cadra tool row (requestBody/schema and text). Port anything the app copy has that the row lacks into the row first (function into requestBody, how-to into the role's reference doc), then delete the app copy. Cadra's requestBody is a whitelist: a parameter only the app copy names never reaches the tool.
 
 ## Prod agent writes through the org profile
