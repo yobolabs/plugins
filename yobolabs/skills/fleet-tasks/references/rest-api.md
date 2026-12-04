@@ -281,3 +281,5 @@ Re-pointing a LIVE task's audience needs a token too: that is the server form of
 
 Endpoints, curl sequences, the token's secret ladder and the operator traps:
 `references/rest-api.md`.
+
+- To grade a brief, read the run's cadraExecutionId from GET /runs, then Cadra GET /api/v1/executions/<id>: output = the brief, input shows whether a merchant override reached the run, logs hold the tool results. Write it to a mode-600 file. The yobo app's Cadra key cannot read skills; ask the agents config lane for skill text.

@@ -41,6 +41,9 @@ one line, `docker run` with the same image, binds, network and restart policy, t
 keep the old container stopped for rollback. Update the file too, so the next deploy keeps it.
 A var that looks container-only may just have a leading space in the file (Docker trims it).
 
+- No path sends a stored preview brief to a merchant: retry re-sends only a failed run with a send-type reason, and brief policy cancels a second brief the same day. To guard a brief's format, run a no-send preview before the scheduled slot and pause the task for that day when it fails; the CTA tap always pulls the scheduled run's own output.
+- Delivery proof for a brief CTA: the msg-api outbound row's idempotency key is brief-prompt:<userId>:<runLocalDate>; the run id is only inside its metadata.
+
 ## Worker log reads cover only the current container
 
 `docker logs` on `worker-service` starts at its last recreate. A count of skip reasons or outcomes read from it states the window (`since <container StartedAt>`); for a longer window, read the database rows.
