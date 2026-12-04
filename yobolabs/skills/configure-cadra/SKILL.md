@@ -67,6 +67,8 @@ gate-log row, so writes from scripts or the app UI are caught too. Standard the 
 
 The guard also denies a release that adds words banned from merchant-facing text. Cut with `deploy:false`, then move the pointer: a cut that deploys in one call is refused for checked agents.
 - A prod release change on a checked agent needs TWO gate ids: one for the cut (deploy:false), one for the pointer move (the guard checks the move separately). Ask the lead for both in the agent-review. The gate-log row must carry the footprint field before the first gated command; a guard denial does not spend the id.
+  - The pointer-move gate row on a core agent carries the class token plus literal bar:, measured: and verdict: tokens, like the cut row; the core-lockdown guard denies the move otherwise. Check the move row before the first gated command.
+  - A change that edits a tool row and cuts a release runs as separate gated steps: tool writes, then a read-only read of the new tool_versions ids, then the cut (fail closed on the pin diff), then the move. tools.update and tools.getById return no version id, so the writes and the cut never share one command. Ask the lead for one id per step up front.
 
 Pinned-release cut, diff, deploy-pointer, spent-id handling, the ~5 min config cache and how to prove a turn: `references/prod-releases.md`. Spent id: ask the lead for a new one, never `AGENT_GATE_OVERRIDE`.
 - A change with several writes (new tool row, key mint, release cut, pointer move) runs as ONE script under `AGENT_GATE=<id>` (`AGENT_GATE=<id> bash <script>`), read-back and key shred inside it. Separate commands would each spend the id.
