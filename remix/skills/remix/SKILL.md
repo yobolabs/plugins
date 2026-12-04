@@ -108,6 +108,8 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 - A rig that sends a turn and then taps the new card takes its set of existing buttons only after the thread stops loading, and picks the new card by an ancestor holding that card's own text, never by "not seen before" alone: history rows that render late look new. Read the card text before any paid tap.
 - An edit-job proof answers the job through the merchant surface (the job card's button or her typed reply in the remix chat). A board-side answer as the jobs account is a different path and does not prove the yobo answer flow.
 - Right after writing your lock row for a shared dev login, re-read STATE.md: another unreleased row for the same login means a race; release yours as void and wait. Turns from two rigs in one window are void for both.
+- A rig prompt template never states tap or paid permissions itself; it says "taps and paid steps only as the brief allows (default none)". A template line overrides the brief and the rig proves nothing.
+- Before a tap rig, read the run's stored chat (state.conversationUuid) and its msg-api status. A closed stored chat means the run pane shows dead cards; Main Chat shows buttons only on the newest remix card, so the target card must be the newest at tap time. No tappable card → no tap, report the surface fact.
 
 ## Fast Swap proof source
 
