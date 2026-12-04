@@ -162,6 +162,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **Yobo answers run before the slides read.** `tap.ts` reads the remix from slides (`remix_get`) before most branches, and slides answers `not_found` for native yobo runs. Every yobo-owned answer runs before that read.
 - **An unknown yobo tap goes to the advance loop** as a press on the open ask that posted the button (`events/yobo-press.ts`). The loop needs a handler for every button an ask posts, on both routes: the tap route and the action-token route.
 - **Tests cover yobo-owned taps with `remix_get` answering `not_found`.** A happy slides mock hides this class of failure.
+- Every chat-post site of a run (send, card post, tap, owner wake, first ask) resolves the merchant's open chat of the same identity through the one resolve-open-chat helper, and moves the run there when it differs; a new post site that bypasses it loses taps silently. Test over every sender. A lookup never creates a chat; none found → a fact naming the lookup.
 
 ## Source copies and signed links
 
