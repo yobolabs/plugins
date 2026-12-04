@@ -163,6 +163,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **An unknown yobo tap goes to the advance loop** as a press on the open ask that posted the button (`events/yobo-press.ts`). The loop needs a handler for every button an ask posts, on both routes: the tap route and the action-token route.
 - **Tests cover yobo-owned taps with `remix_get` answering `not_found`.** A happy slides mock hides this class of failure.
 - Every chat-post site of a run (send, card post, tap, owner wake, first ask) resolves the merchant's open chat of the same identity through the one resolve-open-chat helper, and moves the run there when it differs; a new post site that bypasses it loses taps silently. Test over every sender. A lookup never creates a chat; none found → a fact naming the lookup.
+- Jobs on the board are one-shot. yobo's post step checks completeness against the ready ad's needs list (a row counts as supplied when she gave an asset, chose Ignore, or Yobo makes it; a deferred row blocks only when the job uses it) and the inputs her edit names; incomplete → nothing posted, the missing need returned as a fact for the agent to ask her. The job session never asks back: an unusable input ends the job with a failure fact naming it.
 
 ## Source copies and signed links
 
