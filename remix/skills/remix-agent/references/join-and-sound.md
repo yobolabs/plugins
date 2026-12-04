@@ -69,6 +69,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 
 - The audio check runs `ffmpeg -hide_banner -i <export> -af volumedetect -vn -f null -` at info level (never `-v error`, which hides the result); not silent = mean_volume above -60 dB.
 - An overlay added after the join (her logo, a badge, a caption) never covers our own mark. When she names only "the corner", use a corner the mark does not occupy and keep captions out of the mark's box.
+  - Before placing any merchant overlay in a corner (logo, badge, sticker), read one frame of the export to see where our mark actually sits, and use a different corner. Never place it from the placement doc alone.
 - An overlay-only edit (logo, badge, caption drawn on top) keeps every frame's timing: copy the audio stream (`-c:a copy`), keep the frame count (`-frames:v <input count>`), then prove it on the files: hard cuts measured on the input export and on the candidate with the same detector and threshold must be equal, and the two audio streams compare equal (`cmp` of `-map 0:a -c copy -f data -`). The card's expected cut list can differ from what a detector finds on the export; it is not the bar for this kind of edit.
 - The join lays our own mark in its one ffmpeg pass, so no unmarked file exists. The final QA grabs its frames with the mark's box covered and gets one fact line naming the box. Our own mark is never a finding and never offered as a change, on the draft or the final join.
 
