@@ -49,6 +49,10 @@ Music: default = the source ad's own track; the merchant can search or pick a tr
 similar-track matching only with a free source (no paid music vendor). From scratch, the same match and search, seeded by the script's mood.
 Planned rule: when the original ad talks and no part has a spoken line, the join lays one library track picked by the ad's mood and tempo, named in the ready line with [Change music]; the final QA states it as a fact. Until that is built, such a join is silent by design and the final QA says so without a hold.
 
+- A music-level change on a track with no speech (stem split shows no voice) is one gain over the whole track: `ffmpeg -i <base export> -map 0:v:0 -map 0:a:0 -c:v copy -af volume=<N>dB -c:a aac`. The video stream is copied, so cuts and length cannot move; prove it with the video stream md5 equal to the base export's and the new integrated LUFS.
+  - With speech in the track, lower only the music stem under the voice and keep the voice level; never a whole-track gain.
+  - Each try starts from the base export, never from an earlier candidate, so gains never stack.
+
 ## Post
 
 After export the video posts through the Buffer / Hootsuite route; direct Instagram / Facebook posting waits on Meta app review.
