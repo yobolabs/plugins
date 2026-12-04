@@ -489,6 +489,7 @@ agent that does not exist there. Re-resolve `agent_uuid` per environment, and
 run the three checks above against **that** origin.
 
 - Harness values that name a host (`numbers.guard.shareableUrlPrefixes`) are per environment too: a dev agent gets the dev app host, a prod agent the prod host. A prod host on a dev agent is a wrong-env value.
+  - `numbers.guard.shareableUrlPrefixes` exempts reply URLs from the confidentiality guard's endpoint_host check only (a merchant connect link on a tool's host). Adding a host widens what passes; it never removes a made-up link on another host. An invented-link problem is a code check on reply URLs, not a prefix change.
 
 ## Link a board to Notion or Jira (Cadra MCP)
 
