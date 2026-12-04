@@ -252,6 +252,8 @@ Four learned 2026-10-12 (YMS-508), all silent on prod:
 - A runner change that reads a new inputTemplate key ships with the key added to taskInputTemplateSchema (strict) and to the preflight known-keys list, plus a test through the REST create entry. Otherwise ops and REST refuse the key with 400 'Unrecognized key(s)' and the runner path is dead on every env.
 - A task with `inputTemplate.composeChecks` can leave its run `running` after the execution completes (no delivery). Until the runner fix ships, never set composeChecks on a task that must deliver; prove any compose-check change on a no-send preview whose run reaches a terminal status.
 - `get_org_context` returns `you: null` on every scheduled run (no chat sender). A brief skill's stop rule keys on `businessProfile.name` being empty, never on a bound client; the stop text matches `HEADLESS_STOP_OUTPUT` exactly so the run is not marked delivered.
+- A once-copy of a brief task for a dev proof keeps `morning_brief` (or `daily_brief`) in its task key. The runner decides "this is a brief" from the key; without it no reference time and no verified-performance block are built, and every merchant_bi_analyze call returns 400 invalid_date_range. Read that error on a proof run as a rig fault first.
+- A write to a running run row from outside the runner's lease (a check result, a note, a metric) leaves updated_at alone. updated_at is the lease token: bumping it makes the runner's pre-send lease fail as superseded, nothing is sent and the run stays running. Review any new run-row writer for this; test it through runAgentTask, not the repository alone.
 
 ## Multi-brand owners
 
