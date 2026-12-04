@@ -586,6 +586,7 @@ meaningless until descriptions pass (a role with no when-to-use never overlaps).
   - The footprint guard measures served config text only: a removal in code never offsets growth, and a footprintReason passes only when it starts with "sean-exception <minute>". Offset in the same cut's config text, or ask the owner for the exception.
 - Before removing an app-side copy of a tool's description or parameter schema, diff it against the live Cadra tool row (requestBody/schema and text). Port anything the app copy has that the row lacks into the row first (function into requestBody, how-to into the role's reference doc), then delete the app copy. Cadra's requestBody is a whitelist: a parameter only the app copy names never reaches the tool.
 - A new tool row copies endpoint, method and implementation from a sibling tool on the same belt, and one tool call proves it before any proof rig. An empty endpoint posts to a registry validator and returns 422 "name, implementation, orgId Required", not the app's answer.
+  - Rename every tool-name field in the copy (endpoint name, id, bodyTemplate.tool): a copied bodyTemplate tool name sends the new tool's calls to the sibling's handler. Read the new tool_version back (endpoint, method, bodyTemplate) before the cut.
 
 ## Prod agent writes through the org profile
 
