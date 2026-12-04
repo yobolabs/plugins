@@ -96,6 +96,7 @@ and only then ask with choices. Say where a found value came from, with [Change]
   ask. Only when the source speaks do we write the lines ourselves (from the product, the brief and the ad's own
   line), shown filled with [Change]; never ask the merchant to write them. A spoken line names a handle in words,
   never a URL.
+- Case: every job posted to a job board, make or edit, is one-shot. Before posting, the role consults her as the expert: it fills each requirement from what the app can find, proposes a default she can accept with one tap, and asks one question at a time until the brief and needs are complete. A job never asks her anything mid-run. A missing or unusable input comes back to the owner as a missing_input fact; the owner completes it with her and posts a new job.
 
 **P8 A template is its preset.** The template is the original image or video, with the preset and an understanding of what is needed to complete the video.
 A template holds three things: the original (the ad's own file), the preset (the clip plan: each part kept, held as a still, or made as new motion), and the needs list (what the merchant supplies for this preset, filled first from business data, asked once). A run from a template follows all three unless she asks for a change: the agent may re-plan it (merge or split scenes, skip a step) when her words call for it, and a restart with `make_new` remakes every scene. Any paid part still starts only on her tap, with its cost on that card. It asks only what the template needs.
