@@ -143,8 +143,10 @@ def main(argv=None):
     ap.add_argument("--max-per-run", type=int, default=3)
     ap.add_argument("--hours", default="8-23")
     ap.add_argument("--now", help="ISO time (tests)")
-    ap.add_argument("--tasks-dir", default=os.path.expanduser(
-        "~/.claude/chief-of-staff/vault/Projects/Chief of Staff/Orchestrator/tasks"))
+    # chief-of-staff 0.15.863 moved the orchestrator folder to the ~/cos-orch git repo: follow COS_DIR
+    _cos = os.environ.get("COS_DIR") or (os.path.expanduser("~/cos-orch") if os.path.isdir(os.path.expanduser("~/cos-orch"))
+                                         else os.path.expanduser("~/.claude/chief-of-staff/vault/Projects/Chief of Staff/Orchestrator"))
+    ap.add_argument("--tasks-dir", default=os.path.join(_cos, "tasks"))
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--queue", action="store_true", help="write the task file for queue-run.sh")
     g.add_argument("--dry-run", action="store_true", help="print, change nothing (no state, no log)")
