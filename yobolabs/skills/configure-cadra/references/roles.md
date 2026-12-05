@@ -114,6 +114,8 @@ Two consequences to know:
 - Promote is a session (tRPC) call: `agentRoles.promoteGolden {uuid, changeNotes,
   revalidated: true}`, then poll `agentRoles.getPromotionStatus {uuid}`. From a
   signed-in tab, `fetch` both from the page.
+- A promote re-freezes the role row as it is now, so any drift since the last lock ships with it; diff row vs lock (method hash, tools, temperature) before promoting a role a live agent pins.
+- A promote is refused when the old lock's recorded name (diff_fields.name) differs from the row name, and a row rename is refused too. To change one field of such a lock, create a new role from the row with only that field changed, promote it, assign it (spawn), pin it in a cut, then unassign the old role.
 
 ## Structured output (`outputSchema`)
 
