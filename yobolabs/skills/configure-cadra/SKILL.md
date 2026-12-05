@@ -602,6 +602,7 @@ Before a prod Back Office write, read who the browser session is (host, and whet
   - Dev agent session (vault `cadra_agent_dev_password`): open the app's /login, which redirects to the auth app; fill `input[name=identifier]` and `input[name=password]`, click the button named exactly 'Sign In' (never a /email/ match: it hits 'Email me a sign-in link'), then read /api/auth/session and expect the agent user and org before any write.
 - Before any agent config write through a session or key shared with other lanes, switch to the target org (`userOrg.switchOrg`), read back the active org, then write, and name the org on the DEPLOY-LOCK row. A 404 "Agent not found" for an agent that exists means the session is on another org, not a missing agent.
 - Harness writes (`harnesses.update`) need a system user on every env (`assertSystemUser`); the agent account on each env holds Super User. A session token minted before a role grant shows only the old roles: run `userOrg.switchOrg` and `POST /api/auth/session {data:{currentOrgId}}` once to refresh it, then read `session.user.roles` before the write.
+- Read a tool's live text before a write from tool_versions (latest id for tool_id, read-only prod read), not a tRPC tools.getByUuid call (no such procedure: 404). A gated script whose pre-check gets a non-200 stops before the write; it never falls through.
 
 ## Same-org clone refresh
 
