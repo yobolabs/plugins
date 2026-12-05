@@ -147,6 +147,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **A landed job is applied or stale.** A job that lands for older inputs goes to the stale list (`input_changed`), not applied, and a pending entry pointing at it never resolves. Check both before treating a job as running.
 
 - An optional read that may fail runs in its own transaction with explicit casts. Inside a shared advance transaction, a failed read aborts that transaction, and every later query in it fails, even when the failure was caught.
+- A phase write that moves a run back closes every open ask belonging to a later phase in the same transaction (one ledger row each), and the run status the agent reads lists only asks of the current step. Harm guarded: the agent states a stale ask ("download the video") as the run's state while the run is back at storyboards.
 
 ## Staff actions on dev
 
