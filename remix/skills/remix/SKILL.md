@@ -112,6 +112,8 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 - Before a tap rig, read the run's stored chat (state.conversationUuid) and its msg-api status. A closed stored chat means the run pane shows dead cards; Main Chat shows buttons only on the newest remix card, so the target card must be the newest at tap time. No tappable card → no tap, report the surface fact.
 - A dev Back Office config write without a browser pane: Playwright channel 'chrome', credentials from secret-run env (never argv), the two-step sign-in (email, Continue, password, Sign in), the row's own Save, then a read-back after reload. The shared dev rig login needs its lock row first and never switches org.
 
+- A rig that copies an earlier rig's script takes its file prefix for screenshots and query files from the new rig id (argument or env), never the prefix left in the copy. Proof files are evidence, and a reused name silently overwrites the earlier rig's proof.
+
 ## Fast Swap proof source
 
 For a Fast Swap proof, use a real dev ready-ad clip with a visible product, scaled to the target size. A synthetic test pattern may get no Just swap offer, so the proof cannot start.
