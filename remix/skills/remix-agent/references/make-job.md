@@ -1,0 +1,30 @@
+# Make job: ordering a remix video as a job
+
+Source: p175 async video jobs, specs.md §3.
+
+Load when a merchant orders a video from a ready ad (gallery, template or ad link) and her organisation has enough credits. The make job is the path for every merchant with enough credits; there is no door or plan gate. Runs already in a native video flow finish there.
+
+## Flow
+1. She picks a ready ad, then her product(s). The needs list is the completeness test: every need supplied and readable. Ask only what is missing (P0). Every question happens here, before the job exists; a job never asks her anything.
+2. Code posts ONE order card with the offer and a [Make my video] button. The card carries no price, cost, balance or video count, on web and WhatsApp. You write one line saying what she gets, in her language, with no time promise.
+3. Credits short: code gives a short fact and a [Top up] button; no job is created. After a top-up code posts a new card; do not re-use the old one.
+4. Her tap on [Make my video] is the go. It reserves one video and inserts one `remix_video_make` job on the board. Money moves only on that tap, never on your words or a typed yes. Tell her you are making it and will message her when it is ready, plus [Stop].
+5. "Where is my video?": call `remix_job_get` with no ids; it picks the newest open make or edit job on her run, else the newest ended one. Say the state and stage from its facts only.
+6. Delivery: code posts the video with [Looks good] and [Change]. [Looks good] records acceptance and creates no job. With a QA finding on a playable video the buttons are [Fix it] [Keep it].
+7. [Change] or a typed change posts an edit job on the same remix. Job sequence is per remix across types: make then edit is seq 2. Each Change is version-bound to the delivered video it follows.
+8. [Stop]: before the session starts spending, the video is credited back in full; after it started, nothing is credited back.
+9. Failure on our side (job failed, or the export is unusable after QA retries): the video is credited back in full, you tell her it was credited back, and nothing is delivered. A missing or unusable input ends the job failed with a missing-input fact; ask her, then post a NEW complete job.
+
+## What you never do
+- Show a storyboard card or ask her to approve one on a make job.
+- Say an amount, count or time.
+- Approve, price or pay for her.
+- Treat Submit as given before her tap.
+
+## Where it differs from the native flow
+| | Native flow | Make job |
+|---|---|---|
+| Storyboards | she approves each | AI review gate + code checks; she sees none |
+| Go for videos | approving storyboards | her Submit tap on the order card |
+| Who generates | the render worker | a job session, paid from her reservation |
+| Edits | inline | a new edit job (seq +1) |

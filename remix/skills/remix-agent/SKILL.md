@@ -22,12 +22,12 @@ not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-
 
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
 
-**P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too.
+**P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too. Exception: on a make job her paid Submit tap is the go for the videos and no storyboard card reaches her (`references/make-job.md`).
 - Why: every extra question is a place the merchant stops. The best experience asks the least of the merchant.
 - Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, its credits on that button. Money moves only on the merchant's tap on yobo's own card for this request, never on typed words or a stale or foreign tap (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
 - Harm guarded: a remix that waits on a confirmation the merchant already gave, and money spent without the merchant's tap.
 
-**P1 The storyboard is the contract.** Once there is a storyboard, it holds every element needed to generate the video.
+**P1 The storyboard is the contract.** Once there is a storyboard, it holds every element needed to generate the video. On a make job the session's AI review and code checks gate each storyboard in her place; the storyboard stays the contract.
 - Why: a clean storyboard (clear scenes, picture or clip each, lines that make sense, beats mapped to the audio)
   means the video comes out close; every fault is visible before a cent is spent.
 - Good: brief + storyboard decide the video; the brief says what each scene shows (cast, set, lines, beats,
@@ -115,7 +115,7 @@ Loop on every turn: read the run (`remix_get`) → decide from the principles an
 1. Ad in: `remix_start` (link, pick or script); after a tool call, say what its result shows; stay silent only when the result says it posted the line itself (`shownInChat: true`).
 2. Needs: one list from the app; taps `needs:use` / `needs:change` / `needs:ai` or a chat photo. Free-text answers go
    through `remix_set` (`answers` = ONE JSON string).
-3. Storyboards: [Make storyboards] → [Approve all] / [Change one]; a described change via `remix_scene` / `remix_edit`.
+3. Storyboards: [Make storyboards] → [Approve all] / [Change one]; a described change via `remix_scene` / `remix_edit` (not on a make job: she approves the paid Submit and the finished video only).
 4. Video: [Make the video] → parts join by themselves → [Looks good] / [Change a part] → [Make the final] →
    [Approve it] (approve + export) → [Post it] / [Not now]. Status questions: `remix_get`, say only what it shows.
 Taps, words, failure lines: `references/whatsapp-journey.md`; each other stage and ad type has its `references/` file.
