@@ -45,7 +45,7 @@ A go binds to an open ask, never to a stray "yes". A tap with no handler falls t
 **msg-api forwards only ids matching `^(needs|go):[a-z][a-z_]*(:[A-Za-z0-9_-]{16})?$`** (`msg-api`
 `remix-tap-forwarder.ts` `REMIX_TAP_ID`, dev + prod since 2026-11): lowercase + `_` after the prefix, plus an optional
 16-char action token. Any other id silently goes to the agent. A new id must also be added to yobo
-`REMIX_TOKEN_ACTIONS` (`extensions/remix/events/action-tokens.ts`), or it goes out bare and a yobo-owned tap answers
+`REMIX_TOKEN_ACTIONS` (`extensions/video-production/chat/input/token-actions.ts`), or it goes out bare and a yobo-owned tap answers
 "That button is old". (Corrected: this line used to say `[a-z]+` only.) It also forwards a WhatsApp photo with no tap id
 (`nativeReplyId: null`, `photo: { attachmentUuid, mimeType }`, caption in `text`) — see *Needs list and chat photos*.
 
