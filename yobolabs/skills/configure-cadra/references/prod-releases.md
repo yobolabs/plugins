@@ -45,6 +45,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - Run the deploy-pointer call and the DEPLOY-LOCK row edit as separate commands. The guard can block a chained command, and then nothing in it runs.
 
 - A gate row's `footprint:` field is exactly `before=<full footprint.sh line> after=<full footprint.sh line>`. The guard reads every `si=`, `tools=`, `tooltext=`, `skillindex=` and `harness=` token in it: shorthand (`after=same`) is refused, and a note that contains a measure token is read as the after value. Write comments in words only.
+  - Measure the footprint with `_devtools/prompt-budget/footprint.sh <env> <agent>` before asking the lead for the gate id, and give the lead the exact cell plus the Sean minute the `lead-decided:` token must cite: the guard reads only minutes on a master list as Sean's. A row missing either is denied before the command runs, and the id stays unspent.
 
 - A gated change needs its `footprint:` line in the gate-log row before the first prod write (skill create or update, cut with `deploy:false`), not only before the pointer move. Ask the lead for a predicted after-line (before plus the added pins and description chars), then measure the `deploy:false` cut with `footprint.sh` and stop if it differs.
   - A change that does not move the footprint (a harness number) still carries the line: the measured line as both before and after, with the reason in words. The lead writes it into the row when it issues the id.
