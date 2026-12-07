@@ -62,6 +62,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
       `FileReader.readAsDataURL` → return the base64, decode it to a file in your scratchpad, and tell the user the
       path (a ~6 MB video passes fine). Then write the learnings note (`references/learnings.md`)
       and save it yourself with the lab's **Share learnings** box (title + text → Save).
+      Storyboard pictures and video parts load from the vendor CDN: read the element's `src` (an https URL) and GET it from the session. A canvas export of CDN media fails as tainted; only `blob:` results (the joined MP4) go through `fetch` → `FileReader` in the page.
    browser-use not available in this session → say so in one line (the user enables the browser-use plugin) and
    guide click by click meanwhile.
 
