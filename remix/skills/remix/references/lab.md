@@ -109,6 +109,7 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - A deep link lands on Main Chat. Open the newest side chat from the list.
 - Enter in the textarea does not send. Click "Send message".
 - A cold `next dev` routes take 20–120 s. Auth can time out and taps fail: retry the tap.
+- Headless browser: the lab's ad preview loads only on a visible page. If `document.visibilityState` reads hidden and the step line stays "Wait for the ad to load.", send CDP `Page.bringToFront` and `Emulation.setFocusEmulationEnabled` (enabled true), then call `load()` on the preview `<video>`; it then shows "Loaded: … s".
 
 ## Lab traps seen 2026-11-06 (fast-cut food montage, KB note 2026-11-06-fast-cut-food-montage-lab-misses-8544)
 - **A storyboard grid sent to the video model carries no panel labels.** Captions like "1 · 0.1 s" on the grid were
