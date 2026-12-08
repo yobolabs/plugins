@@ -63,6 +63,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 
 - "Anytime we use the audio from the ad, the edit MUST match."
 - With the ad's own audio, every cut sits on the source cut frame (`analysis.hardCuts`), frame-exact. The original editor already cut to that audio.
+  - The export check reads the run record's scene boundaries (`record.scenes[].from/to`) as the ad's cut frames, including a boundary inside what the lab made as one continuous video; the lab join does not add that cut. Before export, list them and check the export has a hard cut at each (`select='gt(scene,0.15)'` times); a missing one gets a cut in code (a punch-in or reframe at that frame), with the music track copied untouched.
 - Never move cuts to a computed beat grid. Beat snapping is only for a new track, from beats found by Cadra and stored in the template.
 - With the ad's own audio the remake keeps the source length generally. When the track has no real beat or hard timing (ambience, sizzle), clip timing is flexible and the ad's audio fades at the new end. A replaced scene takes the slot of the shot it replaces.
 - Sound-led formats (ASMR, POV, food sound): the parts' own sound is the product. Do not lay the ad's music over it (lab: untick "Use the ad's music"; the join lays the ad's audio once and drops every part's own sound while it is on). Pick sources by format and sound, not by plays.
