@@ -79,6 +79,7 @@ must get the same transform as the plate.
 - Assemble in Remotion when an effect needs the plate and the matte together; overlay-only effects can render
   as transparent `.mov` for `content-creation:ad-engine` / CapCut.
 - **QC every row of the storyboard:** grab a frame strip around each trigger word
+- A retime with `minterpolate` returns a few frames short: add `tpad=stop_mode=clone:stop=3,trim=end_frame=<N>`. After `concat` of pieces, force `setpts=N/<fps>/TB` and pass `-frames:v <total>`; then count frames with `ffprobe -count_frames` against the target before upload.
   (`ffmpeg -ss <t-0.3> -t 1 -i out.mp4 -vf fps=10,scale=270:-1,tile=10x1 strip.png`) and check: effect on the word,
   captions readable, nothing covers the face, matte edges clean, no text cut off at the 1080 width.
 
