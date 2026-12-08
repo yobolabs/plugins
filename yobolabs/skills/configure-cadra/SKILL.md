@@ -229,6 +229,8 @@ of `${CLAUDE_PLUGIN_ROOT}`.
 
 ## Never guess a field name
 
+- A Copilot Auto-Key is minted by GET /api/v1/copilot/auth for the signed-in user only, and admins cannot set another user's password. A service user that needs its own key gets its own sign-in (an invite it accepts, or an SSO identity) before the key is due; otherwise the key is the operator account's, recorded as that actor, and swapped later.
+
 - An AI function output field that the calling code reads goes in the output schema's `required` array (an empty list or null is a valid answer). An optional field is skipped by the model on most runs, and the code reads "not asked". After a schema change, read one real execution's response for the field before calling it live.
 
 The single most common failure is inventing a field. Two guards, in order:
