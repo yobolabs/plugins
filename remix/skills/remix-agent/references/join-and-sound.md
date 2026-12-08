@@ -28,6 +28,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
   including a cut the video model makes inside a part. Matching the slot edges is not proof (2026-11-09 run: slot cuts
   drift 0, export 133 ms longer than the ad, unseen by the slot check). Table: cut · source cut · offset on the export;
   more than 1 frame off is a fail. A miss goes to the Editor role (Cadra decides retime, split or accept); yobo only measures.
+  - Check each part's key beat time against its slot before the join. A beat past the slot end is retimed: the whole part into the slot (`setpts=(N*<slot>/<part frames>)/<fps>/TB,fps=<fps>,trim=end_frame=<slot>`), never trimming the beat off or moving the ad's cut.
   - A trim of the joined video (cut its first or last N seconds) is one cut of picture and sound together at a whole frame (`trim=start_frame=<N×fps>` with `atrim=start=<N>`, a fade of a few ms at the new edge against a click); the ad's track is never re-laid, so every cut keeps its place in the music. Proof on the export: each measured hard cut moves by exactly the trim, and the audio lag against the source window is 0 ms.
 - Harm guarded: a cut 100-250 ms off the ad's music reads as a bad edit to the merchant, though every slot was correct.
 - Render whole seconds rounded UP, play the exact length; count frames from the running total; stop parts by frame

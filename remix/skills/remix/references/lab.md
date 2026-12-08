@@ -133,6 +133,9 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - Product rows with the same name merge into one product, so a meal photo (bowl, box) then appears in scenes meant for one item. Name rows distinctly, or draw a reference of that item alone with "Draw it" and pick it per scene.
 - Back then Next resets every scene sheet and its words (picks persist): finish the lab's steps 3 and 4 before drawing any sheet.
 - The Choose… buttons are not in scene order: check the picker's "SCENE n" title before ticking.
+- In step 5 tick only the product in each scene's Choose…; a person drawn or uploaded for a role reaches the storyboard through the step 4 cast. Ticked in a scene too, the person is sent twice and is described as a product.
+- Split or join scenes before drawing any storyboard: a split resets every scene's idea, words and storyboards, approved ones included. After any split, read each scene's step 6 words (SCENE CONTEXT, CAMERA, ACTION TIMING) and rewrite a block that is empty or holds another scene's beat before Make.
+- A storyboard draw that fails in seconds with `HTTP 400: Bad Request` on Flare or Sunburst is a prompt over about 5,000 characters, not a bad picture: keep the step 3 "What should change?" box to one line (the Prompt box and Redo notes count too), then draw again. Read the length on the failed execution (`/cadra/api/v1/executions/<id>`, `input.context.parameters.prompt`) before switching model.
 - On the storyboard path, step 3 has its own "What should change?" box (`#prompt`), separate from step 1's Prompt box (`#panelPrompt`). Fill it with the product change in the brief's words; Next stays blocked until it holds text.
 - Scenes step, "Put my <product> in the storyboard": its confirm row has its own picture-model select, which can default to Nano Banana. Set it to the model step 3 chose (Flare) and read the confirm line before pressing Yes; Nano Banana loses the sheet's shape.
 
