@@ -116,6 +116,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **A release line carries a typecheck result for the touched package, not only test results.** Green tests can hide a typed error that only the prod cut gate catches.
 "A claim about what the merchant saw or what ran (an ask not shown, nothing started) cites the run's rows: remix_asks (created_at, closed_at), remix_events (tap, by whom) and ad_video_jobs in that window. One read of the chat text is not evidence: an ask can post minutes after her message."
 
+- A job credential works only while its job is open: a delivered, failed or cancelled job answers 401 `credential_expired` whatever its expiry file says. A proof that opens, pulls or pushes a job uses an open job; a delivered job opens again only after a send-back reopens it.
+
 ## A delivery row never proves a video was or was not sent (2026-11-09)
 
 - The delivery row's repost payload holds text, buttons, a list and the pictures of a picture batch, never a video, so the row cannot show a video (rows stored before the album fix keep text and buttons only). A batch Meta refuses after msg-api accepted it (131056) re-sends the failed pictures, not only the caption. The expected-parts and parts counts count message-api messages, not videos. Never conclude "no video in the send" from that row.
