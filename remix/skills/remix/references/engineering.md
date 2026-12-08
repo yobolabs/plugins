@@ -44,6 +44,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - A recorded ask is not a shown ask. The web chat draws only delivered messages. Give a stored ask a post path (the owner posts it) or draw it on the stage page, and prove the buttons render on each surface the merchant uses.
 - A wake that a web action causes (a Needs-page pick, a pane tap) puts `surface: 'web'` on its fact, set by the server route, never from client input. Without it, agent-turn re-routes a remix wake of a run in a WhatsApp chat whose web was never seen (wa_owed) to WhatsApp, msg-api can answer `skipped`, and no owner turn runs.
 - A wake proof reads the wake's own status (`started`), and checks that no `remix_wake_web_unseen_to_whatsapp` line exists for its key. A "wake fired" log line alone proves nothing.
+- A fact read from a tap receipt (remix_get pressed result, press_button already_applied) says the tap moved the run only when the tapped ask closed and its step went on. A tap held by code (the ask still open, or a held hero ask staged for it) answers the hold fact the owner's own press gets (needs_her_pick with the held ask), moved false. Harm: the owner tells her the run is carrying on while her pick is owed.
+- A wake that returned not_sent by timeout, network, unreadable body or a 5xx may have run on msg-api: keep the asks and state its fact names (the owner may be answering it now) and log the miss; only a wake that surely reached no one (skipped conversation_not_found, no chat, a 4xx) takes the fallback path. The wake's own resend covers the silent case.
 
 ## Shipping and proving
 
