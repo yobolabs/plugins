@@ -229,6 +229,8 @@ of `${CLAUDE_PLUGIN_ROOT}`.
 
 ## Never guess a field name
 
+- An AI function output field that the calling code reads goes in the output schema's `required` array (an empty list or null is a valid answer). An optional field is skipped by the model on most runs, and the code reads "not asked". After a schema change, read one real execution's response for the field before calling it live.
+
 The single most common failure is inventing a field. Two guards, in order:
 
 ```bash
