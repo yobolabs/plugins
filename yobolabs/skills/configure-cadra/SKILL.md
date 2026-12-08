@@ -628,6 +628,7 @@ Run a browser write script with the gate variable on the same command, and treat
 Dev writes to an agent on the no-net-growth list (443, 362) need a root footprint line in the command: `FOOTPRINT='footprint: before=<line> after=<line>' <command>`, both lines from the footprint script.
 
 - The FOOTPRINT after-line is measured, not predicted: tooltext = description + agentInstructions + definition.schema of native tools; args under endpoints[].requestBody count 0. Compute the new tool_version's value with that formula (read-only) before the gated command.
+- The footprint harness number counts harness_versions.texts only: a policy (run-rules) key added or removed leaves it unchanged, so its FOOTPRINT after-line equals the before-line apart from the release id. Measure numbers and texts changes with footprint.sh after the cut.
 
 ## Gate guard reads the local gate log
 
