@@ -53,6 +53,7 @@ Planned rule: when the original ad talks and no part has a spoken line, the join
 - A music-level change on a track with no speech (stem split shows no voice) is one gain over the whole track: `ffmpeg -i <base export> -map 0:v:0 -map 0:a:0 -c:v copy -af volume=<N>dB -c:a aac`. The video stream is copied, so cuts and length cannot move; prove it with the video stream md5 equal to the base export's and the new integrated LUFS.
   - With speech in the track, lower only the music stem under the voice and keep the voice level; never a whole-track gain.
   - Each try starts from the base export, never from an earlier candidate, so gains never stack.
+- Video longer than the ad's music (an end shot held longer): the track stays laid once and unchanged; the added time gets an echo tail of the music's last ~0.4 s built from delayed copies only (asplit → adelay → volume → amix normalize=0, then afade out to the new end). Never `aecho` on the slice (it passes the dry note, so the last note plays twice) and never loop or re-lay the track. Check: the per-0.25 s mean volume equals the source up to the music's end.
 
 ## Post
 
