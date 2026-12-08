@@ -71,6 +71,7 @@ buildGroups), never storyboards. Do not re-raise this as a cost question.
 - **Re-imagined scene, different business:** pick "a new set" and use the per-scene purpose check's new idea before
   any picture; line drawings of the old place (landmark, stands, logo card, captions) are framing only.
 - Redo with notes = edit the last try (Image 1 = last try), change only the note. Removal notes ("remove the plate in
+  - A Redo note restates the whole beat order (what each panel group shows, in time order) and then the fix. A note that names only the fault lets the redraw drop beats that were right before.
   the foreground") stick; replace notes ("make view 2 a plate") often keep the old content: after one failed edit,
   drop it and draw fresh. A fix typed in chat re-draws only
   that scene, after asking (paid).

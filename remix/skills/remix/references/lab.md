@@ -38,6 +38,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
       The only thing you may ask the user for is the sign-in;
    3. put the product photos into the photo box: every photo you have of it (front, side, top; up to 8), not only
       one. Files on disk: CDP `DOM.setFileInputFiles` on `#qPhoto` (it takes several). Otherwise build `File`s from
+      Several products: each needs row in step 3 has its own file input (`.ndrop input[type=file]`). Set each row's photo there with `DOM.setFileInputFiles`, then read every row's "Have:" line (the first photo is offered to all product rows until each row gets its own). Re-query the node ids after each set; the list re-renders.
       their bytes (base64), wrap them in a `DataTransfer` and dispatch `drop` on `#qPick`. The thumbnail and file
       names appear when it worked. Brand, product, cast, look and never-list changes (flyer words, which hand holds it) go into the **Prompt** box: on template reels it is pre-filled with the panel's prompt, so edit
       that text in place; what the box says wins over the lab's own lines. The Prompt box reaches every storyboard picture, so a change about one scene goes in that scene's own words or its Redo note, never the Prompt box. Product photos are plain shots of the product only: never a finished ad frame, a competitor frame or a styled mock-up in a product row (the storyboard writer copies its composition); a look reference (box, sauce, colour) goes on its own item row, never on the main product;
