@@ -68,6 +68,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - **Diff before moving the pointer.** Compare the new release with the live one (`getReleaseDiff`). The diff must hold exactly the intended change: pins compared on kind, subject and version (not ids), and the snapshot minus the pins. Refuse the cut otherwise.
 - **Judge a cut by the pins in the database too.** `getReleaseDiff` keeps one pin per kind and subject, so a tool held natively and through role locks collapses into one row. Compare `agent_version_pins` of the two releases with `EXCEPT ALL` over (kind, source, subject, version, via_role_lock_id). A role-lock override does not move an agent-level tool pin: override the tool explicitly and read the pins back for every tool you meant to change.
 - The release note records the snapshot patch and the pin overrides. That line is the audit trail.
+- A step file that cuts several agents: read each new release's owner from `agent_versions.agent_id` before its pin diff and before the pointer move. Never map new release ids to agents by list position: a file built from an object keyed by agent id runs in ascending id order.
 
 ## Building on the live head (prod)
 
