@@ -50,6 +50,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
       seconds). Every Keep part must be free of the old product, including on props (flyers, posters, screens,
       clothes); if a kept part still shows it, stop and report it. Say the plan and cost in one line, then press
       **Make it**: the user asking for the remix is the go, no second confirmation;
+      - Measure the ad's cuts with ffmpeg scdet before trusting the lab's scene count: the lab can read a hard cut as one continuous shot. When only some shots need the product, set "Use only from … to" to the shot that gets it, run the pipeline on that part, keep the product-free shots from the source, and join in code on the measured cut frame with the ad's own audio laid once (only the product seconds are paid, and the cut stays on the ad's frame).
    7. watch the progress line until the video shows ("Reading the prompt shown beside the ad… N s" has its own
       timer and is skipped after 90 s; a 480p part usually takes 5–8 min at Higgsfield, longer at 720p+ or when it
       is busy; tell the user that expected time once; the run carries on by itself, so never reload mid-run); look at frames across the result (product visible, real size,
@@ -131,6 +132,8 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - Product rows with the same name merge into one product, so a meal photo (bowl, box) then appears in scenes meant for one item. Name rows distinctly, or draw a reference of that item alone with "Draw it" and pick it per scene.
 - Back then Next resets every scene sheet and its words (picks persist): finish the lab's steps 3 and 4 before drawing any sheet.
 - The Choose… buttons are not in scene order: check the picker's "SCENE n" title before ticking.
+- On the storyboard path, step 3 has its own "What should change?" box (`#prompt`), separate from step 1's Prompt box (`#panelPrompt`). Fill it with the product change in the brief's words; Next stays blocked until it holds text.
+- Scenes step, "Put my <product> in the storyboard": its confirm row has its own picture-model select, which can default to Nano Banana. Set it to the model step 3 chose (Flare) and read the confirm line before pressing Yes; Nano Banana loses the sheet's shape.
 
 
 ## The lab keeps every video (v9.17–v9.18)
