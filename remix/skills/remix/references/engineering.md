@@ -115,6 +115,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **Before a release request on remix code, run the whole stages folder, front stage included,** not only the tests next to the change. Diff the failing test names against the same run on the base commit. A miss shipped a broken test to dev and prod and needed an emergency revert.
 - **A release line carries a typecheck result for the touched package, not only test results.** Green tests can hide a typed error that only the prod cut gate catches.
 "A claim about what the merchant saw or what ran (an ask not shown, nothing started) cites the run's rows: remix_asks (created_at, closed_at), remix_events (tap, by whom) and ad_video_jobs in that window. One read of the chat text is not evidence: an ask can post minutes after her message."
+- Who posted a remix card: `remix_asks` has no source column. Join it by time to `remix_events` (kind tap, `payload.tapAnswered`): a tap followed within a second by the ask is yobo's tap handler; an ask at remix start with no tap is yobo's start path; only an ask after a `remix_*` tool call in the agent execution is the agent's.
 
 - A job credential works only while its job is open: a delivered, failed or cancelled job answers 401 `credential_expired` whatever its expiry file says. A proof that opens, pulls or pushes a job uses an open job; a delivered job opens again only after a send-back reopens it.
 
