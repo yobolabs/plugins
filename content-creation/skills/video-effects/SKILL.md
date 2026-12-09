@@ -41,6 +41,7 @@ Before touching footage, write the whole video as a table and get it approved:
   A matte that flickers frame to frame shows as a shimmering halo; smooth it over time or pick a video model.
 
 - A logo from a brand profile may have no alpha channel. Read its channels first (`magick identify`, `file`); before any mask or rounded-corner composite run `-alpha set`, or the cut-away corners render black. Check one frame of the result for the corners before the full render.
+  - A logo on an opaque white box: clear only the outside by flood-filling from each corner (`-alpha set -fuzz 10% -fill none -draw 'color 0,0 floodfill'`, all four corners), never `-transparent white`, which also removes white inside the mark.
 
 ## 3 · Layer stack (same order for every effect)
 

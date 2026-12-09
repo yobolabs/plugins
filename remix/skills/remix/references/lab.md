@@ -142,6 +142,8 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - On the storyboard path, step 3 has its own "What should change?" box (`#prompt`), separate from step 1's Prompt box (`#panelPrompt`). Fill it with the product change in the brief's words; Next stays blocked until it holds text.
 - Scenes step, "Put my <product> in the storyboard": its confirm row has its own picture-model select, which can default to Nano Banana. Set it to the model step 3 chose (Flare) and read the confirm line before pressing Yes; Nano Banana loses the sheet's shape.
 Scenes step, before the first storyboard draw: read each scene's words. A trailing `On-screen text: …` or `Spoken: …` on an ad with no speech (often a song lyric the reading heard) asks the models for drawn text and a voice; replace it with "No on-screen text and no speech." Text comes back as an overlay at Finish.
+- Paid buttons ask Yes/Cancel while step 3 "Paid steps" is on "Ask me before each paid step" (the default): a driven run either selects "Go ahead" in step 3 (a make job: the merchant's Submit tap was the go) or clicks Yes after each paid button, and reads the row's model and cost before it does.
+- Scenes step: the storyboard sheet is a fixed grid (a 9-moment scene draws on 3x4). The lab does not pad the moments, so the picture model repeats panels out of order in the spare cells, or leaves them blank when told not to. Before "Put my <product> in the storyboard", add in-between panel times inside the shot with the "time s" box until the ticked count equals the grid's cell count, press "Redraw storyboard (free)", then draw (`../remix-agent/references/storyboard.md`: no empty grid cell).
 
 
 ## The lab keeps every video (v9.17–v9.18)
