@@ -200,6 +200,8 @@ Keys are **org-scoped** — every call only sees and edits that key's organizati
 The key inherits its **role's** permission set, so pick a role that has the verbs
 you need — deploying an agent needs `agents:publish` *and* `agents:deploy`.
 
+- A new org on the Free plan holds one API key; a second key is refused 403 PLAN_LIMIT. A dev test org that needs a second key gets a price-0 plan first (Back Office Org Subscriptions, assign plan), recorded with its undo. An org with no provider row cannot run an agent when the environment has no platform models: check both before planning a run in a new org.
+
 ### Server requirements
 
 Three routes are newer than the rest of the v1 API. Against an origin that
