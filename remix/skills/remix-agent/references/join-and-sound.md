@@ -74,6 +74,10 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 - Export check: cut times equal the source's cut times within ±1 frame.
 - Speech in the source is a voiced script line, or a voice whose style, language or pace describes speech. Two of those saying none or silent means no speech. A voice field that only says "silent" is not speech, so the ad's own sound is laid. A silent join where the ad's sound is wanted is our fault: re-join it once (free) and never ask the merchant.
 - The ad's own cut frames are quantised and can drift off their music, and a beat grid can lock at half tempo. Record both grids and their cut shares before choosing one; on such ads no fixed grid reaches a high cut-on-beat share.
+- **With the ad's own audio over a remade part, the ad's sound hits land on their action.** Measure the ad's sound hits (onsets or peaks, e.g. ebur128 or astats per 0.05 s) inside each remade shot and the part's motion peaks (scene score or frame difference). A hit whose matching action in the part is more than 2 frames away is a sync fault the job fixes inside its attempt, before delivery:
+  1. first, free: retime the part in code (segment speed changes: squeeze holds, stretch the rest) so each action lands on its hit; audio untouched, the ad's cuts unchanged;
+  2. else regenerate the part with the hit times written into the prompt (same spend rules), then measure again.
+  What is left still ships; the verdict names the measured offsets. Why: video models time actions late or hold frames, so a cut-only check passes a video whose sound effects land on a still picture, and the merchant hears it at once.
 
 ## Final QA
 
