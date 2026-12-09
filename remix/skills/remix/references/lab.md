@@ -139,6 +139,7 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - A storyboard draw that fails in seconds with `HTTP 400: Bad Request` on Flare or Sunburst is a prompt over about 5,000 characters, not a bad picture: keep the step 3 "What should change?" box to one line (the Prompt box and Redo notes count too), then draw again. Read the length on the failed execution (`/cadra/api/v1/executions/<id>`, `input.context.parameters.prompt`) before switching model.
 - On the storyboard path, step 3 has its own "What should change?" box (`#prompt`), separate from step 1's Prompt box (`#panelPrompt`). Fill it with the product change in the brief's words; Next stays blocked until it holds text.
 - Scenes step, "Put my <product> in the storyboard": its confirm row has its own picture-model select, which can default to Nano Banana. Set it to the model step 3 chose (Flare) and read the confirm line before pressing Yes; Nano Banana loses the sheet's shape.
+Scenes step, before the first storyboard draw: read each scene's words. A trailing `On-screen text: …` or `Spoken: …` on an ad with no speech (often a song lyric the reading heard) asks the models for drawn text and a voice; replace it with "No on-screen text and no speech." Text comes back as an overlay at Finish.
 
 
 ## The lab keeps every video (v9.17–v9.18)
