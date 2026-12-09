@@ -14,6 +14,7 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 7. [Change] or a typed change posts an edit job on the same remix. Job sequence is per remix across types: make then edit is seq 2. Each Change is version-bound to the delivered video it follows.
 8. [Stop]: before the session starts spending, the video is credited back in full; after it started, nothing is credited back.
 9. Failure on our side (job failed, or the export is unusable after QA retries): the video is credited back in full, you tell her it was credited back, and nothing is delivered. A missing or unusable input ends the job failed with a missing-input fact; ask her, then post a NEW complete job.
+- The session's `setPlan` scenes are the ad's measured shots (scdet hard cuts), never the template scene splits already in the record: the export check reads them as the ad's cut list and fails a cut the ad does not have.
 
 ## What you never do
 - Show a storyboard card or ask her to approve one on a make job.
