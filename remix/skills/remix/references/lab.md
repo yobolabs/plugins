@@ -18,6 +18,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
    [ -n "$AD" ] && L="$L/?ad=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$AD")"
    open "$L" 2>/dev/null || xdg-open "$L" 2>/dev/null || cmd.exe /c start "" "$L"
    ```
+   - Text burned into the ad (a brand mark, a tagline, a price) is removed before the lab reads the ad: measure each text box on one full-size frame, run `ffmpeg -vf delogo=x=..:y=..:w=..:h=..` per box on a copy (audio copied), check one frame per box, and load that copy. The lab does not clean source text, so line drawings, storyboards and video otherwise carry the old brand; the same words come back as code overlays at the join.
    `?ad=` loads that ad as soon as the page opens (it survives the sign-in). A session that drives its own
    browser tab opens the same URL there instead.
 4. **Drive the lab yourself**. Never hand the user a list of clicks. **Browser tool = browser-use**: the browser-use plugin's MCP tools (`browser_exec`, `browser_screenshot`).
