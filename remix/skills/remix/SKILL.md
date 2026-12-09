@@ -113,6 +113,7 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 - A dev Back Office config write without a browser pane: Playwright channel 'chrome', credentials from secret-run env (never argv), the two-step sign-in (email, Continue, password, Sign in), the row's own Save, then a read-back after reload. The shared dev rig login needs its lock row first and never switches org.
 
 - A rig that copies an earlier rig's script takes its file prefix for screenshots and query files from the new rig id (argument or env), never the prefix left in the copy. Proof files are evidence, and a reused name silently overwrites the earlier rig's proof.
+- A web journey rig uses its own test merchant with no WhatsApp or iMessage chat bound: a web action on an org bound to someone's real chat posts its cards into that chat.
 
 ## Fast Swap proof source
 
