@@ -46,6 +46,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - A wake proof reads the wake's own status (`started`), and checks that no `remix_wake_web_unseen_to_whatsapp` line exists for its key. A "wake fired" log line alone proves nothing.
 - A fact read from a tap receipt (remix_get pressed result, press_button already_applied) says the tap moved the run only when the tapped ask closed and its step went on. A tap held by code (the ask still open, or a held hero ask staged for it) answers the hold fact the owner's own press gets (needs_her_pick with the held ask), moved false. Harm: the owner tells her the run is carrying on while her pick is owed.
 - A wake that returned not_sent by timeout, network, unreadable body or a 5xx may have run on msg-api: keep the asks and state its fact names (the owner may be answering it now) and log the miss; only a wake that surely reached no one (skipped conversation_not_found, no chat, a 4xx) takes the fallback path. The wake's own resend covers the silent case.
+- A wake that replaces a yobo-written line, or stages choices or buttons under the owner's reply, carries `merchantAction: true` (one helper on the wake path). Without it the owner can close the wake with nothing_to_do and the merchant gets silence. A tool result that no longer posts text reports `shownInChat: false`, so the owner speaks.
 
 ## Shipping and proving
 
@@ -118,6 +119,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - Who posted a remix card: `remix_asks` has no source column. Join it by time to `remix_events` (kind tap, `payload.tapAnswered`): a tap followed within a second by the ask is yobo's tap handler; an ask at remix start with no tap is yobo's start path; only an ask after a `remix_*` tool call in the agent execution is the agent's.
 
 - A job credential works only while its job is open: a delivered, failed or cancelled job answers 401 `credential_expired` whatever its expiry file says. A proof that opens, pulls or pushes a job uses an open job; a delivered job opens again only after a send-back reopens it.
+- A merchant step that passes through several states before it is complete (e.g. Needs: reading → analyze applied → writer landed → auto-filled) gets one rendered test per state asserting a forward action is present (upload, pick, continue). Never a state with no action.
+- A change on the owner-agent path (wakes, tool results the agent reads, WhatsApp delivery) is proven on dev, not on the shared local lane: the dev Cadra remix agent calls the dev yobo host, so its runs and wakes never reach the lane. The lane proves the page and worker side; name `lf: n/a, agent tools call dev` on the RR line.
 
 ## A delivery row never proves a video was or was not sent (2026-11-09)
 
