@@ -33,6 +33,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
       never bring the user's window to the front. Short checks (a few seconds each), never long wait loops;
       A CDN link that sends no CORS header (e.g. an Ad Library `fbcdn` mp4) fails "Couldn't read the video's frames":
       save the video file, reload the lab WITHOUT `?ad=` and upload the file (the old link stays bound otherwise). Results the page shows (sheets, videos) load through the lab Worker, never a direct browser fetch of a vendor CDN: without a CORS header the fetch fails with no error shown.
+      - When the team lab already read this ad, it says "Using the reading you made earlier" / "Using the brief written earlier": read that brief (its plan section included) and edit only what this run changes; re-run the reading only when the brief does not fit this product.
    2. type the product name and its **real size**. **Never ask the user for anything you can look up**. Size, in this order: the label in the photo
       (ml, g, oz) → the user's own files (product notes, photos) → the Remix KB (product research for a known
       merchant) → the product's own listing or site (web search) → a stated estimate from a similar product. Say which source you used in one line and keep going.
@@ -60,6 +61,7 @@ When someone invokes the remix skill, with or without the URL, open the browser 
       `browser_exec`, seek the result `<video>` to 6–8 times spread over its length, `drawImage` each onto one canvas
       strip, `toDataURL('image/jpeg')`, save and look at it. Check the KEPT parts too: props in the background
       (flyers, posters, screens, packaging) must not still show the old product, and an ending poster must stay a poster;
+      - A script that waits on the make keeps waiting while the progress line holds "Sending to Higgsfield" or "Higgsfield is making it"; the video is done when neither shows and the result `<video>` has a duration.
    8. save the MP4. **Download the MP4** is a `blob:` link: a click lands in the driven Chrome's own downloads folder,
       which your session may not be able to read. Instead, in `browser_exec`: `fetch(<the link's href>)` → `blob()` →
       `FileReader.readAsDataURL` → return the base64, decode it to a file in your scratchpad, and tell the user the
