@@ -114,6 +114,7 @@ Run a live proof only in a chat nobody else is using. Check the chat is quiet fi
 
 - A rig that copies an earlier rig's script takes its file prefix for screenshots and query files from the new rig id (argument or env), never the prefix left in the copy. Proof files are evidence, and a reused name silently overwrites the earlier rig's proof.
 - A web journey rig uses its own test merchant with no WhatsApp or iMessage chat bound: a web action on an org bound to someone's real chat posts its cards into that chat.
+- Before calling a remix step a dead end, read its run steps and asks (`remix_run_steps`, `remix_asks`) for the run: a needs job still running or an ask opened after your last screen means the step was loading. Report the job and ask times on the proof line.
 
 ## Fast Swap proof source
 
