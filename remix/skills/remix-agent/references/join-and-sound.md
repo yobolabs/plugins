@@ -79,6 +79,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
   2. else regenerate the part with the hit times written into the prompt (same spend rules), then measure again.
   What is left still ships; the verdict names the measured offsets. Why: video models time actions late or hold frames, so a cut-only check passes a video whose sound effects land on a still picture, and the merchant hears it at once.
 - Louder music on request: re-mux with the video stream copied and the ad's track re-laid once with `volume=<+N>dB,alimiter=limit=0.84:level=false` and the same fade; the AAC encode overshoots the limiter, so a ceiling near 0.94 still peaks at 0.0 dB. Check volumedetect: mean up by the asked amount, max at or below -1 dB.
+- The creator's end card inside the ad's only shot: give the lab only the part before the end card (its "Use only from … to", or a trimmed copy), and make her end card in code: the last made frame held to the scene's end, a fade to black, her logo. Upload that extended clip as the unit's one take so the plan keeps the ad's single scene and the export check finds no cut the ad does not have. No generated seconds pay for the logo.
 
 ## Final QA
 
