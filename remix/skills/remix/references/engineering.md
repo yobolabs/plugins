@@ -162,6 +162,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 ## Taps on yobo-owned runs
 
+- **Every tap code makes for the merchant gets its id from `askPressUuid`.** An auto press of a held ask or `needs:use` writes a tap row whose id column is a uuid; an id built from a prefix and the ask id fails the insert on every press while the caller sees a pressed result, and the run sits on the open ask.
 - A tap that code presses for her (typed go, re-drive) records its receipt with a real uuid: derive it from the idempotency key (uuid v5 or sha256 → uuid) so a replay stays a duplicate. A composed string fails the uuid column and the tap is lost.
 - A press that does not go through (failed, priced, already answered) re-posts the card it waited on, below her message, with its button. A held change never ends with zero buttons.
 
