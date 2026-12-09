@@ -332,6 +332,7 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
 
 - A submitted remix part's `input` is the provider request. Its remix id lives in `target.remixInput`.
 - Any query that matches jobs to a run uses `remixField('remixId')` (job-fields.ts), never `input->>'remixId'`. The latest run video lookup (steps/review-video.ts) depends on this; a wrong match sends a fast approve ask without the video.
+- Make jobs (paid make, [Fix it] send-backs) are rows in yobo_jobs: job_type remix_video_make, subject_id = the remix id, attempt = 1 + send-backs, facts.sendBack = her change words, failure_code on failure. ad_video_jobs and jobs hold no row for them; read yobo_jobs for "exactly one send-back" proofs.
 
 ## Join and keep scenes
 
