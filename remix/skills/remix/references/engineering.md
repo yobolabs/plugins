@@ -33,6 +33,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 - A tool result sets `shownInChat:true` only when this tool posted the merchant-visible text in this turn. It arms the owner's empty-reply tail. A card yobo posted in another path is reported as its own fact (`openAsk {askId, posted:true}` or `cardPosted {askId}`); the owner still writes one line. Never report "nothing was posted" when yobo posted a card.
 - A tool result puts the fact the owner must act on first (the open job, the open ask, the money fact): a large result reaches the agent as a cut or paged view, so a fact at the end can be missed. Order only; never drop fields to fit.
+- The owner's fact for an ask states only what is true now (`posted:false`) and the one call that posts it (`next remix_post_ask`). Yobo's safety net stays out of the owner's facts: a fact that says yobo posts it if the owner is silent makes the owner skip the post.
+- A guard that withholds a card (no picture, no text) applies to re-posts only. A card's first post always goes out, with its own line if it has no text, or the run dead-ends with nothing in the chat.
 
 - Remix code never writes a merchant-facing sentence. A fixed line can land in a language the merchant did not choose, promise work that has not started, or leave the merchant with no next step.
 - To tell the merchant something, code wakes the owner through `requestAgentTurn` with: a neutral task line (`turnText`), the facts, and the `next` step and `options` when the merchant has a choice. The owner writes the words.
