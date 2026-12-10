@@ -14,8 +14,8 @@ refuses on the agent's behalf and never tells the agent to refuse. It returns fa
 what is possible next (`{status, reason, options|next}`) — and does the best deliverable it can: deliver
 something rather than nothing. The conversation's single owner decides what to do with those facts. No skill,
 role or tool text says "refuse", "reject", "do not proceed" or "stop" as a policy. The only stops that stay are
-facts too: an auth/tenant error (`access_unavailable`), and money is spent only on her own tap (the tool posts the priced card and returns that fact; a typed
-yes on a priced card re-posts the card, it never pays). A guard that protects the merchant (an invented offer, a
+facts too: an auth/tenant error (`access_unavailable`), and money is spent only on her own ask for the work (yobo checks her credits when the work starts: enough runs it,
+short shows the paywall with one top-up button; no priced card and no priced yes). A guard that protects the merchant (an invented offer, a
 made-up product) changes the data and returns the fact; it does not refuse the call. Reviewers block any change
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
 not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-refusals`.
@@ -24,9 +24,11 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
 
 **Chat is a doorway to the web.** On WhatsApp and iMessage the agent sends ONE button or link that opens the mobile web at the start of the process (remix, Theme Packs, any ad); it never lists packs or ads, offers numbered choices or makes suggestions in chat. Every choice, suggestion and review happens in the web interface. Chat carries only the start button, status lines ("your video is ready") and the link back in. A WhatsApp or iMessage test turn whose reply holds in-chat choices is a FAIL. Why: every choice in one place, the web, where the merchant sees the whole picture; a choice offered in chat is a second journey that drifts from the web one.
 
+**No price in chat or on cards.** The agent and yobo's cards never state a price, a credit cost or "this uses credits", and never ask a priced yes before work, on any channel and for every job (video remix, static ad sets, Theme Packs, image remix). Her ask starts the work; yobo checks her credits: enough → it runs; short → the paywall with one top-up button (the credits_short fact carries it). Tool results may carry credit facts for code; owner text never repeats amounts. Reviewers send back any card or text that shows cost before work. Why: a priced confirm adds a step and a surprise she did not ask for.
+
 **P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too. Exception: on a make job her paid Submit tap is the go for the videos and no storyboard card reaches her (`references/make-job.md`).
 - Why: every extra question is a place the merchant stops. The best experience asks the least of the merchant.
-- Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, its credits on that button. Money moves only on the merchant's tap on yobo's own card for this request, never on typed words or a stale or foreign tap (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
+- Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, no price on it. Money moves only on the merchant's own ask or tap for this request, never on a stale or foreign tap (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
 - Harm guarded: a remix that waits on a confirmation the merchant already gave, and money spent without the merchant's tap.
 
 **P1 The storyboard is the contract.** Once there is a storyboard, it holds every element needed to generate the video. On a make job the session's AI review and code checks gate each storyboard in her place; the storyboard stays the contract.
@@ -62,8 +64,8 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
   regenerate only what changed, save every paid output the moment it lands. Nothing paid without a cleared budget
   (the remix lead clears runs inside the day's budget). Pricing is by size ("sizing" approach): a code
   estimate over the breakdown gives a size (XS, S, M, L), and the band sets the remix's credits. Every
-  scene is kept. The price is not per second and not capped. The size and its credits show on the message that starts the remix (SIZING.md:82, the Make tap, chat and Ad Studio). The storyboard approval message, which starts the paid videos, shows the same credits again. Rates, redo
-  factor, margin and band limits are config rows, values pending the owner. Until the rate card is set, the merchant's "About N credits" line is source seconds × the draft price per second; the sizer's credits show in the back office only.
+  scene is kept. The price is not per second and not capped. The size and its credits are never shown to the merchant: no price on the message that starts the remix, the Make tap or the storyboard approval. Rates, redo
+  factor, margin and band limits are config rows, values pending the owner. The sizer's credits show in the back office only.
 - Harm guarded: paying for seconds the ad already had, or a surprise cost (`references/fast-swap.md`).
 - Example: an 8 s ad with one 2 s product shot bills 4 s of video (Seedance floor), not 8.
 
