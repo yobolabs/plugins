@@ -28,7 +28,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
   including a cut the video model makes inside a part. Matching the slot edges is not proof (2026-11-09 run: slot cuts
   drift 0, export 133 ms longer than the ad, unseen by the slot check). Table: cut · source cut · offset on the export;
   more than 1 frame off is a fail. A miss goes to the Editor role (Cadra decides retime, split or accept); yobo only measures.
-  - Check each part's key beat time against its slot before the join. A beat past the slot end is retimed: the whole part into the slot (`setpts=(N*<slot>/<part frames>)/<fps>/TB,fps=<fps>,trim=end_frame=<slot>`), never trimming the beat off or moving the ad's cut.
+  - Check each part's key beat time against its slot before the join. A beat past the slot end is retimed: the whole part into the slot (`setpts=(N*<slot>/<part frames>)/<fps>/TB,framerate=fps=<fps>,trim=end_frame=<slot>`), never trimming the beat off or moving the ad's cut.
   - A trim of the joined video (cut its first or last N seconds) is one cut of picture and sound together at a whole frame (`trim=start_frame=<N×fps>` with `atrim=start=<N>`, a fade of a few ms at the new edge against a click); the ad's track is never re-laid, so every cut keeps its place in the music. Proof on the export: each measured hard cut moves by exactly the trim, and the audio lag against the source window is 0 ms.
 - Harm guarded: a cut 100-250 ms off the ad's music reads as a bad edit to the merchant, though every slot was correct.
 - Render whole seconds rounded UP, play the exact length; count frames from the running total; stop parts by frame
@@ -91,6 +91,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 - An overlay-only edit (logo, badge, caption drawn on top) keeps every frame's timing: render the video alone with the frame count (`-an -frames:v <input count>`), then remux the input's audio by stream copy (`-map 0:v -map 1:a -c copy`); a single pass with `-frames:v` and `-c:a copy` stops muxing before the last audio packet. Then prove it on the files: hard cuts measured on the input export and on the candidate with the same detector and threshold must be equal, and the two audio streams compare equal (`cmp` of `-map 0:a -c copy -f data -`). The card's expected cut list can differ from what a detector finds on the export; it is not the bar for this kind of edit.
   - A sound-only edit (level, music) keeps the base export's cuts the same way. Before a second candidate, measure the base export's hard cuts against the card's expected cuts; a mismatch is a pre-existing fact, reported in an FYI verdict (what is done, what waits), and the picture stays untouched unless the merchant asked for a picture change.
 - The join lays our own mark in its one ffmpeg pass, so no unmarked file exists. The final QA grabs its frames with the mark's box covered and gets one fact line naming the box. Our own mark is never a finding and never offered as a change, on the draft or the final join.
+- Conform a part whose frame rate differs from the ad's with `framerate=fps=<ad fps>` (blends), never `fps=<ad fps>` (duplicates frames): duplicated frames score as a hard cut in scdet, and the export check reads a cut the ad does not have.
 
 ## A generated part that covers several ad shots
 

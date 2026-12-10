@@ -155,6 +155,7 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - Scripted edits in a scene card select each textarea by what it is, never by index: the Redo note by its placeholder ("What's wrong, what to change"), the beat words by their content (they start with the first beat time). Opening Redo inserts the note box before the beats box, so an index read before Redo points at the note after it.
 - Make step: read the scene's Length select and the Make button's seconds before pressing Make; they can disagree (select 4 s, button 6 s). Set the select to the seconds the spend gate was called with, then press Make.
 - Make step, an ad where more of the product enters the shot (a wall, a pile, a crowd of the product): the Make words' core rules say the product never duplicates and the product count stays the same. Before Make, rewrite the PRODUCT line (the hero stays identical; the extra ones look like the same product) and the OBJECT PERMANENCE line (the only new objects are the products that visibly enter, at the storyboard's time), so the words match the storyboard.
+- Make step, one continuous shot whose camera moves after the first beat: the CAMERA block can hold only the first beat's camera ("static, never moves") for the whole shot. Before Make, rewrite CAMERA as one line per beat time (still, tilt, push-in), matching the storyboard panels, so the core rule that the camera obeys the words does not freeze the later moves.
 
 
 ## The lab keeps every video (v9.17–v9.18)
