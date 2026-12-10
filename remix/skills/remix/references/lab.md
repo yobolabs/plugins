@@ -156,6 +156,9 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - Make step: read the scene's Length select and the Make button's seconds before pressing Make; they can disagree (select 4 s, button 6 s). Set the select to the seconds the spend gate was called with, then press Make.
 - Make step, an ad where more of the product enters the shot (a wall, a pile, a crowd of the product): the Make words' core rules say the product never duplicates and the product count stays the same. Before Make, rewrite the PRODUCT line (the hero stays identical; the extra ones look like the same product) and the OBJECT PERMANENCE line (the only new objects are the products that visibly enter, at the storyboard's time), so the words match the storyboard.
 - Make step, one continuous shot whose camera moves after the first beat: the CAMERA block can hold only the first beat's camera ("static, never moves") for the whole shot. Before Make, rewrite CAMERA as one line per beat time (still, tilt, push-in), matching the storyboard panels, so the core rule that the camera obeys the words does not freeze the later moves.
+- A scene's storyboard picture can carry another scene's set in its first panels (more panels than the scene's ticked moments). Before Approve, count its panels against "N of N ticked" and check every panel shows this scene's place; on a miss, Redo with a note that names the panel count, "this scene only" and the other scene's set to leave out.
+- The make words copy the ad's whole-ad LIGHTING line into every scene. When scenes have different light, rewrite that line in each scene's words to that scene's light only, before Make.
+- "Whole ad" make mode still makes one video per scene on an ad with hard cuts (2 scenes = 2 videos of at least 4 s each). A job session plans one record unit per scene before the video_part spend; the ad's cut then lands exactly on the join.
 
 
 ## The lab keeps every video (v9.17–v9.18)
