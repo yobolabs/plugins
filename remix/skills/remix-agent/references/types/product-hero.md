@@ -18,3 +18,4 @@ Back to [SKILL.md](../../SKILL.md). Load when a product moves through the shot(s
 ingredients must be a believable recipe for the merchant's product, with its MAIN raw ingredient in the most visible
 slot (the biggest pile, the first pour). Write this into the prompt; a 1:1 ingredient swap is not enough.
 On a swap this usually means more than one thing changes: use the storyboard pipeline (`../fast-swap.md` → "Swap only when ONE thing changes").
+- When every shot shows only copies of the product moving as rigid objects (fanning, spinning, stacking, orbiting) with no people or speech, build the shots in code from the merchant's photo cut-out (`content-creation:motion-graphics`): measure hub, size and spread curve from a few source frames, and match the ad's cut frames. It keeps the label exact (P5) and pays for nothing (P4); a video model redraws the label.
