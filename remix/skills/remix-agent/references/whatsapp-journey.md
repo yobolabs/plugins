@@ -101,6 +101,7 @@ answers; the matcher never swaps products.
 - **A typed answer to a choice ask counts as the choice.** A held list is released by every path that promises it: a typed change at a breakdown choice is the choice, and the list no longer waits behind an unanswered one.
 - **"Add another product" lists close when the needs list is used.** A press already on such a list is answered first, never dropped.
 - **A typed decline reaches the leave-out check for needs questions as well as rows.** Otherwise it is saved as the answer and echoed back.
+- Who answers a needs question is decided by naming only what nobody but the merchant can know (price, offer, code, dates and times, the product's physical facts, whether to drop the ad's core idea, confirming the product); every other question is the agent's, filled from the business facts with a suggestion. A contact detail is the agent's only when it is stored, else the merchant's. Never decide by matching words of the agent-owned kinds (copy, call to action): each new wording slips past.
 - **Plain text caps at 4096 characters and an interactive body at 1024.** Split a long plain list at 4096 rather than sending it as many messages, and keep interactive bodies within 1024.
 
 ## Getting the ad in (front entry)
