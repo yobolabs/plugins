@@ -100,6 +100,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 - Trim only each piece's outer end to its ad shot's length. Hold the end frame (`holdMs`) when a piece is short.
 - Every ad cut then sits on a join, never inside a clip.
 - Never ask for a second render to fix timing. Only a clip whose inner cut is missing or too far from the ad's shot change goes to `unfixable` (one split remake, then the finding).
+- A kept part that ends inside a continuous shot ends on the last frame before the old product first shows (measure it on a frame strip); a template scene edge after that frame keeps the old product on screen. The join there is a hard cut: a generated part's background never matches the ad's frame for frame.
 
 ## Keep scenes in the full-run join
 
