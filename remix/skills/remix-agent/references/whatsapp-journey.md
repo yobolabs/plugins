@@ -4,7 +4,7 @@ Back to [SKILL.md](../SKILL.md). Read when adding, changing or debugging any cha
 
 ## Principle
 
-Chat is a doorway to the web ([SKILL.md](../SKILL.md) § Principles): rows below that put choices in chat (ad options, picks, numbered lists) are being retired; build no new in-chat choice, and send the start button or link instead.
+Chat is a doorway to the web ([SKILL.md](../SKILL.md) § Principles). On WhatsApp and iMessage a remix question is the owner's words plus one button into the matching mobile web page (run page, gallery, pricing). Choices (products, packs, ads, Looks good / Change, Make it) are made on the page, never as buttons or a list in the chat. The owner posts the exact webLink marker its fact carries and names no button. Web Main Chat keeps its cards. Rows below that describe in-chat choices are the old journey.
 
 Fixed actions are deterministic and bypass the agent. A button tap is routed by msg-api to yobo, which moves the remix
 on itself (an idempotent advance of the run). The agent (one general chat agent) only handles free text and questions,

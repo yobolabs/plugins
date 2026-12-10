@@ -162,6 +162,9 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - The make words copy the ad's whole-ad LIGHTING line into every scene. When scenes have different light, rewrite that line in each scene's words to that scene's light only, before Make.
 - "Whole ad" make mode still makes one video per scene on an ad with hard cuts (2 scenes = 2 videos of at least 4 s each). A job session plans one record unit per scene before the video_part spend; the ad's cut then lands exactly on the join.
 - Check the plan answers "Not a swap" for a product seen only in a reflection (mirror, window): take the storyboard path (Next) and use one "Put my <product> in the storyboard" picture from the ad's real frames, so the mirror, light and angle stay the ad's.
+- A food photo shot on a plate: Flare copies the plate into the storyboard instead of the ad's serving piece (board, tray, box). When the ad's piece must stay, write it in the scene words and the Redo note ("straight on the ad's wooden board, no plate").
+- Split-screen ad (several panels stacked in one frame): measure each panel's rows and appear frame, crop the panel that shows the product into its own clip (labels removed first) and run the lab on that clip only. Keep the product-free panels from the cleaned ad, then rebuild the full frame in code: the made part cropped back to the panel's ratio and overlaid at the panel's rows and frames, panel labels drawn as overlays, the ad's audio laid once. Only the product panel's seconds are paid, and every panel reveal stays on the ad's frame.
+- A short clip read as two scenes with a last fraction-of-a-second "logo bumper" scene: check scdet on those frames; no hard cut → press Join with the next scene in step 5 before any storyboard, so one continuous shot stays one video.
 
 
 ## The lab keeps every video (v9.17–v9.18)
