@@ -4,6 +4,8 @@ Back to [SKILL.md](../SKILL.md). Read when adding, changing or debugging any cha
 
 ## Principle
 
+Chat is a doorway to the web ([SKILL.md](../SKILL.md) § Principles): rows below that put choices in chat (ad options, picks, numbered lists) are being retired; build no new in-chat choice, and send the start button or link instead.
+
 Fixed actions are deterministic and bypass the agent. A button tap is routed by msg-api to yobo, which moves the remix
 on itself (an idempotent advance of the run). The agent (one general chat agent) only handles free text and questions,
 via typed remix tools (`remix_start/get/set/scene/make/approve/edit` + payment tools), never a free-form `call_tool`

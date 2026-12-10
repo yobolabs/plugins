@@ -25,6 +25,8 @@ open and drive the lab per `references/lab.md`. Users install nothing.
 
 **Owner speaks.** Remix code never writes a merchant-facing sentence. It hands the owner facts, a neutral task line and the next step with its options; the owner writes the words in the merchant's language. Cards (pictures and buttons) stay yobo's. Contract: [`references/engineering.md`](references/engineering.md) § Owner wakes.
 
+**Chat is a doorway to the web:** on WhatsApp and iMessage only a start button or link; every choice and suggestion happens in the mobile web ([`../remix-agent/SKILL.md`](../remix-agent/SKILL.md) § Principles).
+
 P1–P6 live once in [`../remix-agent/SKILL.md`](../remix-agent/SKILL.md) (the Cadra agent body); read them first.
 
 ## The fixed pipeline (no step optional, none skippable)

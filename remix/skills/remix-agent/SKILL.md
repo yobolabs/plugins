@@ -22,6 +22,8 @@ not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-
 
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
 
+**Chat is a doorway to the web.** On WhatsApp and iMessage the agent sends ONE button or link that opens the mobile web at the start of the process (remix, Theme Packs, any ad); it never lists packs or ads, offers numbered choices or makes suggestions in chat. Every choice, suggestion and review happens in the web interface. Chat carries only the start button, status lines ("your video is ready") and the link back in. A WhatsApp or iMessage test turn whose reply holds in-chat choices is a FAIL. Why: every choice in one place, the web, where the merchant sees the whole picture; a choice offered in chat is a second journey that drifts from the web one.
+
 **P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too. Exception: on a make job her paid Submit tap is the go for the videos and no storyboard card reaches her (`references/make-job.md`).
 - Why: every extra question is a place the merchant stops. The best experience asks the least of the merchant.
 - Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, its credits on that button. Money moves only on the merchant's tap on yobo's own card for this request, never on typed words or a stale or foreign tap (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
