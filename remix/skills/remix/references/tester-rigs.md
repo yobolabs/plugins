@@ -48,3 +48,9 @@ Web login for a WhatsApp test phone's own org: mint a dev chat-entry link throug
 - Web rig, held hero ask: the buttons are in the remix pane (chat card → "Open What we need" → chip). The button path draws storyboards in the worker with no Storyboard role run; a role-speed proof needs owner handoff turns (or a local replay), not gallery runs.
 - A card counts as having buttons only when each label's text node sits inside an enabled `<button>` (`closest('button')`, not disabled). Labels in prose or list items are not buttons, even when the screenshot reads the same.
 - Grade a needs-question fix by behaviour: what Main Chat and the Needs page ask the merchant. A stored question's `answeredBy` is the writer's raw mark and the owner is decided at read, so a stored "merchant" is not a fail by itself.
+- A rig selects a product by the card's data-remix-tap (needs:r…) or the exact product name, never by position in the button list: org-switcher entries are buttons and a wrong click can switch the shared login's org.
+- A card that shows no buttons on web is read from the page's own history call (`/api/v1/copilot/webchat/main/history`): the card row needs contentRich (kind "buttons") and its remixId; a null contentRich is a payload fault, not a render fault. Report ids and keys only, never her text.
+
+## Lane proofs read by the lane owner
+
+A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
