@@ -265,6 +265,7 @@ English text only), so the rules live there, once:
 - A remix started on WhatsApp moves to the Yobo web side chat after the link ("Set up your remix in Yobo chat.", [Continue in Yobo]). The merchant sees it inside WhatsApp's in-app browser: a top bar with Done, the domain and a menu, plus a bottom toolbar (about 114 pt + 80 pt). That page is the main remix chat surface. Design and audit it at 390 px inside that frame, not in the desktop app.
 - WhatsApp gives the business no event when the merchant taps Done. The page sees only `visibilitychange` (hidden) and `pagehide`. Any "after Done" WhatsApp line goes through yobo `web-surface.ts` `webAway` with the nudge-once claim.
 - A typed or tapped pick in web chat is the answer. The card shows the pick and the thread posts no echo bubble.
+- A WhatsApp- or iMessage-bound run's web chat mirrors the chat thread, whose cards are words plus one web link with no buttons. Web pages draw the run's own choices (Fix it / Keep it, approve) from the run itself; never hide them on the assumption that a chat card carries them.
 
 ## No bare links to a merchant 
 
