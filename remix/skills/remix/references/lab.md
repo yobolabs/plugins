@@ -149,6 +149,7 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - "Cut the ad (free)" re-encodes the trimmed ad in the browser, often far larger than the source; over 14 MB the reading refuses ("Reading takes videos up to 14 MB"). To use only part of an ad, trim it with ffmpeg (`trim=end_frame=<cut frame>`, crf about 23, audio copied or aac) and load that file with the "Use only from … to" boxes empty.
 - Make says "<model> is not reachable with this key" for every model: read `#keyStatus`. A Cadra 5xx there (524, 502) is a failed key check, not a key without access: fire the key check again (`change` event on `#key`), wait for "The video tools are ready", then Make with the model the brief names. Never switch to another model on that message alone.
 - Before Make, read each `@ImageN` line of the words. A photo of the same product (a pair, a second angle) bound as `PROP` becomes a second object in the video: rewrite that line to "the same <product> as @Image2; the ad shows it <N> time(s)" with the count from the storyboard.
+- A make-job session that needs a picture of the local job page takes it with the browser-use CLI on its own Agent Chrome slot. Headless Chrome `--screenshot` can hang on that page; the job page's `{"status":"serving"}` line is the open proof, and a missing screenshot never holds the verdict.
 
 
 ## The lab keeps every video (v9.17–v9.18)
