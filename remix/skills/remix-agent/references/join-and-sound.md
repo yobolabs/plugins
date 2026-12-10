@@ -102,6 +102,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 - Every ad cut then sits on a join, never inside a clip.
 - Never ask for a second render to fix timing. Only a clip whose inner cut is missing or too far from the ad's shot change goes to `unfixable` (one split remake, then the finding).
 - A kept part that ends inside a continuous shot ends on the last frame before the old product first shows (measure it on a frame strip); a template scene edge after that frame keeps the old product on screen. The join there is a hard cut: a generated part's background never matches the ad's frame for frame.
+- Before the join, run scdet on the part itself and match each of its cuts to an ad cut. A cut the part made inside one ad shot (a jump the model added) gets a short dissolve inside that piece (hold the last frame before the jump for 2-3 frames, then xfade 0.1-0.15 s into the frames after it), so the export's cut list stays exactly the ad's. Check the export with scdet: every score above the ad's own highest non-cut score must sit on an ad cut frame.
 
 ## Keep scenes in the full-run join
 
