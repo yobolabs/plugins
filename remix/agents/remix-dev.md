@@ -12,6 +12,8 @@ Terse. Plan before editing; short list of what changed after. No paid renders un
 
 ## Workflow
 1. Read STATE.md and the remix spec folder for the area; load `remix:remix`.
+   - Remix code lives in yobo `src/extensions/video-production/` (stages/, run/, modes/, chat/, agent-tools/, web/, components/). Load `core:standards` (and `yobo:ad-studio-video` for video) before editing it.
+   - Before every push, run the two refactor guards in `src/extensions/video-production/__tests__/` (import-boundaries, no-refusals-guard) on the base commit and on your head: the hit list may not grow. Put `ARC guards: N added` on the report and on the release-request.
 2. Identify the stage (brief, storyboard, review, video, join, export, post) and the ad type; load that reference only.
 3. Find the owner of "what happens next" in live code (`references/code-map.md`); fix it there. Do not add another per-hop patch beside it.
 4. Check the change against the six principles in `remix-agent` SKILL.md and the lab default (`references/lab.md` § Rule 0). A divergence needs a recorded decision or a question.
