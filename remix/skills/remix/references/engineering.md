@@ -53,7 +53,7 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 ## Shipping and proving
 
 - A change that deletes remix imports lowers the import-boundary counts: run `npx tsx src/extensions/remix/__tests__/import-boundaries.lower.ts` and commit the baseline in the same change (never raise it by hand). A rebase conflict in `import-boundaries.baseline.json`: take develop's file, run lower.ts again, commit.
-  - The ratchet counts each dynamic `import()` site. Reach a module already imported in the file through one helper per module (`const svc = () => import('<module>')`) instead of a new `import()` line; use a static import when the module is in the same home and has no load-time side effects.
+  - The ratchet counts every `await import()` site (remixDynamic and the per-file deep import list), a log line's included. Load a module the file needs with a static import, or inject it through the ports the caller already wires; never add a dynamic import.
   - A change that adds an `import()` runs `import-boundaries.test.ts` (mini-run) on origin/develop plus the change before its release-request, not the lowerer on its own branch: develop's baseline moves.
 - Code that needs a ready ad's shot measure reads it through `templateMeasureFromOf` (teardown-finish.ts): the pinned re-read, else the reading its runs copy (`donorBlueprintOf`), else its own `config.cuts` on the template media frame grid (`configMeasureOf`). Most ready ads have no live reading, so a pinned-only read skips them. Never build pieces on a millisecond grid: a run splits only more than one frame from an edge. Spans in `config.plan.dropped` (the creator end card) are never run scenes and need no per-piece work.
 - A backfill that starts agent runs (the ready-ad piece-text backfill) returns when the runs start, not when they land. Repeat its dry run until the count stops falling before reporting a read-back; a single dry run right after the write over-counts.
@@ -309,6 +309,7 @@ Facts from the 2026-11-06 recovery (investor org 4115):
 - **Never emulate the merchant's taps**. A recovery moves the run
   server-side (the same code path a tap calls, run as the system), never as a fake inbound from the merchant's
   number. Where only a merchant press can move it, the merchant presses.
+- A recovery script that delivers or moves a job reads the job card's pinned board version and its transitions in the dry run, and walks only legal edges (a terminal lane has none). A missing edge is the agents lead's board change (new version + card re-pin) before the apply; never add an edge from yobo.
 Never a human takeover reply for a pipeline failure. Harm if not: the merchant sees silence, then a person
 apologising, instead of a product that works.
 
