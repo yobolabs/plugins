@@ -37,6 +37,8 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 Before a dev remix proof, count the proof org's open runs. Run proofs in an org with one open run at a time, so a fresh proof does not resume an old run.
 
+A proof that needs a fresh run starts from a ready ad the org never used: "Use" on a used ad reopens that org's old run and no new owner turn fires. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty).
+
 ## WebKit pane and entry links
 
 Web login for a WhatsApp test phone's own org: mint a dev chat-entry link through the msg-api caller route. A cmux WKWebView pane does not keep the entry session, so prove it in Chromium.
@@ -44,3 +46,5 @@ Web login for a WhatsApp test phone's own org: mint a dev chat-entry link throug
 ## Web rig: held hero ask and the button path
 
 - Web rig, held hero ask: the buttons are in the remix pane (chat card → "Open What we need" → chip). The button path draws storyboards in the worker with no Storyboard role run; a role-speed proof needs owner handoff turns (or a local replay), not gallery runs.
+- A card counts as having buttons only when each label's text node sits inside an enabled `<button>` (`closest('button')`, not disabled). Labels in prose or list items are not buttons, even when the screenshot reads the same.
+- Grade a needs-question fix by behaviour: what Main Chat and the Needs page ask the merchant. A stored question's `answeredBy` is the writer's raw mark and the owner is decided at read, so a stored "merchant" is not a fail by itself.
