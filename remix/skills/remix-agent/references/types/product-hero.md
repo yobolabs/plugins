@@ -10,6 +10,7 @@ Back to [SKILL.md](../../SKILL.md). Load when a product moves through the shot(s
 - Re-theme every scene: purpose -> fit -> new idea (smallest change, source style kept, each scene its own product, no two scenes share an idea). A scene that does not fit is re-themed, never dropped; the closing brand or call-to-action scene is always kept. "Use this idea" is the merchant's tap, never automatic.
 - First frame exactness: pick the video model that opens on an exact frame; per-scene clips are allowed here (no voices).
 - The product stores one keyframe sheet per moving scene (moments = first frame, beat starts, stars, last frame). Known gap: a change over time with no beat or star (a colour change, a morph between items) is not planned as a moment, so the sheet misses it (builder map: `remix` skill `references/code-map.md`).
+- An ad whose trick recolours the product (a creature or effect turns it another colour): the merchant's product keeps its real colours in every frame. Move the change onto the ad's character or set, using a colour her product really has (P5): a recoloured product is a variant she never supplied.
 - Product sheet: turnaround from the merchant's own photos only, never a frame of the source ad.
 
 ## Making-of ads (ingredients turn into the product)
