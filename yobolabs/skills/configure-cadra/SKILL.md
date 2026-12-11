@@ -47,8 +47,7 @@ prod.
 ## PROD agent changes need a review gate id (HARD RULE, hook-enforced)
 
 Every change to a **prod** Cadra agent's config needs an approved review id from the agent architect
-before it is written: root prompt, intent, model, harness / run rules, a role (content, belt, promote),
-a skill (template, reference, link), a tool row, or a deploy-pointer promote. Dev needs no id.
+before it is written: a `cadra agent promote --apply`, a deploy-pointer move or a rollback. Dev needs no id.
 
 - A harness change on a gated agent is three gated commands: write (harnesses.update), cut (pinOverrides harness → the new harness_versions.id), move. The update response and harnesses.get carry only the version number, never the row id: read it with a read-only select (harness_id + version) between the write and the cut, and ask the lead for a cut id and a move id up front.
 
@@ -93,12 +92,7 @@ For an agent on the no-net-growth list, the gate-log row carries `footprint: bef
   the gate above. Route them through the release captain only when they ship bundled with code or system
   changes in the same release.
 - **Speed and cache contract on every agent write.** Before saving an agent, role, skill or tool change, check: root instructions within the agent's size budget (an index of skills, detail in skill references); tool text within budget, rarely used tools deferred; one model and one provider key for the whole chat path (root, roles, fallback); no preview models; nothing that rewrites earlier conversation text. Report each check as a fact in the write result; show a breach to the owner with the measured value, never save it silently.
-- **Before touching a live prod agent:**
-  1. Add a root `STATE.md` DEPLOY-LOCK row `cadra · prod agent <id>`. One session per agent at a time.
-  2. Save the current version/pin and an undo file.
-  3. Change one thing. Save it as a NEW version; never edit the pinned live version in place.
-  4. Run one real prod proof turn (`references/prod-releases.md` § Proof turns).
-  5. Keep the old version for one-step rollback. Report the old and new version ids.
+- **Before touching a live prod agent:** a prod agent changes only by `cadra agent promote` from its proven dev twin (§ Promote a whole agent version), under a root `STATE.md` DEPLOY-LOCK row `cadra · prod agent <id>` (one session per agent at a time) with the current version/pin saved as the undo, then one real prod proof turn (`references/prod-releases.md` § Proof turns). The only direct prod write is a deploy-pointer rollback.
 - Dev agent first, always.
 
 ## Compare an agent between two environments (`cadra agent diff`, read-only)
@@ -132,6 +126,8 @@ cadra agent diff --help                                 # usage and the full lis
 - The context repo is main-only. Gate-log pushes there need the branch override; it has no develop branch.
 
 ## Promote a whole agent version, env → env (`cadra agent promote`, p151)
+
+Every promote ends with `cadra agent diff` at parity (0 differing rows), or with every differing row named as an open item; a promote that leaves rows is not done.
 - Model policy: remix roles, the teardown agent, Remix Product Discovery and every remix_* text AI function run `openai/gpt-6.1-sol` through the org OpenRouter row. Other agents keep their agreed model; image and video-input steps keep theirs. Moving any other agent is an ask to the owner.
 - A promote keeps the TARGET role lock's provider and model. After every promote, read back each role lock's and agent's model and confirm it matches the policy above.
 
