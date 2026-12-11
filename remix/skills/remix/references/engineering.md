@@ -655,6 +655,7 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 - Seedance facts (7 days to 2026-11-13): `seedance-2.0` had 9 of 68 parts over 10 minutes, with 5 timing out at the deadline while the provider kept them queued. `seedance-2.5` had 0 of 13 over 5 minutes. Merchant credits are per tier, not per model.
 - The Homebrew aws CLI is broken on the Mac (`_cffi_backend`). Use `@aws-sdk/client-s3` through `createRequire('<yobo-repo>/package.json')` under `secret-run`.
 - `secret-run ENVF=file:<path>` puts the whole file into `$ENVF`; it does not export the variables. Parse the file in the child process.
+- A dev DB read wrapper that takes a SQL file returns empty output and no error when the file lacks a trailing semicolon: end every file with `;`.
 - Payment tools (`remix_payment_options`, `remix_checkout`) work only inside a live WhatsApp turn. A direct call cannot prove them. Never put them in a cut without that proof.
 - Dev test credits are unlimited through the dev-only `ads_gen.credits_unlimited` switch (dev seed script). Never set it on prod. It is a dev-only test setting on the CAD-1252 review list, the one intended dev/prod difference until that list rules.
 - Local loop: saving a tsx-watch worker file restarts it and kills in-flight renders (BullMQ marks them completed). Check that no run is in `rendering` or `queued` before saving.
