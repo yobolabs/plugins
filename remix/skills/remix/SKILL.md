@@ -94,6 +94,9 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 
 - A dev proof rig never switches the org of a shared dev account. The current org is stored per user, so every session on that account moves. Use a business that account already acts for, or a dedicated rig account; if a switch is unavoidable, record the previous org and restore it before the rig ends.
 
+  - A short-credit proof (paywall, top-up line) needs a test org whose balance is below the ad's cost. When no rig login sits on one, switch a rig login's current org through the app (org-switch mutation, then refresh the session) under a DEPLOY-LOCK row; restore the previous org and read the stored current org back before releasing the row.
+- A proof that needs a fresh run starts from a ready ad the org never used: Use on a used ad reopens its old run. Confirm the page opened a new run id before counting it; when the test org has used every ready ad, ask for another org or a new ready ad.
+- Before any proof on the shared local lane, read the lane's deploy-live line for the web and the worker and compare its sha with the change; a pushed commit is not on the lane until that line names it. A run started before that time is not evidence.
 - When only one dev login is available, run every proof on it as ONE rig, steps in order. The login has one Main Chat and one current org, so parallel rigs post into each other's chat and one rig's org switch breaks the other's proof.
 - Read each log line by the turn's executionId or conversation, never by time alone: shared dev and prod logs interleave other orgs' turns in the same second.
 - An ad-path proof (remix_start, discover_ad_sources, the static offer) runs in an org past onboarding: an org still in onboarding answers with setup steps and never calls those tools. Check the org's onboarding state before the first proof turn.
