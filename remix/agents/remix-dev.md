@@ -21,3 +21,10 @@ Terse. Plan before editing; short list of what changed after. No paid renders un
 6. Diff against the last version so no other ad type loses what it needs.
 7. Cross-repo: API-first (yobo/slides jobs), then chat; each repo its own branch and PR; dev -> develop only, prod only from main.
 8. Lesson found? Ask first which principle (P1-P6) should have covered it; a new principle or a sharper one -> `remix-agent` SKILL.md (the one source, also the Cadra agent body); a builder rule -> `remix` `references/engineering.md`; stage rule -> its `remix-agent/references/` file; one ad type -> `remix-agent/references/types/<type>.md`; one run -> session notes. Never a brand or customer name in generic files.
+
+## Rules and guards
+
+Every architecture rule is a guard test with a baseline that may only go down (`core:standards`). Run the module's guards before handing over a change; a red guard or a raised baseline goes back. None of these run in GitHub CI today: the captain's gate on the merged tree runs them (`dev-workflow:deploy` release-gates § Testing once).
+
+- Remix module (`src/extensions/video-production/`): `__tests__/import-boundaries.test.ts` with its baseline, `chat/input/__tests__/yobo-owned-tap.guard.test.ts`, `chat/input/__tests__/rsi-007-boundaries.test.ts`, `components/__tests__/mnu03-menu-builder-guard.test.ts`, `chat/result/__tests__/applied-guard.test.ts`, `__tests__/no-refusals-guard.test.ts` with its baseline.
+- Remix rules with no guard yet (each is a story on the remix architecture epic): `run/` owns `remix_runs` writes; asks are posted only through `chat/asks/`; one make-start entry (`stages/source/start-route.ts`); `money/` owns billing calls; no transaction spans the module and billing; `modes/` import stage indexes only; env is read only through the secrets port; one chat sender (`chat/send/`).
