@@ -24,7 +24,7 @@ Terse. Plan before editing; short list of what changed after. No paid renders un
 
 ## Rules and guards
 
-Every architecture rule is a guard test with a baseline that may only go down (`core:standards`). Run the module's guards before handing over a change; a red guard or a raised baseline goes back. None of these run in GitHub CI today: the captain's gate on the merged tree runs them (`dev-workflow:deploy` release-gates § Testing once).
+Only critical foundational rules have guards (`core:standards`): money and paid starts, tenancy, a single writer, every state has an exit, the model gateway. Each is a ratchet (only a new break fails) that the captain's gate on the merged tree runs (`dev-workflow:deploy` release-gates § Testing once). Run the module's guards before handing over a change; a red guard goes back. Size, naming and import-style checks are not gate guards.
 
-- Remix module (`src/extensions/video-production/`): `__tests__/import-boundaries.test.ts` with its baseline, `chat/input/__tests__/yobo-owned-tap.guard.test.ts`, `chat/input/__tests__/rsi-007-boundaries.test.ts`, `components/__tests__/mnu03-menu-builder-guard.test.ts`, `chat/result/__tests__/applied-guard.test.ts`, `__tests__/no-refusals-guard.test.ts` with its baseline.
-- Remix rules with no guard yet (each is a story on the remix architecture epic): `run/` owns `remix_runs` writes; asks are posted only through `chat/asks/`; one make-start entry (`stages/source/start-route.ts`); `money/` owns billing calls; no transaction spans the module and billing; `modes/` import stage indexes only; env is read only through the secrets port; one chat sender (`chat/send/`).
+- Guarded: one chat-input resolver (`src/extensions/video-production/chat/input/__tests__/yobo-owned-tap.guard.test.ts`).
+- No guard yet (each is a story on the remix architecture epic): `run/` is the single writer of `remix_runs`; asks are posted only through `chat/asks/`; one make-start entry for paid starts (`stages/source/start-route.ts`); `money/` owns billing calls and no transaction spans the module and billing; every run state has an exit.
