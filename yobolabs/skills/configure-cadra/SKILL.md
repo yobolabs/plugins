@@ -84,13 +84,12 @@ Dev agents are release-pinned too: an edit changes HEAD only; a proof counts onl
 
 For an agent on the no-net-growth list, the gate-log row carries `footprint: before=<footprint.sh line> after=<predicted line>`. The guard denies the write without it, and the denial does not spend the gate id. Write the field in the row before the first gated command.
 
-## Agent config is applied by you, not the release captain
+## Agent config: dev by you, prod by the release captain
 
 - A new task kind whose instructions live in a skill reference gets ONE trigger line in the agent's root instruction ("A task that starts with <MARKER> …: activate skill <name> and follow references/<file>.md"), placed before any root rule that could answer that task first. Skills load just-in-time: without the trigger the agent never opens the reference. Prove it on dev by the run log showing activate_skill and a read of that file.
-- Agent config changes (roles, skills, tool rows, agent settings, prompts) are not a deploy. Your own session
-  applies them: undo file before, read-back after, dev first, then prod under your task's approval rules and
-  the gate above. Route them through the release captain only when they ship bundled with code or system
-  changes in the same release.
+- Agent config changes (roles, skills, tool rows, agent settings, prompts): your own session writes them on dev,
+  undo file before, read-back after. Prod is a train item (`rel-agent`): the agents lead gives the GO for that
+  sealed dev release and the release captain runs the promote (`dev-workflow:deploy` references/agents-promote.md).
 - **Speed and cache contract on every agent write.** Before saving an agent, role, skill or tool change, check: root instructions within the agent's size budget (an index of skills, detail in skill references); tool text within budget, rarely used tools deferred; one model and one provider key for the whole chat path (root, roles, fallback); no preview models; nothing that rewrites earlier conversation text. Report each check as a fact in the write result; show a breach to the owner with the measured value, never save it silently.
 - **Before touching a live prod agent:** a prod agent changes only by `cadra agent promote` from its proven dev twin (§ Promote a whole agent version), under a root `STATE.md` DEPLOY-LOCK row `cadra · prod agent <id>` (one session per agent at a time) with the current version/pin saved as the undo, then one real prod proof turn (`references/prod-releases.md` § Proof turns). The only direct prod write is a deploy-pointer rollback.
 - Dev agent first, always.
