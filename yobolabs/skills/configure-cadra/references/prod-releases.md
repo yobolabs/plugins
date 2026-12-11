@@ -187,6 +187,7 @@ A cut from a version can add a skill but not remove one; a skill pin with `versi
 ## Remove a tool from a cut
 
 Remove a tool the base pins natively with `snapshotPatch: {coreRole: {removeTools: [toolId]}}` on a `{fromVersionId}` base. This drops the native pin and the coreRole tool uuid and tool setting entries together.
+A tool pinned natively in a release can be absent from the agent belt (agent_tools, coreRole tool list). Before set-tools, compare the release pins with the belt; a tool only in the snapshot is removed with snapshotPatch.coreRole.removeTools in the next cut.
 
 ## Agent and role promotes are rows of the release train
 
