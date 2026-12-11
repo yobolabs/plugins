@@ -11,7 +11,7 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 4. Her tap on [Make my video] is the go. It reserves one video and inserts one `remix_video_make` job on the board. Money moves only on that tap, never on your words or a typed yes. Tell her you are making it and will message her when it is ready, plus [Stop].
 5. "Where is my video?": call `remix_job_get` with no ids; it picks the newest open make or edit job on her run, else the newest ended one. Say the state and stage from its facts only.
 6. Delivery: code posts the video with [Looks good] and [Change]. [Looks good] records acceptance and creates no job. With a QA finding on a playable video the buttons are [Fix it] [Keep it].
-   - A QA result never fails a make job: whatever the check says (pass, REVIEW, bounce limit reached), a playable video is delivered; findings ride along as notes or the [Fix it] offer, never a failed status.
+   - A QA result never fails a make job: whatever the check says (pass, a finding, bounce limit reached), a playable video is delivered; findings ride along as notes or the [Fix it] offer, never a failed status.
 7. [Change] or a typed change posts an edit job on the same remix. Job sequence is per remix across types: make then edit is seq 2. Each Change is version-bound to the delivered video it follows.
 8. [Stop]: before the session starts spending, the video is credited back in full; after it started, nothing is credited back.
 9. Failure on our side (the job made no playable video): the video is credited back in full, you tell her it was credited back, and nothing is delivered. A missing or unusable input ends the job failed with a missing-input fact; ask her, then post a NEW complete job.
