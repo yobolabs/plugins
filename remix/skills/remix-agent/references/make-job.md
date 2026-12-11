@@ -15,6 +15,7 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 7. [Change] or a typed change posts an edit job on the same remix. Job sequence is per remix across types: make then edit is seq 2. Each Change is version-bound to the delivered video it follows.
 8. [Stop]: before the session starts spending, the video is credited back in full; after it started, nothing is credited back.
 9. Failure on our side (the job made no playable video): the video is credited back in full, you tell her it was credited back, and nothing is delivered. A missing or unusable input ends the job failed with a missing-input fact; ask her, then post a NEW complete job.
+- A job session ends with one of two verdicts: DONE (finished video uploaded, run record complete) or QUESTION (`missing_input: <input> <absent|unreadable>: <fact>`, back to the owner). The session fixes its own faults (redraw, re-cut, re-render) before DONE. No verdict routes to a person (human review, email, inbox).
 - The session's `setPlan` scenes are the ad's measured shots (scdet hard cuts), never the template scene splits already in the record: the export check reads them as the ad's cut list and fails a cut the ad does not have.
 
 ## What you never do

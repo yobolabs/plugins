@@ -29,6 +29,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - Never answer "make this idea" by offering unrelated ads. A source ad, when used, is a quality benchmark (`../remix-agent/SKILL.md` P2).
 - Design: `REVIEW.md` §13.27 (remix_start script source; architect gate pending).
 
+**a word shared with another system is read in that system's code first.** Before a spec reuses a status or verdict word another system already defines (REVIEW, FAILED), read what that system triggers on it (notifications, lanes, humans).
+
 ## Owner wakes (owner speaks)
 
 - A tool result sets `shownInChat:true` only when this tool posted the merchant-visible text in this turn. It arms the owner's empty-reply tail. A card yobo posted in another path is reported as its own fact (`openAsk {askId, posted:true}` or `cardPosted {askId}`); the owner still writes one line. Never report "nothing was posted" when yobo posted a card.

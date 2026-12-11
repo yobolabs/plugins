@@ -19,6 +19,7 @@ The prod-watch session tracks every real prod remix run. The detail (stall, staf
 13. **Judge a missed block or false claim only after reading every successful save tool in the execution**, including `_childSaves` in handoff results, not only the failed tool's own retry. A result of `started: 0` or `moved: false` does not prove a no-op (a woken run can still advance a step).
 14. **Due-sweep: flag only a run in a WORK step** (needs, brief, teardown, storyboards, parts, joining) with a past `next_wake_at`, no open ask and no running job. A past wake on a merchant wait is normal.
 15. **Test orgs and fictional-contact runs are not merchants.** Leave them out of every count.
+16. **A cancel names the exec's card id and org read from the exec row.** A run picked by time alone may be another merchant's job.
 
 A Stop hook enforces rule 2 for sessions named `*prodwatch*` (chief-of-staff `hooks/prodwatch-stop-guard.py`). It blocks a stop whose last message asks the owner whether to forward or send.
 - Sweep msg-api `messages.metadata->'dropped'` reasons for remix kinds (remix_needs, review_storyboards, review_videos) daily. A rising count of any reason means merchants are missing a card: check whether the drop was intended (her own turn) or a wake answer, and card the gap.

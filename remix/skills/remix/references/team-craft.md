@@ -14,3 +14,5 @@ Rules the team's own remixes proved (2+ posts or a seen result). Source and evid
 - Image-to-video starts from the brand's own stills; a real hook stays real footage.
 - Last pass: delete anything that reads as generated (drawn effects, CGI props, cut-out plates).
 - Motion graphics (hyperframes route): write the motion plan with a ban list and a seam ledger before animating.
+- Held photo cut on the ad's cut frames: when the photo already matches the frame's aspect ratio, alternate a wide framing (whole product) and a close framing (zoom at least about 1.4x the wide, shifted sideways) at each cut. Small zoom or offset changes do not read as a cut and fail the export cut check; run the cut detector on the output and compare it with the ad's cut frames before upload.
+- Before framing a merchant photo, look for burned-in text (social captions, stickers) and frame every shot, wide and close alike, so that text is outside the frame; text that shows in some shots and not others flickers at the cuts.
