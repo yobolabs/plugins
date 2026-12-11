@@ -9,7 +9,7 @@ A Remotion (React/TypeScript) project that renders **transparent-background moti
 
 ## Project location
 
-`content-creation/skills/remotion-overlays/` — a self-contained Node project (Remotion 4, React 19, zod 4). Run `npm install` once before first render. `node_modules/` is git-ignored.
+`content-creation/skills/remotion-overlays/` — a self-contained Node project (Remotion 4, React 19, zod 4). Never `npm install` inside the plugin folder: before a render, sync it to a cache copy (`rsync -a --delete --exclude node_modules <skill dir>/ ~/.cache/content-creation/remotion-overlays/`), run `npm install` there once, and render from there.
 
 ## Compositions
 
@@ -68,4 +68,4 @@ Preview while designing: `npx remotion studio`.
 - **Transparent output only.** Keep the composition root background transparent (no `backgroundColor` on the outer `AbsoluteFill`). The ProRes 4444 alpha is what lets CapCut composite the overlay over the video.
 - **No CSS transitions/animations, no Tailwind animation classes** — they don't render. Animate with `useCurrentFrame()` + `interpolate()`/`spring()` + `Easing` only.
 - **Props are the variant surface.** Never hardcode brand colors or copy in a component — read them from props so the same overlay serves every ad variant.
-- **Use `python3.11` and `npx remotion`** from this directory; `node_modules` must be installed.
+- **Use `python3.11` and `npx remotion`** from the cache copy (`~/.cache/content-creation/remotion-overlays/`); its `node_modules` must be installed.
