@@ -119,6 +119,8 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 
 ## Driving a web remix in a cmux pane
 
+- Match lab buttons by a short stable prefix of their label (`startsWith('Put my')`), never the full text: labels change between steps, and a full-text match finds no button and the step stops with no output.
+
 - A deep link lands on Main Chat. Open the newest side chat from the list.
 - Enter in the textarea does not send. Click "Send message".
 - A cold `next dev` routes take 20–120 s. Auth can time out and taps fail: retry the tap.
