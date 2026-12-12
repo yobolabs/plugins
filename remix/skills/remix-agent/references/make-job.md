@@ -32,3 +32,4 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 | Who generates | the render worker | a job session, paid from her reservation |
 | Edits | inline | a new edit job (seq +1) |
 - A make-job failure code with `undefined` in it (`missing ["unit:undefined"]`) means the yobo gate that built it read no id at all: read the gate's code on the running sha (spend-live.ts, spend.ts) before changing what the job session sends.
+- A `video_part` spend that answers dispatch true with `missing` storyboard rows (`storyboard:<scene>`, `storyboard_verdict:<scene>`) is a fact about the record, not a stop: a job session has no record op that stores them. Submit, note the missing names in `state.tests`, and report them once to the remix lead.
