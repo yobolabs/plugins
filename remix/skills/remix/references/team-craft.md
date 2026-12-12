@@ -16,3 +16,7 @@ Rules the team's own remixes proved (2+ posts or a seen result). Source and evid
 - Motion graphics (hyperframes route): write the motion plan with a ban list and a seam ledger before animating.
 - Held photo cut on the ad's cut frames: when the photo already matches the frame's aspect ratio, alternate a wide framing (whole product) and a close framing (zoom at least about 1.4x the wide, shifted sideways) at each cut. Small zoom or offset changes do not read as a cut and fail the export cut check; run the cut detector on the output and compare it with the ad's cut frames before upload.
 - Before framing a merchant photo, look for burned-in text (social captions, stickers) and frame every shot, wide and close alike, so that text is outside the frame; text that shows in some shots and not others flickers at the cuts.
+
+## Video words and the safety check
+
+Video words never carry age words (juvenile, baby, young, little girl or boy), even for animals or objects: the video model's safety check reads them as a minor and refuses the part. Size a creature by comparison ("small, about as long as the product"). When a part is refused as unsafe content, strip age words and brand names from the words first (the product photo already shows the brand), then make it again once.
