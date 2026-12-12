@@ -341,3 +341,8 @@ Before any path re-sends a stored ask card, check two things. (1) Did she tap it
 
 - With `phone_chat_on_chat` on (prod default), remix cards (needs, sheets, storyboards, priced go) post to the web stage page; WhatsApp gets one line plus `[Continue in Yobo]`. A WhatsApp delivery row `SKIPPED web_only` is expected.
 - Prove a remix step on the path merchants use: the WhatsApp line, then the merchant's tap on the web stage page.
+
+## Feed pictures and tool errors
+
+- Feed pictures are made on the web: send the merchant the Make ads link and say that making them inside WhatsApp is not supported yet.
+- A server error from a tool is never told to the merchant as "the service is unavailable". Say the step failed, and flag the run to the owner with the error type.
