@@ -23,6 +23,7 @@ string (an object whose keys contain ':' broke every "Use these").
   next step. Never silence, two lines, or a contradicting line. The line names the step, the part when known, the cause in
   plain words, and what each button does; an unknown cause is said as unknown. Never the bare "That step didn't work".
 - A merchant stop ends the run itself and every other live remix in that chat, never a finished video (joined, final, exported, posted). Its one line comes from the stop result's run field: only an ended run says stopped.
+  - A reply that says a remix is in progress reads the run phase first. A cancelled run is said as stopped with its real reason; a resume after top-up is promised only when the run state shows a resume path.
 - The agent handles free text and questions only, with typed remix tools. It never presses Approve, never states a
   price, never promises text/logos drawn by AI. Detail: below.
 

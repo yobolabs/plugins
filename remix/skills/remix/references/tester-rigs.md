@@ -37,7 +37,13 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 Before a dev remix proof, count the proof org's open runs. Run proofs in an org with one open run at a time, so a fresh proof does not resume an old run.
 
-A proof that needs a fresh run starts from a ready ad the org never used: "Use" on a used ad reopens that org's old run and no new owner turn fires. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty).
+A proof that needs a fresh run starts from a ready ad the org never used: "Use" on an ad whose latest run is unfinished reopens that run and no new owner turn fires; when the latest run is finished, Use opens a new run. Read the run id in the database. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty).
+
+A low-credit cancel proof starts from the Ad Library path (the run carries `adLibraryItemId`): its credit gate fires at reading time. A ready-ad Use in a low-credit org does not hit the gate at start and goes to needs.
+
+On Main Chat the first textarea can be the org switcher search. Select the chat composer by a textarea whose placeholder does not match search, confirm focus before typing, and after a typed ask read `users.current_org_id` to prove no org switch.
+
+A no-owner-wake proof counts owner agent executions linked to the run id in a fixed UTC window after the action (platform steps such as the teardown are not owner turns), plus the wake result line in the web and worker logs.
 
 ## WebKit pane and entry links
 
