@@ -347,3 +347,4 @@ Before any path re-sends a stored ask card, check two things. (1) Did she tap it
 
 - Feed pictures are made on the web: send the merchant the Make ads link and say that making them inside WhatsApp is not supported yet.
 - A server error from a tool is never told to the merchant as "the service is unavailable". Say the step failed, and flag the run to the owner with the error type.
+  - The agent never says a capability is unavailable, or promises the team will make it by hand, without a tool result that says so. After a prompt fix, test in a fresh conversation: old replies in the chat history repeat the error.
