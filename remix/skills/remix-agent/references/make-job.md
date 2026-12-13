@@ -33,3 +33,7 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 | Edits | inline | a new edit job (seq +1) |
 - A make-job failure code with `undefined` in it (`missing ["unit:undefined"]`) means the yobo gate that built it read no id at all: read the gate's code on the running sha (spend-live.ts, spend.ts) before changing what the job session sends.
 - Before a `video_part` spend, store each scene's storyboard and its AI verdict on the record: `record-ops` op `{op:"linkAsset", opId, assetId, role:"storyboard"|"storyboard_verdict", sceneId}` (assetId = an existing file of the job's org, sceneId from the record's `scenes[].sceneId`; same job credential as the other record ops). A verdict that is not a file yet goes by role-upload (`role: "storyboard_verdict"`, sceneId, `application/json`) then confirm. A spend answering `missing` `storyboard:<scene>` or `storyboard_verdict:<scene>` means a link is missing: add it, then spend. A 422 `unknown_ref` names the file or scene the org does not have.
+
+## Edit job on a template run
+
+A ready-ad template run has no takes in its record (takes and selectedTakes are empty). Before the DONE record of an edit job on it: addTake the unit's existing part clip (the clip asset from the record, tool "template", requestId = its `from`), selectTake it, then addEditRev with every segment on that takeId (never the export assetId) and addFinal on that rev. Otherwise the record answers `selected_take`, then `take_not_in_candidate`.
