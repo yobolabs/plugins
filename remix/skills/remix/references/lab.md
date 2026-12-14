@@ -122,7 +122,7 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 
 - Match lab buttons by a short stable prefix of their label (`startsWith('Put my')`), never the full text: labels change between steps, and a full-text match finds no button and the step stops with no output.
 
-- A deep link lands on Main Chat. Open the newest side chat from the list.
+- A deep link lands on Main Chat. Stay in Main Chat.
 - Enter in the textarea does not send. Click "Send message".
 - A cold `next dev` routes take 20–120 s. Auth can time out and taps fail: retry the tap.
 - Headless browser: the lab's ad preview loads only on a visible page. If `document.visibilityState` reads hidden and the step line stays "Wait for the ad to load.", send CDP `Page.bringToFront` and `Emulation.setFocusEmulationEnabled` (enabled true), then call `load()` on the preview `<video>`; it then shows "Loaded: … s".
@@ -182,6 +182,7 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - A scene's storyboard picture can carry another scene's set in its first panels (more panels than the scene's ticked moments). Before Approve, count its panels against "N of N ticked" and check every panel shows this scene's place; on a miss, Redo with a note that names the panel count, "this scene only" and the other scene's set to leave out.
 - Before Make, read the Make words' @Image2 line: it names the ad's own product as the thing replaced, never a prop or set piece it sits on or in. Fix it in the words box; a wrong replaced object makes the video swap the prop.
 - A worn product (lingerie, swimwear, any garment on a body) goes into the product row as a product-only cut-out from her photo: mask the garment by its own colour, drop skin-toned parts, and set skin seen through sheer fabric to light grey. A photo that shows the body gets the storyboard picture refused as unsafe content on every picture model.
+  Also when the ad shows the garment printed or displayed (a poster, a sign, a screen): an on-model photo puts the model's body into the print. Make the cut-out before the first storyboard and name the print as the garment alone, no body.
 - A part whose "Check again" answers 404 or vendor_unavailable failed in the status poll, not the submit: the vendor holds its request id and may still render and bill it. Save each request id shown under the part, send them to the remix lead, and retry only after one free Check again passes on any part; each retry is another billed submit.
   - A storyboard that repeats the action (an entrance drawn twice) is the same fault. The Redo note says "EXACTLY <N> panels in a <cols>x<rows> grid, one single pass in time order", then one line per panel with what it shows.
 - The make words copy the ad's whole-ad LIGHTING line into every scene. When scenes have different light, rewrite that line in each scene's words to that scene's light only, before Make.

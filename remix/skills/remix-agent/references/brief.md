@@ -18,6 +18,8 @@ Back to [SKILL.md](../SKILL.md). Read when writing, rewriting, or feeding the br
 
 ## Rules
 
+- **Each @Name is distinct and descriptive** (a person is a role plus look, a product is its real name), never numbered placeholders like Product1 or Person2. Write the short visual description where the name is defined, so the video model can tell references apart.
+- **The agent decides which catalog product fills a hero slot.** Code only supplies the open hero rows and the organization's catalog facts (id, name, description, photo state); it never auto-fills a hero by word match.
 - **A ready-ad run's needs come from the teardown's §9 entities.** One merchant row per need kind (all packs of a kind in one row, each @Name kept underneath), filled from the catalog first. The ad's person is kept unless the teardown marks it generate; everything else is "we make it". The needs writer's questions stay open, never required: ask only what cannot be found, once. No placeholder row and no fixed "which product goes in your video?" question.
 - **Prominence is the teardown's judgment.** Every entity in §9 carries `prominence`: `hero` (every product the ad sells and the camera features; an ad may feature several, so there may be several heroes), `supporting` (used or worn on screen, not sold), or `background` (set dressing). Every hero product becomes a merchant need; only supporting and background entities are made by Yobo, unless the merchant keeps them. Never assume a single hero.
 - **A template teardown (house org) never coins a merchant entity.** There is no merchant yet: each hero slot is one of the merchant's products (one or many). No "proposed replacement" or "merchant product" entity is written beside the ad's heroes.

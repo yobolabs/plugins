@@ -104,6 +104,7 @@ answers; the matcher never swaps products.
 - **A typed answer to a choice ask counts as the choice.** A held list is released by every path that promises it: a typed change at a breakdown choice is the choice, and the list no longer waits behind an unanswered one.
 - **"Add another product" lists close when the needs list is used.** A press already on such a list is answered first, never dropped.
 - **A typed decline reaches the leave-out check for needs questions as well as rows.** Otherwise it is saved as the answer and echoed back.
+- Every needs object (product, person, place, text) stays overridable by the merchant at any stage, not only while the needs are open. The message that offers a fix for a defect on our side says the correction is free and states no fee.
 - Who answers a needs question is decided by naming only what nobody but the merchant can know (price, offer, code, dates and times, the product's physical facts, whether to drop the ad's core idea, confirming the product); every other question is the agent's, filled from the business facts with a suggestion. A contact detail is the agent's only when it is stored, else the merchant's. Never decide by matching words of the agent-owned kinds (copy, call to action): each new wording slips past.
 - **Plain text caps at 4096 characters and an interactive body at 1024.** Split a long plain list at 4096 rather than sending it as many messages, and keep interactive bodies within 1024.
 
@@ -174,7 +175,7 @@ answers; the matcher never swaps products.
   time (`make:remake` + that part); more than one failed video keeps a typed note.
 - **A typed yes is stale only when the run has moved on, never by its age.** The run moved on when a newer ask carries a yes (open or closed) or the run has ended. A generic yes is gated by that check; a tap or an exact title presses at any age. Only a fresh start starts a new run. A wall-clock cut-off drops real yeses on runs that have not moved.
 - **A stale or already-used list tap is reopened while the run is still at that step.** A tap is stale only when the run has moved past that ask's step or the ask was answered. A closed, unanswered ask of the current step reopens and the tap applies. Every list carries its own way out ([Just this one] / [Skip]) and is offered once per run.
-- **A press on a run's ask from a WhatsApp turn goes to the ask's own chat,** the side chat when the run has one, never to the turn's chat.
+- **A press on a run's ask from a WhatsApp turn goes to the ask's own chat,** the chat the run lives in, never the turn's chat.
 - **At the final stage only the cut approval and the export charge the export.** Other gos at that stage are free.
 - **A change ask's forward option is paid (keep the plan) only at the brief.** Every later full-run phase offers a free [Looks good] instead. A go that cannot act gives the agent a fact and posts one line, never silence.
 - **A merchant's time maps to scenes on the cut timeline.** "From 13 s onwards" is `from`/`to` relative to the first scene, never summed render seconds. A time answer keeps the waiting note; never ask "which scene?" for a time. Labels use merchant numbering; every scene in a multi-scene change carries the note.
@@ -261,9 +262,9 @@ English text only), so the rules live there, once:
 - A provider render failure is not a merchant stop (it retries) — that is decided at the source (slides set gate),
   because yobo receives no typed reason.
 
-## Web side chat on a phone
+## Web chat on a phone
 
-- A remix started on WhatsApp moves to the Yobo web side chat after the link ("Set up your remix in Yobo chat.", [Continue in Yobo]). The merchant sees it inside WhatsApp's in-app browser: a top bar with Done, the domain and a menu, plus a bottom toolbar (about 114 pt + 80 pt). That page is the main remix chat surface. Design and audit it at 390 px inside that frame, not in the desktop app.
+- A remix started on WhatsApp moves to the Yobo web Main Chat after the link ("Set up your remix in Yobo chat.", [Continue in Yobo]). The merchant sees it inside WhatsApp's in-app browser: a top bar with Done, the domain and a menu, plus a bottom toolbar (about 114 pt + 80 pt). That page is the main remix chat surface. Design and audit it at 390 px inside that frame, not in the desktop app.
 - WhatsApp gives the business no event when the merchant taps Done. The page sees only `visibilitychange` (hidden) and `pagehide`. Any "after Done" WhatsApp line goes through yobo `web-surface.ts` `webAway` with the nudge-once claim.
 - A typed or tapped pick in web chat is the answer. The card shows the pick and the thread posts no echo bubble.
 - A WhatsApp- or iMessage-bound run's web chat mirrors the chat thread, whose cards are words plus one web link with no buttons. Web pages draw the run's own choices (Fix it / Keep it, approve) from the run itself; never hide them on the assumption that a chat card carries them.

@@ -18,7 +18,7 @@ Back to [SKILL.md](../SKILL.md). Repo paths are for the dev team; specs and the 
 | Templates: v2 schema (configuration FIXED + variables + brief) and capture from a run | yobo `src/extensions/remix/template/schema-v2.ts`, `capture-v2.ts` (v1 readers via `toV1View`) |
 | Back office (Overview, Remixes, Templates, Review, Save as template, New template) | yobo `src/app/backoffice/remix/**`, `src/extensions/remix/components/Remix*.tsx`, `SaveAsTemplate.tsx`, `NewTemplateDialog.tsx`, `monitor/*-router.ts` |
 | Merchant template gallery + card | yobo `src/app/(org)/remix/templates/page.tsx`, `src/extensions/remix/components/gallery/` (`TemplateCard`, `templateGalleryHref`, `gallery-query.ts`, `gallery-pick.ts`, `side-chat-open.ts`) |
-| Web chat remix cards + side chat | yobo `src/app/(org)/chat/components/RemixTurnCard.tsx`, `ChatListColumn.tsx` (Remix entry), `hooks/useRemixHistoryPoll.ts`, `src/lib/copilot/webchat/conversation-thread.server.ts`, `src/extensions/remix/web-chat.ts`, `web-focus.ts`, `web-surface.ts`; msg-api `src/routes/internal/webchat-session-conversation.ts` |
+| Web chat remix cards (Main Chat) | yobo `src/app/(org)/chat/components/RemixTurnCard.tsx`, `ChatListColumn.tsx` (Remix entry), `hooks/useRemixHistoryPoll.ts`, `src/lib/copilot/webchat/conversation-thread.server.ts`, `src/extensions/remix/web-chat.ts`, `web-focus.ts`, `web-surface.ts`; msg-api `src/routes/internal/webchat-session-conversation.ts` |
 | Ad Library read (the ONE reader) | yobo `src/extensions/remix/library/ad-library.ts` → slides `GET /api/v1/content/items/{id}` (content.search key, Bearer) |
 | Ad Library video into a remix | yobo `src/extensions/remix/library/library-copy.ts` (`libraryVideoUrl` port in `native-source-start.ts`) |
 | Export of the final cut | `[Approve it]` (go:yes, target make:cut) at phase final → advance-loop exportPress → video-start chargeExport (gate → remix export job → charge-only run) → final → exported → export_ready. Runs in the worker |
@@ -185,20 +185,12 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
   instead, else `chat.early_ack`, else nothing, and logs `agent_text_replaced_app_next`. The app always speaks next,
   with the breakdown or the failure line. Agent prompts backstop this: after remix_start, say nothing about what
   comes next.
-- **Web chat agent = `COPILOT_TEAM_UUID` (yobo system_config).** Web-only Main Chat AND every side chat use it (via
+- **Web chat agent = `COPILOT_TEAM_UUID` (yobo system_config).** Web-only Main Chat uses it (via
   msg-api WEBCHAT); a WhatsApp-linked Main Chat uses the WA conversation's agent. The copilot key and that agent must
   sit in the SAME Cadra org: an agent in another org makes cadra-web's stream route answer `wrong_org` → SSE 404
   "Agent run not found" on every web turn. Diff dev vs prod for this row (dev drifted to an agent with no remix tools).
-- **A web remix runs in a Side Chat** (rule in `engineering.md`). Shipped (prod 2026-11-07): a side
-  chat's WEBCHAT turn is accepted by the remix tools (`web-chat.ts runChatOf`), side taps and the side history poll work
-  (see "Web side chat" below). Entry points: `/chat` "Remix a video" → gallery, and the gallery pick (next bullet).
-- **Web template pick = a NEW side chat, never Main Chat.** `gallery-pick.ts` with no `?c=` (picked on the web) calls
-  `side-chat-open.ts openRemixSideChat`: title "Remix · <template name>" (`templateCardName`, never an id) → msg-api
-  `POST /api/v1/internal/channels/webchat/session-conversation` makes the side chat's conversation with NO turn and NO
-  agent (a side chat otherwise has no conversation until its first typed turn, and every ingress turn starts the agent)
-  → only then the `chat_session_titles` side row (a refusal leaves no empty side chat) → `startNativeTemplateRun` with
-  `webChat` + `surface: 'web'` (`sideChatState`, v1 AND clip paths) → client pushes `/chat?remix=<run>`, which opens that
-  side chat (`useRemixDeepLink` → `sideSessionUuid`). `?c=` (WhatsApp open-app link) keeps the WhatsApp path.
+- **A web remix runs in Main Chat** (rule in `engineering.md`). Entry points: `/chat` "Remix a video" → gallery, and the gallery pick (next bullet).
+- **Web template pick = Main Chat, never a new side chat.** `gallery-pick.ts` starts the run in the merchant's Main Chat with `webChat` + `surface: 'web'` and the client pushes `/chat?remix=<run>`. A run started in a side chat is moved to Main Chat on purpose. `?c=` (WhatsApp open-app link) keeps the WhatsApp path. Code that still names `side-chat-open.ts` or `sideSessionUuid` is the old path: remove it when touched.
 - **Only the run machine writes run state.** `run-machine-writers.test.ts` fails any other `remix_runs` writer. A
   side writer (lease, web focus) is allow-listed with a guard test, writes ONE state key with `jsonb_set`, and never
   bumps `version` (a bump makes the machine's version CAS lose mid-advance).
@@ -280,7 +272,7 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
   `reading` with a source blueprint has no slides to start `remix_analyze`; the front pass starts it once the blueprint
   is `done`/`failed` (failed → the one-line refusal + [Try again]) and waits while it is queued/running. Without it every
   native run sits at `reading` forever (dev 2026-11-06). A journey test must go past "the run wakes" to "analyze starts".
-- **Web side chat = its own msg-api WEBCHAT conversation.** A side-chat run's HOME (`state.conversationUuid`) is the side
+- **Old side-chat binding (being removed, see the web-remix rule).** A side-chat run's HOME (`state.conversationUuid`) was the side
   chat; the merchant's WhatsApp chat rides as `state.webChat.whatsApp` (nudge + final video only, `withWebSurface`).
   `state.webChat.sessionUuid` binds the run to the side session; a web card tap off Main Chat is allowed only from that
   session of the merchant's own OPEN run (`sideChatRunOf`), else 403. msg-api forwards WEBCHAT remix **button taps only**
@@ -306,8 +298,7 @@ Source: `_context/cadra/_specs/p152-agent-architecture/build/443-remix-roles-202
   the owner of the agent's workspace.
 - **Run-state side writers need an allow-list row + a state-only guard** (`run-machine-writers.test.ts`): `web-surface.ts`
   writes only `surface` / `webSeenAt` / `webNudged`.
-- **Proof runs:** drive a hidden cmux tab with the page's own `fetch` (create the side chat via
-  `chatSessionTitles.createSide`, send via `/api/v1/copilot/webchat/ingress`), never blind UI typing — a blank background
+- **Proof runs:** drive a hidden cmux tab with the page's own `fetch` (send via `/api/v1/copilot/webchat/ingress`), never blind UI typing — a blank background
   tab sent a message into Main Chat. A background tab's `innerText` is empty; use `textContent`/aria-labels.
 - **Slicing a long suite on mini-run:** a detached runner script (setpgrp + background) gets reaped; run each
   `--shard=N/4` as its own background tool call instead.

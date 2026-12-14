@@ -6,6 +6,7 @@ The prod-watch session tracks every real prod remix run. The detail (stall, staf
 
 1. **Every anomaly goes to the remix lead the moment it is seen.** An anomaly is a stuck, duplicate, empty or broken message, a failure, or a timeout on a real prod run. Send run id, org, times in UTC with `Z`, and what the merchant saw. Never ask the owner whether to forward.
 2. **The watcher never ends a turn with a question to the owner.** It acts, then reports.
+2b. **Read every message the owner types to the Yobo agent** (WhatsApp and web chat, prod and dev). A question, frustration or suggestion is feedback: record run, time and what the merchant saw, route it to the owning lead the same turn.
 3. **Times are labelled.** Write every time in UTC (`Z`) or local (`+08`), never mixed.
 4. **Fictional test numbers are excluded from every prod measure.** The ranges are `+44 7700 9xx` and `+1 555 01xx`.
 5. **The watcher model is opus.** Judgment work does not run on sonnet or haiku.

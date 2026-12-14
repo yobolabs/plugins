@@ -1,6 +1,6 @@
 # Tester rigs: driving WhatsApp and the web chat without a phone
 
-Read when a tester run must go through a WhatsApp turn or a web side chat from a machine, not from a phone.
+Read when a tester run must go through a WhatsApp turn or the web Main Chat from a machine, not from a phone.
 Hosts, connection ids and secrets live in the inventory and the vault. Use the placeholders below.
 
 ## Dev WhatsApp inbound (no phone)
@@ -21,7 +21,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 - The fake gateway implements msg-api `gateway-client.ts`: `/oauth/token`, `/api/v1/whatsapp/send/{session,template,interactive}`, `/typing`, and answers `{provider_message_id}`.
 - Inject a turn with `local-env exec msg-api --env <env> -- node <absolute-path-to-script>`. The secret comes from the env, and the script path must be absolute (the working directory is `msg-api`).
-- With local Cadra off, the agent's remix tools call DEV yobo. Remixes then land in dev rows and the dev web chat. A WhatsApp turn does not exercise local yobo fixes: prove local yobo fixes in the local web side chat.
+- With local Cadra off, the agent's remix tools call DEV yobo. Remixes then land in dev rows and the dev web chat. A WhatsApp turn does not exercise local yobo fixes: prove local yobo fixes in the local web Main Chat.
 
 ## Local web login
 
@@ -30,7 +30,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 ## Side chat timing
 
-- The side chat polls only while its tab is in front. Bring the tab to the front before waiting on a reply.
+- The web chat polls only while its tab is in front. Bring the tab to the front before waiting on a reply.
 - A draft or final video that fails with a provider HTTP 400 shows "This video isn't working out" with no progress line before it. Check the run record, not the chat.
 
 ## Gallery use resumes runs: one open run per proof org

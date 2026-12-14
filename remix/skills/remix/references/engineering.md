@@ -236,10 +236,7 @@ control, never copied. Harm if not: the lab makes good videos while merchants on
 ## Web chat runs the same remix
 
 Only merchants who use WhatsApp get
-it. **A web remix runs in a SIDE CHAT, never in Main Chat**. Main Chat (`/chat`) mirrors the merchant's WhatsApp
-conversation (yobo `webchat/ingress/route.ts`); a Side Chat (`ChatSessionKind.SIDE`, p143) is one task. Harm if not:
-the remix's steps, buttons and progress lines flood the merchant's WhatsApp thread. Web proofs and web entry points
-(an "Open side chat" card, a remix deep link) open or create a side chat for the run. The responder is the same Yobo
+it. **A web remix runs in the merchant's Main Chat.** Opening a remix never creates or moves to a side chat; a remix started in a side chat is moved to Main Chat on purpose, not a bug. Why: one chat per merchant keeps the journey in one place. Web proofs and web entry points (a remix deep link) land in Main Chat (`/chat`). The responder is the same Yobo
 agent: no second agent with its own remix rules. A run started or driven from the web is
 `surface='web'`: step turns go to the web only (msg-api `webOnly`). WhatsApp then gets ONE line + [Continue in Yobo]
 per step only while the merchant is off the web, one status line if they write there mid-run, and the final video.
@@ -289,7 +286,7 @@ comment. Harm if not: work stops on rules nobody needed (staff could not approve
 
 ## Prove in Yobo web chat first
 
-Every remix change is proven end to end in a dev Yobo web SIDE CHAT first, driven in
+Every remix change is proven end to end in the dev Yobo web Main Chat first, driven in
 the session's own browser tab (start → storyboards → parts → join → final). Web chat and WhatsApp share one run engine,
 so engine bugs show up there without a phone. Then the WhatsApp proof on a real handset, then prod.
 
@@ -388,8 +385,9 @@ The yobo path is the only remix start path on dev and prod. `ads_gen.remix_owner
   the back-office Overview shows a count per category (YMS-778).
 - A business with no fit record for a template is offered that template only when it is in the business's own
   category. A known misfit is never offered ("only suggest a template the product fits", same product type).
-- A category with 0 templates gets one plain line plus [Send me a video] and [Paste a link], never a dead end. It is
+- A category with 0 templates gets one plain line plus the web link, never a dead end and never a request for a video link. It is
   never offered other categories' templates (cross-type swaps are banned).
+- Template selection skips any template whose needs are not all supplied. A product that is not isolated (no product sheet made first) counts as a missing need: make the product sheet first, then pick.
 - A ready ad is at most 30 s of source and shows one product as itself, with no captions, prices or logos burned in.
   The reason is "spend the fewest paid seconds": every merchant remix of a long template pays for its remade seconds
   (a 78 s ad cost about 70 paid seconds per remix). Staff fill gaps with free reads only. A link that would need the
@@ -525,8 +523,8 @@ Builder files: yobo `stages/video/part-edges.ts`, `part-starts.ts`, `advance/edg
 - **Tier 1 on the shared mini:** `remix-tools` / `remix-tap` tests time out at 5 s under load, and which ones fail changes
   each run. Re-run the same files with `--testTimeout=60000` on BOTH base and port and diff failure identities.
   `pnpm exec tsc` on the mini needs `NODE_OPTIONS=--max-old-space-size=12288` or it aborts (SIGABRT).
-- **Side-chat remix needs a yobo run row.** Binding, cards and taps all read `remix_runs.state.webChat`; a slides-owned
-  start writes no row, so the side chat behaves like plain chat (no buttons) until the owner is yobo.
+- **Web remix needs a yobo run row.** Binding, cards and taps all read `remix_runs.state.webChat`; a slides-owned
+  start writes no row, so the chat behaves like plain chat (no buttons) until the owner is yobo.
 - **`remix_runs.source_breakdown_id` is never written (YMS-781).** A run cannot be joined to its stored original
   (`remix_source_copies`); match by org and date until it is fixed.
 
@@ -614,10 +612,10 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 - A proof that taps an old card reads the press's `askId` first. A web chat card of a closed ask stays tappable, and a press with no `askId` binds to the current open ask, priced or not. An old-card tap is never proof that the card is safe.
 - Before a typed proof on a test chat, list the org's open runs. Another session's open run makes typed asks and "stop" act on the wrong run or ask which one. Stop that run with its owner's OK first, then prove on one open run.
 
-## Web side chat in a hidden tab
+## Web chat in a hidden tab
 
-- A remix web side chat makes no history read while its tab is hidden, including the first read on open. A hidden test tab shows no run cards and looks like a render bug. Before reading it, force the tab visible and wait about 15 s. Verify cards against the msg-api rows before calling a render gap.
-- The side chat renders only cards. Plain status lines are not in the re-read.
+- A remix web chat makes no history read while its tab is hidden, including the first read on open. A hidden test tab shows no run cards and looks like a render bug. Before reading it, force the tab visible and wait about 15 s. Verify cards against the msg-api rows before calling a render gap.
+- The web chat renders only cards. Plain status lines are not in the re-read.
 
 ## Storyboard gate
 
@@ -629,11 +627,11 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 - A set check that cannot start never counts as a pass.
 - Lead check before any template or card data or rule change: confirm the universal, free-first template still reaches new merchants.
 
-## Web side chat: sends, media and new surfaces
+## Web chat: sends, media and new surfaces
 
-- A web side chat run sends nothing to WhatsApp: no final video, no timed nudge.
-- A run started inside a side chat inherits that chat's WhatsApp link and reply language from the chat's newest run. Reading only the main chat's record loses both.
-- A new chat surface must be checked for media, plain status lines and inbound files. Earlier surfaces lost media (conversation notify dropped image and video parts), lost plain lines (the side chat showed only card rows) and had no photo upload.
+- A web-surface run sends nothing to WhatsApp except the one nudge line and the final video.
+- A run started on the web inherits the merchant's WhatsApp link and reply language from the newest run. Reading only one run's record loses both.
+- A new chat surface must be checked for media, plain status lines and inbound files. Earlier surfaces lost media (conversation notify dropped image and video parts), lost plain lines (the chat showed only card rows) and had no photo upload.
 
 ## Higgsfield busy answers
 
