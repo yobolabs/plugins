@@ -131,7 +131,7 @@ Every promote ends with `cadra agent diff` at parity (0 differing rows), or with
 - Model policy: remix roles, the teardown agent, Remix Product Discovery and every remix_* text AI function run `openai/gpt-6.1-sol` through the org OpenRouter row. Other agents keep their agreed model; image and video-input steps keep theirs. Moving any other agent is an ask to the owner.
 - A promote keeps the TARGET role lock's provider and model. After every promote, read back each role lock's and agent's model and confirm it matches the policy above.
 
-- After any prod-to-dev rebuild by promote, compare every AI function and skill file between dev and prod, field by field. A promote misses skill file versions and AI-function input declarations.
+- After any prod-to-dev rebuild by promote, compare every AI function and skill file between dev and prod, field by field. A promote misses skill file versions and AI-function input declarations: copy every skill file row missing on the target (`skills.files.put`) and cut a new release before calling the copy done.
 
 An agent reaches another environment as ONE new release that carries the whole proven source
 release: its own config, harness, tools, skills, roles, delegates and channel profile. Never

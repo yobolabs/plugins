@@ -37,6 +37,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
   shots in a row; payoff of each clip lands on a beat with at least one beat after it; end card lands on the music's last hit.
 - A slot under 250 ms is merged into its neighbour (default; the value is the remix join minimum-slot row in `_context/LIMITS.md`).
 - Measure the export: re-run the analysis; cut count and times must equal the plan.
+- The logo overlay never shares a frame with the product's own printed brand: place it on the end card after the product shot, or leave it off when the product already shows it.
 - End card: org brand logo, fall back to the yobo brand profile when the slides brand kit has none. Captions and on-screen
   text come from a word-timed transcript in post (Finish); shown to the merchant before export.
   - A logo asset can be an opaque box of any background colour, not only white: check it for alpha first, key the corner colour to transparent (fuzz about 15-20 %), trim to the wordmark, write a 32-bit PNG, then size it by the wordmark's width.

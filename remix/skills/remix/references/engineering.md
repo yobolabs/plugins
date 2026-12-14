@@ -227,6 +227,10 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 Every picture a merchant's phone or browser loads (review page, WhatsApp album, gallery, back office) is a compressed rendition: WebP quality 82, 720 px wide (measured 5 271 KB PNG → 82 KB). The raw model output (2k PNG) stays only as the source for models and the final export. Harm if not: 5-6 MB PNGs stall in the WhatsApp in-app browser and show blank tiles (prod remix a524de0a, 2026-11-06).
 
+## A link that lands a merchant is proven on a phone
+
+A change to where a merchant link lands (finished video, Library item, review page) ships with a 390 px open of that link as a member of the run's org, and an open of the link shape already sent in chats. Links already delivered must keep landing on a working page.
+
 ## A lab change is ported the same day
 
 A Remix Lab change (process step, prompt, rule, setting) is not done until the same change is on the prod path: Cadra skill / function rows (dev, then prod through the agents gate) or yobo / slides code. If it cannot move the same day, it gets a row in the lab→prod parity list (`yobo-merchant/_specs/p148-remix-in-yobo/lab-prod-parity-20261106.md` in the KB) with an owner. Cite the lab version and the prod row or commit together. Rules port one-to-one; lab controls do not: every lab control maps to a named prod control
