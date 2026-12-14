@@ -113,6 +113,7 @@ cadra agent diff --help                                 # usage and the full lis
 - **Mapping:** same uuid, then the twin map, then exact name. A twin can exist with no twin-map row: look up the same uuid on the target first, and never promote a second copy before that check. Hash = sha256 of the canonical JSON after ignored fields (ids, org ids, credential/provider/connector ids, timestamps, version counters) are removed; the list is in `--help`.
 - **Hosts:** a consistent env pair (dev `app-dev.yobolabs.ai` on side A, prod `app.yobolabs.ai` on side B; a local `127.0.0.1:<port>` and the dev host) is learned from the mapped objects (same field, same path after the host, majority both ways, at least 2 values) or given with `--host a=b`, and reads as one host when comparing. It is listed at the top (`env hosts: ...`). **A host in the wrong env is a difference, not noise:** a prod value holding the dev host, a dev value holding the prod host, a value whose host is not its pair's host, or a loopback host on a side that is not local is row status `wrong-env-host` (exit 1) with the field path and the stored value. Printed values are always the stored ones.
 - A `differs` row with no `--fields` names only the object. Read the diff before calling two sides "the same".
+- `--host <from>=<to>` replaces the host (and port) only; the scheme of the source string stays. A target that serves plain http then gets `https://<to>` endpoints and every tool call on it fails with `fetch failed`. After promoting into such a target, rewrite the endpoint scheme on its tool rows and tool versions and check one tool call before relying on the agent.
 
 - A gate id goes only on the real write command. The gate guard counts any command that carries it as one use, including offline generators that only write local files.
 - A read-only prod proof uses `GET /agents/{id}/messages`, not `POST .../messages/render`: the gate guard reads any POST to prod as an agent write and wants a gate id.
@@ -339,6 +340,7 @@ codes, the Core-role rule and the app steps.
 
 A skill is a **prompt template** an agent can be granted. `template` is required —
 omitting it is a 400.
+Delete a skill by its uuid and read the row back (`references/entities.md`).
 
 ```bash
 cadra skill create '{

@@ -45,6 +45,16 @@ On Main Chat the first textarea can be the org switcher search. Select the chat 
 
 A no-owner-wake proof counts owner agent executions linked to the run id in a fixed UTC window after the action (platform steps such as the teardown are not owner turns), plus the wake result line in the web and worker logs.
 
+Two runs in one chat (needs-choice and multi-ask proofs): start both by typing "remix this <ready-ad source link>" in the same WhatsApp thread; a web gallery pick opens its own chat, so its asks never count with the first run's. The paid-ask and press checks count open asks per conversation.
+
+A proof that writes data (re-read, rebuild, re-clean, teardown) records its undo ids and runs the undo before the verdict goes out when the proof fails. A code revert never reverts data: list the rows the failed code wrote and undo them.
+
+Rig typed-word cases: before each typed line, read the chat's open asks and confirm the ask under test is the newest in that conversation (any run); otherwise the line answers another run. With decoupled input on, typed text reaches the owner agent and money rules are enforced in the press path, not the typed-yes path: prove them through the owner.
+
+A proof that typed words never start paid work runs with exactly ONE paid ask open (the case where a paid-yes receipt can match) and again with several; a pass that rests on "several paid asks open" proves nothing.
+
+A progress or narration UI proof runs on a turn that hands off to a child (pane open plus an edit, so the editor child runs). First confirm a narration row arrived on the stream; if none arrived, the result is "not reached", never PASS or FAIL of the drawing.
+
 ## WebKit pane and entry links
 
 Web login for a WhatsApp test phone's own org: mint a dev chat-entry link through the msg-api caller route. A cmux WKWebView pane does not keep the entry session, so prove it in Chromium.

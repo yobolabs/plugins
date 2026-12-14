@@ -63,6 +63,7 @@ timed out". The full pipeline stays the default; never pick the fast path for th
   tech and home products are used, held and shown differently; a swap keeps the original's actions, so a cross-type
   swap looks wrong. Different type → no swap: pick an ad of the same type, or use the storyboard pipeline. The swap-fit
   check blocks a clear mismatch; when it cannot tell, you decide from the reading and say which type each side is.
+- A ready-ad run skips the reading card and shows the ad video first (R31).
 
 
 ## Templates, reuse and source download

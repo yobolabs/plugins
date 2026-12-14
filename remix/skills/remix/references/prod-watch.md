@@ -34,6 +34,7 @@ A Stop hook enforces rule 2 for sessions named `*prodwatch*` (chief-of-staff `ho
 - Execution log shape: tool rows are `type='tool_result'` with the title `Tool Result: <tool> - SUCCESS|FAILED`; their payload is in `metadata` and `content` is empty. Assistant text is `type='message'` (there is no `text` or `llm_response` type). A block event has `metadata->>'event' = 'root_claim_blocked'` with `cause` and `tool`; it fires only when the root's own tool failed and the root then claims success.
 - `ad_video_jobs` has no `updated_at` column. `remix_deliveries` carries `message_ids` (an array), `state` (delivered, provider_accepted, failed, skipped) and `reason`.
 - Image runs keep phase `reading` for good; never read it as a stall. Stall = no `state.image.adsJob` AND no open ask AND (needsFill running > 10 min OR done with open slots), excluding ended or superseded runs and chats with an agent turn in flight (msg-api `active_ai_execution_id`).
+- Before treating "ask open, no delivery" as a problem, check the run's surface: on a web-surface run the card shows in the web pane and has no delivery row. Before treating a silent wake as a problem, check the same conversation for a delivered reply within about a minute of the wake: a concurrent merchant turn often answers first and the wake then correctly ends quietly.
 
 ## Takeover: check the prodwatch job first
 

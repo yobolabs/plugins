@@ -131,6 +131,8 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - **A storyboard grid sent to the video model carries no panel labels.** Captions like "1 · 0.1 s" on the grid were
   drawn into the Seedance 2.5 video (top-left). Send the grid without labels, and the prompt says to ignore panel
   layout and to put no text on screen (text rule: `../remix-agent/SKILL.md` P5).
+- Several products in one take: tick one storyboard panel per product (at its highlight) before the first draw and rename every photo distinctly (same-name photos merge). The ad's frames still leak its products' look; after 2 redraws, record the leak as a finding instead of a third draw. "Only my images" removes the storyboard, so never use it for a ready-ad test.
+- One lab run per browser at a time. Parallel runs in one shared browser cross-write each other's tabs (all lab tabs share one origin): product name, photo, IG link and Prompt box land in the other run. Run them one after another, or give each its own browser.
 - **Publish the lab only from the live page or the newest `remix-lab.vNNN.html`.** The working file `remix-lab.html` in
   the p130 spec folder went stale (v8.76 while v9.14 was live). Publishing from it would drop every later fix (v9.15
   label-free model grid, YMS-777). Copy the newest version over it before you edit, and keep an undo copy of the live

@@ -41,7 +41,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - **Agent-field writes (e.g. `state_mode`) and AI-function rows have no deploy step**, so the guard never spends
   their id; the architect records the spend in `gate-used.txt` by hand.
 - A command that names the guard's own script path trips the guard (it reads the file and sees write patterns).
-- The guard reads the local working copy of the gate log. A freshly approved id refused as not approved means its row exists only on the remote: ask the lead to add it to the local copy. Never override.
+- The guard reads origin's gate log (fetched at most once a minute) plus the local file. A row pushed in the last minute can be denied once: wait out the minute and retry the same command; never use the override and never edit the shared local gate log. A row needs 6 or more cells and `APPROVED prod` in the 6th (id | date | scope | change | proof | verdict | conditions); a row with fewer cells is ignored and its id is denied.
 - Run the deploy-pointer call and the DEPLOY-LOCK row edit as separate commands. The guard can block a chained command, and then nothing in it runs.
 
 - A gate row's `footprint:` field is exactly `before=<full footprint.sh line> after=<full footprint.sh line>`. The guard reads every `si=`, `tools=`, `tooltext=`, `skillindex=` and `harness=` token in it: shorthand (`after=same`) is refused, and a note that contains a measure token is read as the after value. Write comments in words only.
@@ -52,6 +52,8 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - A new skill pin adds its description to skillindex. Offset it in the same release (shorter descriptions of pinned skills, templates untouched) and prove the trimmed skills' behaviour by the right tool call on the phrasings removed, not by the skill load.
 - Right before a gated browser eval, read `document.readyState` in its own ungated eval and run the gated command only when it returns "complete". A gated eval that times out on page readiness never ran its call but still spends the id.
 - Before a gate request that names a tool id, resolve the tool on the target environment from the agent's served release pins (by name), never from the source environment's id: ids differ per environment and a source id can name another tool on the target.
+- Before a gated prod write, read the login's active org and its right for the exact verb (a harness write needs `harnesses:update`; not every prod login has it). When only a login on another org has it, the gate row names the org window (switch, write, switch back, read back the org).
+- A prod gate request names the exact proof state it needs (for example an open card of a named kind) and says STOP if that state is absent; the prover never substitutes another state.
 
 ## Prod cut: from the sealed live release only
 

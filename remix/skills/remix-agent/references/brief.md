@@ -40,6 +40,7 @@ Back to [SKILL.md](../SKILL.md). Read when writing, rewriting, or feeding the br
 - Ad notes (per source ad) and product notes (per merchant product) are saved after every remix and loaded into the
   brief next time. Ad- and product-specific detail lives only there, never in generic rules.
 - A rule change to a writer that rewrites an ad for a merchant (brief, beats, needs, storyboard, video prompt) is a world-agnostic principle: no brand, product, food or object names in the rule, and examples only as three or more different pairs. Prove it with a cross-world matrix on real variables (several source-world to merchant-world pairs plus one same-world control), never one case. A row passes when no source-world prop is left, the actions are kept, and there is one product name and one person description.
+- Keep the ad's idea; colour and variant shots follow the merchant's variants, asked once if missing (R33).
 
 ## Checks on the brief
 

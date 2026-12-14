@@ -332,7 +332,7 @@ behind Meta review; no TikTok through Buffer/Hootsuite.
 
 ## Paid steps need her own tap
 
-A paid step starts only on the owner's tap of that run's button, or her typed yes when only one run waits on her. When her words could fit more than one run, the press returns a needs-choice fact, and the owner asks which ad, naming each.
+A paid step (live price above 0, or a price that cannot be read) starts only on the merchant's own tap of that run's button. Her typed yes never spends: the press answers `needs_her_tap` and yobo re-posts the priced card for her tap; tell her the card is there. This check runs in the owner-inbound typed path before the decoupled hand-off to the owner, so prove it with the owner making no tool call. A free step (price 0) still goes ahead on her typed yes. When her tap could fit more than one run, the press returns a needs-choice fact and the owner asks which ad.
 
 ## Re-sending a stored ask
 

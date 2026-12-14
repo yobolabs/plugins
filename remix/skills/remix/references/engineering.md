@@ -40,6 +40,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 - Remix code never writes a merchant-facing sentence. A fixed line can land in a language the merchant did not choose, promise work that has not started, or leave the merchant with no next step.
 - To tell the merchant something, code wakes the owner through `requestAgentTurn` with: a neutral task line (`turnText`), the facts, and the `next` step and `options` when the merchant has a choice. The owner writes the words.
+- Every remix tool result's `next` is ONE flat object: `{tool, args, option?, merchantFacing?}` for a call or `{ask, ...}` for an ask; no nested `how`, never an array. Extra steps go in a sibling `then: [...]`. Cadra readers read `next.tool` / `next.ask` at the top level only. A read result for a run in any phase lists that run's forward actions as options, or the agent fills the gap with a false "no action available".
+- The one step the owner should take goes in the result's top-level `next` ({tool,args} or {ask,options}). A step that sits only inside a nested fact or a long context block is not followed: keep context blocks to the turn's run and its next step, and name everything else by count plus the read that lists it.
 - Cards (pictures and buttons) stay yobo's. There is one general owner rule for every kind: no per-kind persona line and no new fixed merchant sentence. Route any new one through a wake.
 - A video-ready wake goes to the business that owns the chat, never to the same user's web business. A finished run that was never delivered is opened on web, not re-sent.
 - Every wake path carries a non-empty `turnText`, including beside-open and pending-request wakes. msg-api skips a wake without one (`owner_text_missing`).
@@ -52,8 +54,12 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - A fact read from a tap receipt (remix_get pressed result, press_button already_applied) says the tap moved the run only when the tapped ask closed and its step went on. A tap held by code (the ask still open, or a held hero ask staged for it) answers the hold fact the owner's own press gets (needs_her_pick with the held ask), moved false. Harm: the owner tells her the run is carrying on while her pick is owed.
 - A wake that returned not_sent by timeout, network, unreadable body or a 5xx may have run on msg-api: keep the asks and state its fact names (the owner may be answering it now) and log the miss; only a wake that surely reached no one (skipped conversation_not_found, no chat, a 4xx) takes the fallback path. The wake's own resend covers the silent case.
 - A wake that replaces a yobo-written line, or stages choices or buttons under the owner's reply, carries `merchantAction: true` (one helper on the wake path). Without it the owner can close the wake with nothing_to_do and the merchant gets silence. A tool result that no longer posts text reports `shownInChat: false`, so the owner speaks.
+- Before removing or renaming a field in a tool result, grep the live agent instruction text for that field name. Agent text is a promise: a reference to a removed field makes the agent read a value that no longer exists.
+- When a remix is kept while the merchant's new business is set up, do not wake the agent at setup completion: the chat stays on the old business until the merchant's next message. Carry a one-shot "kept remix ready" note into the next message on the new business; the agent starts the remix once and the note is cleared when it starts.
 
 ## Shipping and proving
+
+- A dev proof that shows a feature never fires: first read every config row and function key the code path reads (system_config rows, Cadra function keys) on dev and prod. A row missing on both means the feature has never run anywhere; decide the design (drop the dependency or ship the row with the release) before adding the row.
 
 - A change that deletes remix imports lowers the import-boundary counts: run `npx tsx src/extensions/remix/__tests__/import-boundaries.lower.ts` and commit the baseline in the same change (never raise it by hand). A rebase conflict in `import-boundaries.baseline.json`: take develop's file, run lower.ts again, commit.
   - The ratchet counts every `await import()` site (remixDynamic and the per-file deep import list), a log line's included. Load a module the file needs with a static import, or inject it through the ports the caller already wires; never add a dynamic import.
@@ -136,8 +142,10 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 ## A WhatsApp proof counts only delivered rows
 
 - A WhatsApp proof reads each msg-api row's delivery status. A row SKIPPED with reason `web_only` never reached the merchant. With `phone_chat_on_chat` on (the default), every remix ask on WhatsApp is one line plus `[Continue in Yobo]`, and the cards live on the web stage page (`stage-link.ts` `remixStageLink`). A tap sent on a button id that was never delivered is synthetic and does not count as proof. Tap only buttons delivered on that surface after your own message.
+- A prod proof run on the team test org uses the existing Back Office agent browser profile (`yobo-agent-bo`): existing profiles only, never another account; record and restore its current org. The rig drives the browser only; the lead runs the prod DB reads and names the run id.
 - Count what the merchant was sent from `remix_deliveries` (one row per delivery: kind, idempotency_key, message_ids), not from the live web chat, which can draw one saved message more than once until reload. Use the live page only for what she sees, and say which one a proof line counts.
 - A proof of a hand-back or nudge change must run the path the change added. A web view of the stage already counts as seen, so a web-only rig shows no regression, not ON. Prove "seen by her inbound" with a WhatsApp-started run answered on WhatsApp, the web page never opened; prove "seen by remix_show" only where the remix_show tool exists on that environment.
+- A proof of a change to what the agent says (facts, labels, wording) names the agent session it ran in. The agent copies its own earlier replies: a line that matches a pre-fix reply in the same session is checked against the run's facts before it counts as a fail; prefer a fresh session.
 
 ## Advance loop and failure reading
 
@@ -211,6 +219,9 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 - **Model policy.** Remix roles, the teardown agent, product discovery and every `remix_*` text AI function run `openai/gpt-6.1-sol` through the org's OpenRouter provider; image and video-input steps keep their own models (`yobolabs:configure-cadra` § Promote). A step that needs video input keeps its agreed watcher and writer split, stated as a fact. Any other model needs the owner's word.
 
 - A lead decision that changes pipeline behaviour is preceded by one `remix-context` search by the lead, cited. Subagents cannot load the remix-context KB, so the lead does the search before the decision is made.
+- One model index is the source for every video request: validate and fit the reference pictures and videos before sending, log it, never switch model silently. Level-one videos use the base model; the higher model only for paying merchants (wiki product-rules R28).
+- A video part's request carries only the pictures that part needs; split before trim (R29).
+
 
 ## Pictures sent to people are compressed
 

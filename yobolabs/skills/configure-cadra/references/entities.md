@@ -164,7 +164,8 @@ Forgetting `template` is the most common 400 on this entity.
 - **`PUT /skills/{uuid}` and tRPC `skills.update` need `baseVersion`** (optimistic concurrency). Without it: 400 zod `baseVersion Required`. Read the current version first. Reference files go through `skills.files.put` with `expectedCurrentVersion`, one version per call.
 - **A template-only skill version inherits the previous version's files.** Its `files_manifest` is NULL, and `skills.files.list {version}` still lists them. That is not a lost file.
 - **Prod may lack lock-skill pre-activation.** Then a skill template never reaches a prod role spawn unless the role activates the skill. Check the `Role skills pre-activated from lock` log on the target env before you rely on a template rule.
-- **A spawned role has no `read_skill_file`.** Its lock skills are pre-activated and its tools are its belt plus the meta tools, so a template line telling a role to read a reference file is dead text. A prompt line telling a role to activate a skill is not reliable either. Put a must-follow rule in the tool schema (typed parameters with one-line field descriptions), or as a short line in each role method and in the harness.
+- **A spawned role reads a lock skill's files only when its golden lock froze them.** A lock that froze the skill's file manifest gives the spawned role `read_skill_file` for those files; an older lock, or a skill with no files, gives none. After adding or changing a skill's files, re-promote the role (new lock) and name the file in the tool result that needs it. A must-follow rule still belongs in the tool schema or a short role line.
+- Delete a Cadra skill by its uuid: `cadra skill delete <numericId>` returns nothing and leaves the row. Read the row back to confirm it is gone.
 - **An agent save can be a whole-agent PUT.** When several lanes share one agent, send partial updates (for example only `harnessId`) so you do not overwrite another lane's fields.
 
 ---

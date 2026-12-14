@@ -82,6 +82,7 @@ buildGroups), never storyboards. Do not re-raise this as a cost question.
   named, never hidden behind a count.
 - Models for pictures, which fits which job: `remix-context` search "higgsfield gotchas" and the
   type files. Prompts over 5,000 characters are refused by the many-reference picture model: fall back to each rule's first sentence.
+- Never the same product twice in one shot or ad (several items in the source: show ONE of the merchant's, or different catalog items); real-photo look, merchant's own photo first (R30).
 
 ## Keyframe sheet
 

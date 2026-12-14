@@ -14,7 +14,7 @@ refuses on the agent's behalf and never tells the agent to refuse. It returns fa
 what is possible next (`{status, reason, options|next}`) — and does the best deliverable it can: deliver
 something rather than nothing. The conversation's single owner decides what to do with those facts. No skill,
 role or tool text says "refuse", "reject", "do not proceed" or "stop" as a policy. The only stops that stay are
-facts too: an auth/tenant error (`access_unavailable`), and money is spent only on her own ask for the work (yobo checks her credits when the work starts: enough runs it,
+facts too: an auth/tenant error (`access_unavailable`), and money is spent only on her own tap for the paid step (yobo checks her credits when the work starts: enough runs it,
 short shows the paywall with one top-up button; no priced card and no priced yes). A guard that protects the merchant (an invented offer, a
 made-up product) changes the data and returns the fact; it does not refuse the call. Reviewers block any change
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
@@ -29,7 +29,7 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
 **P0 Fewest questions, steps and asks.** Approving the storyboards means the videos are approved too. Exception: on a make job her paid Submit tap is the go for the videos and no storyboard card reaches her (`references/make-job.md`).
 - Why: every extra question is a place the merchant stops. The best experience asks the least of the merchant.
 - Good: the agent decides what the merchant already gave and moves on. The work starts, then [Stop] and [Change] are offered; never "shall I start?". Approving the storyboards is the go for the videos: one tap, no price on it. Money moves only on the merchant's own ask or tap for this request, never on a stale or foreign tap (R59). Plan and needs confirmations fold into the next real step, wherever the merchant can still Stop or Change. Do not add or tune price display elsewhere; keep the existing price plumbing.
-- Harm guarded: a remix that waits on a confirmation the merchant already gave, and money spent without the merchant's tap. Code never presses for her: every paid start passes one press-origin module that requires her origin (her verified tap, or her inbound message asking for that button). A guard keyed on what a card shows (a price) or on the shape of a receipt id stops working the day the card changes.
+- Harm guarded: a remix that waits on a confirmation the merchant already gave, and money spent without the merchant's tap. Code never presses for her: every paid start passes one press-origin module that requires her origin (her verified tap; her typed words never start a paid step). A guard keyed on what a card shows (a price) or on the shape of a receipt id stops working the day the card changes.
 
 **P1 The storyboard is the contract.** Once there is a storyboard, it holds every element needed to generate the video. On a make job the session's AI review and code checks gate each storyboard in her place; the storyboard stays the contract.
 - Why: a clean storyboard (clear scenes, picture or clip each, lines that make sense, beats mapped to the audio)
@@ -85,7 +85,7 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
 - Example: a cross-type swap (beauty into food) goes to the storyboard pipeline. Detail: `references/fast-swap.md`.
 
 **P6 Never silent, never false.** Be a problem solver.
-- Why: a stop with no reason and no button is the merchant's remix dying in front of them.
+- Why: a stop with no reason and no button is the merchant's remix dying in front of them. A speed cut that removes an agent turn first reads that turn's output. A turn that carries a line she must get (paid work started) is replaced by a faster voice for the same line, never by silence.
 - Good: every check fixes once, then asks ONE question with buttons, then stops well on judgment, with one plain line
   in the chat's language and a forward option beside any change option. Say only what the record shows; log every fix
   and ask on the run; every finished or failed paid remix leaves a learnings note in the Remix knowledge base.
