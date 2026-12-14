@@ -32,8 +32,11 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 | Who generates | the render worker | a job session, paid from her reservation |
 | Edits | inline | a new edit job (seq +1) |
 - A make-job failure code with `undefined` in it (`missing ["unit:undefined"]`) means the yobo gate that built it read no id at all: read the gate's code on the running sha (spend-live.ts, spend.ts) before changing what the job session sends.
+- Start every `opId` in a record ops file with the job id and attempt (`<job8>a<n>-fin`): opIds replay across all jobs on the same remix, and a short reused id returns an earlier job's asset instead of uploading yours.
 - Before a `video_part` spend, store each scene's storyboard and its AI verdict on the record: `record-ops` op `{op:"linkAsset", opId, assetId, role:"storyboard"|"storyboard_verdict", sceneId}` (assetId = an existing file of the job's org, sceneId from the record's `scenes[].sceneId`; same job credential as the other record ops). A verdict that is not a file yet goes by role-upload (`role: "storyboard_verdict"`, sceneId, `application/json`) then confirm. A spend answering `missing` `storyboard:<scene>` or `storyboard_verdict:<scene>` means a link is missing: add it, then spend. A 422 `unknown_ref` names the file or scene the org does not have.
 
 ## Edit job on a template run
+
+- Before choosing an edit base, compare the card export's sha256 with the record's finals. Base the edit on the record asset whose bytes match, or on the newest final when the export matches an older one. `addEditRev` `base` must be an asset the record knows (an unknown one answers `unknown_ref`). An export that matches an older final is a card-fact fault: report it to the remix lead, because the merchant may be watching an older version.
 
 A ready-ad template run has no takes in its record (takes and selectedTakes are empty). Before the DONE record of an edit job on it: addTake the unit's existing part clip (the clip asset from the record, tool "template", requestId = its `from`), selectTake it, then addEditRev with every segment on that takeId (never the export assetId) and addFinal on that rev. Otherwise the record answers `selected_take`, then `take_not_in_candidate`.
