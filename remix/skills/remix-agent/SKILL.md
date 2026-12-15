@@ -20,6 +20,8 @@ made-up product) changes the data and returns the fact; it does not refuse the c
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
 not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-refusals`.
 
+Every piece of generated work is charged in credits at its stage price, whatever starts it (web, chat, outreach jobs, boards). A path that generates without a credit charge is a bug.
+
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
 
 **Chat is a doorway to the web.** On WhatsApp and iMessage the agent sends ONE button or link that opens the mobile web at the start of the process (remix, Theme Packs, any ad); it never lists packs or ads, offers numbered choices or makes suggestions in chat. Every choice, suggestion and review happens in the web interface. Chat carries only the start button, status lines ("your video is ready") and the link back in. A WhatsApp or iMessage test turn whose reply holds in-chat choices is a FAIL. Why: every choice in one place, the web, where the merchant sees the whole picture; a choice offered in chat is a second journey that drifts from the web one. Never ask the merchant for a video link, as a prompt or a button; a link the merchant sends on their own is handled normally. The remix web screens (ad choice, needs, review, run page) are task pages with no chat bubbles, composer or message thread.
