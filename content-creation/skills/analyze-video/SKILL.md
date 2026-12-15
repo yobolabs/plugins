@@ -51,7 +51,7 @@ Details, the three test ads and their expected shots: `references/cuts-and-shots
 
 When a video is sent to learn its effects, format or style, follow `references/breakdown-to-skill.md`: fetch free,
 store, measure, transcribe exactly, write the breakdown from `references/breakdown-template.md` into
-`_context/yobolabs/video-breakdowns/`, then map each technique to a type file in the owning skill
+`_yobo-context/_company/video-breakdowns/`, then map each technique to a type file in the owning skill
 (edit effects → `content-creation:video-effects`).
 
 ## Tests

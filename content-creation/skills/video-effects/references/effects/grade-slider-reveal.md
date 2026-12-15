@@ -2,8 +2,8 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_context/yobolabs/video-breakdowns/proof/grade-slider-reveal-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (26.8–31.5 s) — evidence only, never rules
+- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_yobo-context/_company/video-breakdowns/proof/grade-slider-reveal-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (26.8–31.5 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays` (src/effects/GradeSliderReveal.tsx), FFmpeg
 
 **Look:** The picture warms up. Then a vertical white line with a round ◂▸ handle sweeps across: one side shows the warm grade, the other the original. Before/after in one shot.

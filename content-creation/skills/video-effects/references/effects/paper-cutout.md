@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (23.5–25.4 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (23.5–25.4 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg, person matte (SKILL.md § 2)
 
 **Look:** The room behind the person is replaced by a flat graphic poster: solid colour field, a big circle, a star, dots and diagonal stripes. The person gets a thick white sticker outline, like a paper cut-out glued on top.

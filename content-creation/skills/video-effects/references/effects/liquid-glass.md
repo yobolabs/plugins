@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (29.4–30.8 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (29.4–30.8 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** A clear glass blob slides across the frame. Under it the picture is magnified and bent, with a bright rim and a soft highlight, like a drop of water on the lens.

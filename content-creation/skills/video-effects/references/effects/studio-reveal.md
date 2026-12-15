@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (18.90–21.00 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (18.90–21.00 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg, person matte (SKILL.md § 2)
 
 **Look:** The background goes black around the speaker. Then two big glowing softbox panels and a brand.primary "<on-air sign>" light up behind them, like a TV studio switching on.

@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:09–2:11 marks draw into the logo; 2:26–2:29 dock icon zooms to centre, wordmark slides out from behind it) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-logo-build.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:09–2:11 marks draw into the logo; 2:26–2:29 dock icon zooms to centre, wordmark slides out from behind it) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-logo-build.jpg` (source)
 - **tools:** Remotion SVG (stroke-dashoffset), the brand's own SVG
 
 **Use when:** Opening or closing a motion ad on the brand mark.

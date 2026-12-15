@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:20–2:26 phone settles centre with the now-playing screen, then home screen, push to the dock) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-device-land.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:20–2:26 phone settles centre with the now-playing screen, then home screen, push to the dock) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-device-land.jpg` (source)
 - **tools:** Remotion, a phone frame PNG/SVG, real screenshots
 
 **Use when:** Showing the product is an app, right before the CTA.

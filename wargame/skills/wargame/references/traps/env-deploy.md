@@ -108,16 +108,16 @@
 - Signal: browser E2E/OAuth moves scripted on `http://localhost:PORT` fail — session missing, OAuth callback mismatch — while the app "works" in a manual tab
 - Cause: `NEXTAUTH_URL`/`APP_URL` point at the tunnel domain (e.g. `https://<host>`); Secure cookies and the OAuth redirect_uri are DERIVED from it — a localhost session and a tunnel-derived callback never share state
 - Countermove: drive every browser/OAuth flow on the exact NEXTAUTH_URL/APP_URL host; register the derived redirect_uri with the vendor; localhost is for curl only
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` §1 — verified `yobo/.env.local:85,150,180`
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` §1 — verified `yobo/.env.local:85,150,180`
 
 ### ED-19 Local object store is unreachable by external vendors
 - Signal: vendor-pull integration (Meta/IG media fetch) fails `(#100)`-class on assets that download fine locally
 - Cause: local S3 is MinIO on `localhost:9000` — categorically unreachable from outside; presigning a localhost URL fixes nothing
 - Countermove: design the E2E proof around reachability — a media-free lane (text/link posts) plus a public-URL seeded-asset lane; presign-at-fire-time is the deployed-env answer only
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` §1 — verified `yobo/.env.local:50` `S3_ENDPOINT="http://localhost:9000"`
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` §1 — verified `yobo/.env.local:50` `S3_ENDPOINT="http://localhost:9000"`
 
 ### ED-20 Split-service deploys: the cron service fails while the API looks healthy
 - Signal: request-path service green, health checks pass; the nightly/cron sibling has been failing silently for days
 - Cause: only the cron service touches the external dependency (BQ, SA creds, egress) — the API hot path never exercises it, so API health proves nothing about the cron lane
 - Countermove: check BOTH services' logs; give the cron lane its own observable (last-success timestamp, row-count delta) — never infer it from API health
-- Source: `_context/_wargames/ml-campaign-p1/calibration.md` F24 — verified serve hot path is parquet-only (`ml-campaign/serve/app.py`)
+- Source: `_yobo-context/_wargames/ml-campaign-p1/calibration.md` F24 — verified serve hot path is parquet-only (`ml-campaign/serve/app.py`)

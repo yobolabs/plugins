@@ -242,7 +242,7 @@ Full root-cause detail and the cadra-auth precedent: `yobo:auth` skill,
 ## Slides + CRM MCP (p12)
 
 Two sibling servers, same Yobo Connect sign-in, same clients. Dev only for now (prod is blocked on p9).
-Full procedure, error fixes and rollout: `_context/_runbooks/slides-crm-mcp-connect.md`.
+Full procedure, error fixes and rollout: `_yobo-context/_runbooks/slides-crm-mcp-connect.md`.
 
 ```bash
 claude mcp add --transport http crm    https://crm-dev.yobolabs.ai/api/mcp/crm
@@ -254,7 +254,7 @@ Then `/mcp` → **Authenticate** for each. Issuer `https://auth-dev.yobolabs.ai`
 
 ## Reference documentation
 
-- Spec: `_context/yobo-merchant/_specs/p99-yobo-mcp/specs.md` (§5 tools, §9 excluded ops, §11, §13)
-- Operator runbook: `_context/_runbooks/yobo-mcp-connect.md` (Slides + CRM MCP: `_context/_runbooks/slides-crm-mcp-connect.md`)
+- Spec: `_context/yobo/_specs/p99-yobo-mcp/specs.md` (§5 tools, §9 excluded ops, §11, §13)
+- Operator runbook: `_yobo-context/_runbooks/yobo-mcp-connect.md` (Slides + CRM MCP: `_yobo-context/_runbooks/slides-crm-mcp-connect.md`)
 - Code (yobo repo): `src/server/mcp/yobo-tools.ts` (`ENTITY_OPS`, action tools), `src/server/mcp/yobo-server.ts`
 - Content (tool descriptions, messages, limits): `system_config` category `mcp`, editable in Back Office

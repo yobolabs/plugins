@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (30.8–33.3 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (30.8–33.3 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** A fast push-in with motion blur into the face, then a cut to the next line, which lands on a slightly tighter or shifted framing and settles back.

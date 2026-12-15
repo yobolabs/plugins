@@ -20,7 +20,7 @@ made-up product) changes the data and returns the fact; it does not refuse the c
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
 not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-refusals`.
 
-Credits: `_context/yobo-merchant/_wiki/credits/how-credits-work.md` (golden); read before any change that generates, holds, charges, releases or mentions credits.
+Credits: `_context/yobo/_wiki/credits/how-credits-work.md` (golden); read before any change that generates, holds, charges, releases or mentions credits.
 
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
 

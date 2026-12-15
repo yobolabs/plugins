@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (21.00–23.50 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (21.00–23.50 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** The video shrinks into a video-editor window on a dark background: a preview panel on top, a timeline below. A brand.primary "<B-roll>" clip drops onto a track above a blue "<Talking head>" track, and a white playhead sweeps right across both.

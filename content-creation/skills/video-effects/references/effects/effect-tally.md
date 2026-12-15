@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (39.7–41.0 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (39.7–41.0 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`
 
 **Look:** A full-screen dark card with a big counter ("0 / <total> <items>.") and two columns listing every item the video covered. Ticks fill one by one and the counter climbs to the total.

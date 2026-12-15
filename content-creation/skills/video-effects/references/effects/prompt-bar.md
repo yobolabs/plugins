@@ -2,8 +2,8 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_context/yobolabs/video-breakdowns/proof/prompt-bar-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (24.6–26.8, 35.0–37.0, 45.5–48.0, 60.4–62.8 s; chat bubbles ~23.0, ~50.0 s) and `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (comment bar 52.6–56.0 s) — evidence only, never rules
+- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_yobo-context/_company/video-breakdowns/proof/prompt-bar-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (24.6–26.8, 35.0–37.0, 45.5–48.0, 60.4–62.8 s; chat bubbles ~23.0, ~50.0 s) and `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (comment bar 52.6–56.0 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays` (src/effects/PromptBar.tsx; `bubble` variant built, not rendered)
 
 **Look:** Three variants of "text being typed".

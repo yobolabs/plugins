@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (3.25–39.7 s, persistent) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (3.25–39.7 s, persistent) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`
 
 **Look:** Under a small header, a brand.primary square with a two-digit number (01, 02…) sits beside a white pill with the item name. A thin segmented progress line under it fills one segment per item. Number and name swap with a hard cut on each new item.

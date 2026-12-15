@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (60.4–62.8 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (60.4–62.8 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** The main shot shrinks into the centre tile of a 3×3 grid. The other 8 tiles pop in around it, one per frame: other reels, or the same shot in different looks (B/W, warm, false colour, desaturated).

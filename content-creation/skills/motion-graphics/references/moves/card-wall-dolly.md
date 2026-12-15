@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:15–2:22 player card joins a tilted wall of playlist cards, camera dollies across) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-card-wall-dolly.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:15–2:22 player card joins a tilted wall of playlist cards, camera dollies across) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-card-wall-dolly.jpg` (source)
 - **tools:** Remotion CSS 3D (`perspective`, `rotateY`) with real screenshots
 
 **Use when:** Showing breadth (many items, many features, a big catalogue) after one item has been the hero.

@@ -53,10 +53,10 @@
 - Signal: a rescheduled job also fires at the OLD time; duplicate side-effects hours/days later
 - Cause: BullMQ delayed jobs pass neither `isCompleted()` nor `isFailed()` — terminal-cleanup patterns (getJob→isFailed/isCompleted→remove) skip them; a new jobId per reschedule strands the old LIVE job
 - Countermove: reschedule = remove the live delayed job by id FIRST, then add; plus a worker-side stale-revision no-op guard (stale jobs die silently BY DESIGN, log at debug)
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` F9
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` F9
 
 ### QW-10 Queue default job options silently inject retries
 - Signal: an exactly-once side-effect (vendor publish, payment) fires twice under failure; IG double-container
 - Cause: queueManager-level `defaultJobOptions` (attempts/backoff) apply to every job on the queue — CAS/idempotency designs assume one attempt
 - Countermove: publish-shaped jobs set `attempts: 1` explicitly at enqueue; the service layer owns retries
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` F11
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` F11

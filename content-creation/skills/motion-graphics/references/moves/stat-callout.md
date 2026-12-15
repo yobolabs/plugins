@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:02–0:06 "2× more Active Noise Cancellation", "30 hours of listening", "IP54" beside the product) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-stat-callout.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:02–0:06 "2× more Active Noise Cancellation", "30 hours of listening", "IP54" beside the product) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-stat-callout.jpg` (source)
 - **tools:** Remotion text layer over the product render
 
 **Use when:** Stating one number per beat next to the hero product.

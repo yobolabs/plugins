@@ -2,9 +2,9 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-10 (Remotion proof render, 1080x1920) — strip `_context/yobolabs/video-breakdowns/proof/mg-word-slide-up-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (10:33–10:36 tagline, and every line of the puppet ad) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-word-slide-up.jpg` (source)
+- **status:** proven 2026-11-10 (Remotion proof render, 1080x1920) — strip `_yobo-context/_company/video-breakdowns/proof/mg-word-slide-up-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (10:33–10:36 tagline, and every line of the puppet ad) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-word-slide-up.jpg` (source)
 - **tools:** `content-creation:remotion-overlays` (src/motion/WordSlideUp.tsx; `WordStack` inside other moves)
 
 **Use when:** Any headline, tagline or CTA in a motion ad. The premium default for text.

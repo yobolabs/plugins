@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (15:26–16:05 animation ends on a given silhouette still, then match-cuts to the presenter putting the bud in) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-end-on-frame.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (15:26–16:05 animation ends on a given silhouette still, then match-cuts to the presenter putting the bud in) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-end-on-frame.jpg` (source)
 - **tools:** Remotion or Blender + one reference still; the real clip
 
 **Use when:** A motion ad must hand over to real footage (the founder, a customer, the product in use) with no

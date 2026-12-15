@@ -5,7 +5,7 @@ transition style), not to remix. The output is knowledge in three layers:
 
 | Layer | What | Where |
 |---|---|---|
-| Instance | One video: storyboard table, every technique with timestamps, exact on-screen text | `_context/yobolabs/video-breakdowns/<platform>-<id>-<slug>.md` + a row in `INDEX.md` there |
+| Instance | One video: storyboard table, every technique with timestamps, exact on-screen text | `_yobo-context/_company/video-breakdowns/<platform>-<id>-<slug>.md` + a row in `INDEX.md` there |
 | Type | One technique: look, layers, timing, build, traps, status | the owning skill's reference, e.g. `content-creation:video-effects` → `references/effects/<slug>.md` |
 | Universal | A rule true for every video the skill covers | that skill's `SKILL.md` |
 
@@ -32,10 +32,10 @@ Never put one video's words, names, labels or colours into a type or universal f
 8. **Write.** Type files per the owning skill's template; universal lessons (true for every video) into its
    SKILL.md. Bump the plugin version, commit, push.
 9. **Prove** the most-used techniques on a free local clip. Change `status:` to `proven <date> <clip>` only after
-   looking at a frame strip, and save the strip under `_context/yobolabs/video-breakdowns/proof/`.
+   looking at a frame strip, and save the strip under `_yobo-context/_company/video-breakdowns/proof/`.
 10. **Index.** Fill the row in `video-breakdowns/INDEX.md` (techniques → skill refs, status).
 
-Repeatable checklist: `_context/_runbooks/yobo-video-breakdown.md`.
+Repeatable checklist: `_yobo-context/_runbooks/yobo-video-breakdown.md`.
 
 ## Intake from an IG collection
 

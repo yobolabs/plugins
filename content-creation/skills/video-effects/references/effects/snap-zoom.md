@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (8.33–10.60 s, steps at 9.57 and 10.37) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (8.33–10.60 s, steps at 9.57 and 10.37) — evidence only, never rules
 - **tools:** FFmpeg
 
 **Look:** Hard punch-ins on the face with no easing. Each step jumps one size closer. Two or three steps on stressed words.

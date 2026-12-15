@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (8.0–9.9 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (8.0–9.9 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg, person matte (SKILL.md § 2)
 
 **Look:** The room vanishes and is replaced by a transparency checkerboard (the grey-and-white pattern editors use for "no background"). Only the cut-out person remains.

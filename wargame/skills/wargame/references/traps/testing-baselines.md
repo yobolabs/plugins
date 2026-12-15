@@ -77,4 +77,4 @@
 - Signal: pooled AUC looks great (or a promote gate "passes") on a model that memorized group base rates or gated against a nan baseline
 - Cause: single-probe batteries miss whole classes — a group/tenant id as a declared feature is a base-rate memorization vector; thin/single-class bootstrap CI goes nan or deceptively narrow, and every candidate "beats" nan
 - Countermove: run the UNION battery — shuffled-label control (>0.55 = mechanical leak), temporal-vs-random split comparison (equality = leak), importance audit, per-group AUC on the tenant key, too-good-heuristic tripwire (heuristic AUC ≥0.85 pre-training) — and assert CI validity BEFORE it gates anything
-- Source: `_context/_wargames/ml-campaign-p1/calibration.md` F4/F13/F17 — verified `org_id` in CAT_COLS `ml-campaign/src/mlc/train.py:15`
+- Source: `_yobo-context/_wargames/ml-campaign-p1/calibration.md` F4/F13/F17 — verified `org_id` in CAT_COLS `ml-campaign/src/mlc/train.py:15`

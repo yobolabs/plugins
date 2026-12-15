@@ -602,7 +602,7 @@ Measured 2026-08-31, same dev database, two roles:
 
 Use `ADMIN_DATABASE_URL` or `DATABASE_MIGRATE_URL`. The env→host mapping, and the trap where the
 `preview` environment is a different and much smaller database, are in
-`_context/_runbooks/yobo-dev-db-migrations.md`.
+`_yobo-context/_runbooks/yobo-dev-db-migrations.md`.
 
 ### Reading the result — which silence means what
 
@@ -702,7 +702,7 @@ outbound sync family. This is *not* the `connector-worker` container (POS/Shopif
 owner, then `sudo ./deploy-worker-v2.sh`, which builds a versioned image `saas-workers:v<stamp>`
 and keeps the previous ones (`./rollback-worker.sh`). Verify by grepping the changed line inside
 the container and requiring the three `agent-task-{scanner,runner,reconcile}] worker started`
-lines. Runbook: `_context/_runbooks/yobo-fleet-agent-tasks-prod.md` §3.2.
+lines. Runbook: `_yobo-context/_runbooks/yobo-fleet-agent-tasks-prod.md` §3.2.
 
 ### Rollback — every gate is data
 

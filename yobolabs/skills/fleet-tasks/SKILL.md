@@ -11,7 +11,7 @@ Jira **YMS-191**. Ships in `yobo-merchant`; `cadra-web` contributes the outbound
 > task is activated — is `yobolabs:configure-cadra` §"Fleet tasks (yobo p37)". The WhatsApp
 > transport, template and gateway truth are `yobo:whatsapp` in the `yobo` plugin.
 
-> **Not a fleet task:** p133 merchant schedules (one merchant sets their own, via WhatsApp or Settings → Schedules; `merchant_schedules`, yobo `merchant-schedule.worker`) — see `_context/yobo-merchant/_wiki/agent-schedules/_index.md` and `yobo:yobo-agents` → `references/agents.md` "Merchant schedules".
+> **Not a fleet task:** p133 merchant schedules (one merchant sets their own, via WhatsApp or Settings → Schedules; `merchant_schedules`, yobo `merchant-schedule.worker`) — see `_context/yobo/_wiki/agent-schedules/_index.md` and `yobo:yobo-agents` → `references/agents.md` "Merchant schedules".
 
 A Cadra `agent_schedules` row pins exactly one tenant, so "run this agent for every merchant"
 has no home in Cadra. p37 puts the fan-out where the merchant list lives — **yobo** — and
@@ -68,7 +68,7 @@ Preflight FAILs `whatsapp` and any reminder allowance on an interval task (heart
 `cadra_channel`/`in_app`/`email`/`mock`), and WARNs the monthly-cap arithmetic
 (`slots/day × audience × perRunCostCapUsd × 30`). Editing the schedule of a LIVE task withdraws
 activation (tRPC) / `412 preview_required` (REST) exactly like an audience edit. Spec:
-`_context/yobo-merchant/_specs/p37-fleet-agent-tasks/SPEC-CHANGE-interval-schedule.md`.
+`_context/yobo/_specs/p37-fleet-agent-tasks/SPEC-CHANGE-interval-schedule.md`.
 
 ## The JSON field — the single biggest source of confusion
 
@@ -114,7 +114,7 @@ diagnosis was spent on the wrong system because of the first answer.
 
 Same trap for the merchant lane — `agent_task_subscriptions` and `agent_task_notifications` are
 org-scoped, so the app role sees one org's rows and no more. Env→host mapping for the dev
-database is in `_context/_runbooks/yobo-dev-db-migrations.md`; the preview database is a
+database is in `_yobo-context/_runbooks/yobo-dev-db-migrations.md`; the preview database is a
 different, much smaller one.
 
 ## Why nothing fired — the six gates

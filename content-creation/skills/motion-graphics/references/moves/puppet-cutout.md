@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (10:00–12:25 illustrated characters on a billboard in a flat street, one line per board) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-puppet-cutout.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (10:00–12:25 illustrated characters on a billboard in a flat street, one line per board) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-puppet-cutout.jpg` (source)
 - **tools:** Remotion; cut-outs from the brand's existing art (background removal); pivot rigs
 
 **Use when:** The brand already owns illustrations or AI images and wants them to move, without new generation.

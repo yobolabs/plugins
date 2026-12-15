@@ -2,8 +2,8 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + rembg u2net_human_seg) — proof strip `_context/yobolabs/video-breakdowns/proof/magazine-cover-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (27.3–29.4 s) and `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (31.5–37.6 s) — evidence only, never rules
+- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + rembg u2net_human_seg) — proof strip `_yobo-context/_company/video-breakdowns/proof/magazine-cover-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (27.3–29.4 s) and `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (31.5–37.6 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays` (src/effects/MagazineCover.tsx), person matte (SKILL.md § 2)
 
 **Look:** The shot becomes a magazine cover. A big serif masthead sits **behind the head**; cover lines, issue line, a barcode and a round sticker arrive one per beat on top of the person.

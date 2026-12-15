@@ -10,7 +10,7 @@ No filmed take (that is `content-creation:video-effects`) and no AI video genera
 Bare invocation: collect the ingredients (§ 1), write the numbered storyboard (§ 2), wait for approval.
 
 Each move has its own file in `references/moves/<slug>.md` (index in § 6). Load only the moves you use.
-One video's names, words and colours live in its breakdown under `_context/yobolabs/video-breakdowns/`, never here.
+One video's names, words and colours live in its breakdown under `_yobo-context/_company/video-breakdowns/`, never here.
 
 ## 1 · Ingredients folder (before anything)
 
@@ -99,4 +99,4 @@ transparent overlays for CapCut → `content-creation:remotion-overlays`; remixi
 - No AI video generation in this skill. A shot that needs it belongs in the remix pipeline.
 - Moves are general building blocks. Never name a move after one brand or one video.
 - A move is `proven` only after a rendered frame strip was looked at; the strip lives in
-  `_context/yobolabs/video-breakdowns/proof/`.
+  `_yobo-context/_company/video-breakdowns/proof/`.

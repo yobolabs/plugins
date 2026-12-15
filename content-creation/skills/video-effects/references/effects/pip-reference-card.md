@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (0–2.5 s big; small for most of the video) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (0–2.5 s big; small for most of the video) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** A rounded card in the top-left plays another video (the one being reacted to). It stays small most of the time and grows when the speaker talks about it, then shrinks back.

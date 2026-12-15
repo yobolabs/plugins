@@ -2,9 +2,9 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-10 (Remotion proof render, 1080x1920) — strip `_context/yobolabs/video-breakdowns/proof/mg-shape-morph-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:09–2:16 logo → circle → rounded square → player card) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-shape-morph.jpg` (source)
+- **status:** proven 2026-11-10 (Remotion proof render, 1080x1920) — strip `_yobo-context/_company/video-breakdowns/proof/mg-shape-morph-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (2:09–2:16 logo → circle → rounded square → player card) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-shape-morph.jpg` (source)
 - **tools:** `content-creation:remotion-overlays` (src/motion/ShapeMorph.tsx)
 
 **Use when:** Moving from one idea to the next inside a motion ad without a cut: logo → app icon → screen card →

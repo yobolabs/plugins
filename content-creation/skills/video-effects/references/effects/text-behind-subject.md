@@ -2,8 +2,8 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + rembg u2net_human_seg) — proof strip `_context/yobolabs/video-breakdowns/proof/text-behind-subject-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (6.1–7.9 s, 10.0–12.0 s, 82.8–84.9 s outline CTA) — evidence only, never rules
+- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + rembg u2net_human_seg) — proof strip `_yobo-context/_company/video-breakdowns/proof/text-behind-subject-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (6.1–7.9 s, 10.0–12.0 s, 82.8–84.9 s outline CTA) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays` (src/effects/TextBehindSubject.tsx), person matte (SKILL.md § 2)
 
 **Look:** Huge words sit in the room behind the person: the head and shoulders cover part of the letters. Variants: solid fill, two-tone (first word accent, second white), or outline-only for a CTA keyword.

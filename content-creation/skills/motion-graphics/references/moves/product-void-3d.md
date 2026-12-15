@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:00–0:03 and 13:47–15:20 case tumbles in a black void, lid opens, buds lift out) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-product-void-3d.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:00–0:03 and 13:47–15:20 case tumbles in a black void, lid opens, buds lift out) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-product-void-3d.jpg` (source)
 - **tools:** Blender headless (`blender -b -P scene.py`), not installed on the Macs yet
 
 **Use when:** A physical product is the hero and must look photographed (premium launch look).

@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (12.50–14.50 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (12.50–14.50 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`
 
 **Look:** Tilted news-ticker strips slam onto the frame one after another, stacking and overlapping. Each strip is a white text bar with a small brand.primary tag at its left end (a "breaking news" style <tag>). After 2 s, 6–8 strips cover the upper and lower thirds; the face stays mostly clear.

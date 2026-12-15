@@ -3,8 +3,8 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub
-- **seen in:** `_context/yobolabs/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:04–0:07 product turns into a flat white shape on black, then the frame inverts to a black head silhouette on white) — evidence only, never rules
-- **frame strip:** `_context/yobolabs/video-breakdowns/frames/cDb-wPq0Iyk-silhouette-flip.jpg` (source)
+- **seen in:** `_yobo-context/_company/video-breakdowns/youtube-cDb-wPq0Iyk-claude-motion-graphics.md` (0:04–0:07 product turns into a flat white shape on black, then the frame inverts to a black head silhouette on white) — evidence only, never rules
+- **frame strip:** `_yobo-context/_company/video-breakdowns/frames/cDb-wPq0Iyk-silhouette-flip.jpg` (source)
 - **tools:** Remotion (threshold/flat fill) or the 3D render's alpha
 
 **Use when:** Moving from product detail to a person/lifestyle beat, or into an ending, with one graphic gesture.

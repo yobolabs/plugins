@@ -2,8 +2,8 @@
 
 Back to [SKILL.md](../../SKILL.md).
 
-- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_context/yobolabs/video-breakdowns/proof/word-captions-strip.png`
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (0–59.5 s, one word) and `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (whole video, 2–3 word phrases) — evidence only, never rules
+- **status:** proven 2026-11-07 (local talking-head test clip, Remotion + FFmpeg) — proof strip `_yobo-context/_company/video-breakdowns/proof/word-captions-strip.png`
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (0–59.5 s, one word) and `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (whole video, 2–3 word phrases) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays` (src/effects/WordCaptions.tsx)
 
 **Look:** Spoken words appear on screen in sync with the voice. Two modes: **single** shows one big word at a time; **phrase** shows 2–3 words, with the word being spoken in the accent colour. White bold sans, soft black shadow, **no box**.

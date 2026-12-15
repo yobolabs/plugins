@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (3.25–4.50 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-Det_44sBsPY-20-effects.md` (3.25–4.50 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, person matte optional (SKILL.md § 2)
 
 **Look:** Six small app-style icon chips circle the speaker's head on a thin dashed ellipse. Chips on the far side pass behind the head.

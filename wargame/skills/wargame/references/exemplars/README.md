@@ -8,7 +8,7 @@ War-games produced DIRECT (no framework) by a frontier model — currently Fable
 |---|---|---|
 | One-way-doors review | decision | `_context/_fable/wargames/one-way-doors.md` |
 | Commerce Platform P1 | greenfield multi-repo build | `_context/commerce/_specs/p1-commerce-platform/wargame.md` |
-| STORY-011 gateway merge-back | operational git/deploy (calibration baseline) | `_context/_fable/blind/story011-wargame-fable-direct.md` |
+| STORY-011 gateway merge-back | operational git/deploy (calibration baseline) | `_yobo-context/_fable/blind/story011-wargame-fable-direct.md` |
 | Agent-infra P1 | agent-infra / corpus pipeline | `_context/<project>/wargame-fable-direct.md` (Fable-5-direct, 2026-07-07) |
 
 Calibration analysis:

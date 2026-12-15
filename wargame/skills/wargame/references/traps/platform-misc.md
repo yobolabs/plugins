@@ -82,28 +82,28 @@
 - Signal: new `features.hide_X` flag seeds fine, gates nothing; nav item never hides
 - Cause: the copied "pattern" only DEFINES the flag (`isAdStudioHidden`, Sidebar.tsx:750, never consumed) — the live patterns are the consumed spreads (`!isReferralHidden` :839, `!isWorkflowsHidden` :852)
 - Countermove: before templating on a flag, grep the CONSUMPTION site, not the definition; prove by seeding the flag and observing the gate flip
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` F29 — verified `yobo` Sidebar.tsx:747/:750 vs :839/:852 (Fable-direct shipped this defect)
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` F29 — verified `yobo` Sidebar.tsx:747/:750 vs :839/:852 (Fable-direct shipped this defect)
 
 ### PM-15 Calendar surfaces bucket by the browser tz, not the artifact's stored tz
 - Signal: a scheduled item's calendar chip renders a day off; composer tz picker looks correct
 - Cause: day-boundary bucketing computed in the viewer's local tz while the artifact stores its own tz
 - Countermove: bucket calendar cells by the artifact's STORED tz; tz pills in the composer don't fix the calendar
-- Source: `_context/_wargames/p34-social-publishing/calibration.md` F45
+- Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` F45
 
 ### PM-16 Cross-system entity joins on raw equality are silently mostly-NULL
 - Signal: joined features/enrichment mostly NULL while both sides "have the data"; row counts pass
 - Cause: format drift across systems — message history stores bare `62…`, customers store E.164 `+62…`; `w.recipient_phone = cu.phone` raw equality matches almost nothing
 - Countermove: probe format distribution + match RATE before trusting any cross-system join (phone/email); normalize at export (`COALESCE(normalized_phone, phone)`)
-- Source: `_context/_wargames/ml-campaign-p1/calibration.md` F34 — verified raw join `ml-campaign` features.sql:43,47; `customers.normalizedPhone` E.164 exists
+- Source: `_yobo-context/_wargames/ml-campaign-p1/calibration.md` F34 — verified raw join `ml-campaign` features.sql:43,47; `customers.normalizedPhone` E.164 exists
 
 ### PM-17 Bulk writeback without applied/skipped counts hides partial application
 - Signal: writeback "succeeds"; some rows silently never land (snapshot INNER-join drops customers unnoticed)
 - Cause: bulk upsert contract returns only ok/200 — dropped writes are invisible at the API boundary
 - Countermove: bulk writeback contracts return `{upserted, skipped}` counts; caller asserts the sum against what it sent; silent partial application is a defect
-- Source: `_context/_wargames/ml-campaign-p1/calibration.md` F21b
+- Source: `_yobo-context/_wargames/ml-campaign-p1/calibration.md` F21b
 
 ### PM-18 Secondhand-spec citation — §numbers transcribed from code comments, spec never opened
 - Signal: implementation constants/shapes diverge from the cited section (headers, retry envelope, endpoints), while comments and ledger cite the § pervasively; artifact LOOKS spec-conformant to reviewers who trust citations
 - Cause: executor harvested §-references from existing code comments and reasoned from repo internals; never hunted `_context/{project}/_specs/**` for the actual section
 - Countermove: cite-as-READ rule — quoting one concrete constant from the section proves it was opened; reviewers diff implementation constants against every cited section (dev-team reviewer audit 5b)
-- Source: `_context/_fable/execution/calibration-story008/judge-verdict.md` §4 — verified: Run A cited "§14.4" ~15× while its signature headers, retry constants, and health surfacing all contradicted §14.4
+- Source: `_yobo-context/_fable/execution/calibration-story008/judge-verdict.md` §4 — verified: Run A cited "§14.4" ~15× while its signature headers, retry constants, and health surfacing all contradicted §14.4

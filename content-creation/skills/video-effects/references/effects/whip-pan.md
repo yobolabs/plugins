@@ -3,7 +3,7 @@
 Back to [SKILL.md](../../SKILL.md).
 
 - **status:** stub (not proven in a run)
-- **seen in:** `_context/yobolabs/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (~48.8–49.3 s) — evidence only, never rules
+- **seen in:** `_yobo-context/_company/video-breakdowns/instagram-De8SPjEAuV0-claude-edited.md` (~48.8–49.3 s) — evidence only, never rules
 - **tools:** `content-creation:remotion-overlays`, FFmpeg
 
 **Look:** A fast sideways slide with heavy horizontal motion blur, as if the camera whipped to the next shot. The outgoing shot leaves one side, the incoming shot arrives from the other.
