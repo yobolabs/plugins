@@ -481,8 +481,7 @@ Check each one on prod by name before calling a remix release done:
 **Proof rigs and env traps:**
 - An injected chat photo or video from a fictional number cannot work. msg-api downloads inbound media only from the
   gateway's own origin (`gateway-client.ts` resolveGatewayUrl). Media proofs need a real handset.
-- Vault `msg_api.dev.*` points at the PROD msg-api DB. Read dev with `docker exec msg-api-dev-api` (its own env, host
-  5.223.63.43). Prod is `msg-api-prod-api` on 5.223.55.178. Prove which DB you read by looking for a known message id.
+- Vault `msg_api.dev.*` opens the DEV msg-api DB through secret-run (the vault item wins over an old yaml copy that held prod). Read dev with `docker exec msg-api-dev-api` when you need the container's own env (hosts: the server inventory), and prove which DB you read by looking for a known message id. Prod is `msg-api-prod-api`.
 - During a worker swap the name `worker-service` can point at a stopped container. Exec into whichever
   `worker-service*` is running (`docker ps`).
 - A free proof of plan logic: run a tsx script in the dev worker that calls the real function (`decidePlan`,
