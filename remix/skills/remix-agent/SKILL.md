@@ -20,7 +20,7 @@ made-up product) changes the data and returns the fact; it does not refuse the c
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
 not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-refusals`.
 
-Every piece of generated work is charged in credits at its stage price, whatever starts it (web, chat, outreach jobs, boards). A path that generates without a credit charge is a bug.
+Credits: `_context/yobo-merchant/_wiki/credits/how-credits-work.md` (golden); read before any change that generates, holds, charges, releases or mentions credits.
 
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
 
@@ -49,7 +49,7 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
 - Why: merchants want a good video, not a scene-by-scene copy; nitpicking fails sets that are good enough.
 - Good: every check judges the ad's job (hook hooks, product is the hero, the call to action lands, quality at least
   the original's). Block only what harms the merchant: wrong product, another brand, unsafe, broken quality.
-- Harm guarded: an AI verdict alone that stops a run turns a fine video into a dead end. Detail: `references/review.md`.
+- Harm guarded: an AI verdict alone that stops a run turns a fine video into a dead end. Delivery reads one rule, a stored output file exists; a verdict, defect or billing state never gates it, it travels as a finding with Fix it. Detail: `references/review.md`.
 - Example: a different presenter than the source ad is info on the run, never a fail.
 
 **P3 One owner per step, in yobo.** Everything lives in yobo, not slides.
