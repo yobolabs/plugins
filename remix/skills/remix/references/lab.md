@@ -196,6 +196,10 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - A storyboard whose beats land earlier or later than the ad's: the Redo note names each phase by its panel numbers and seconds (from the panel list under "More"), e.g. "panels 1-4 (0.1-1.2 s) still covered; panels 5-8 (1.5-2.6 s) revealing; clear from panel 9", plus "keep everything else". The video follows the panels' timing, so fix it here before Make.
 - A still scene's "Put my product in this photo" paints the whole product in and ignores the scene's words. For a state of the product the photo does not show (empty, finished, closed), draw it with step 3's "Draw a reference picture" (tick her photo, describe the state, the set and the angle) and pick it in the scene with Choose….
 
+- A picture added through the general "Drop anything here" box is matched into the product row, so a styled or posed reference (the product in a hand, a look) becomes a product photo. Add those with "Draw a reference picture", and read every row's "Have:" line after an upload.
+- Going back from step 5 (Scenes) to step 3 or earlier and forward again drops every storyboard, approved ones too, and resets each scene's words; scene splits and joins survive. Draw every reference picture and set every need in step 3 before the first storyboard; if you must go back, save the approved storyboards' words and redo notes to files first.
+- A scene's "Only my images" removes that scene's storyboard, so a make job loses its storyboard contract. Fix an old product leaking from the ad's frames with a reference picture and redo notes instead.
+- In a headless Agent Chrome slot, call `activate_tab` on the lab tab before every long wait (storyboard draws, video makes): polling alone does not stop the tab suspender, and the lab saves a run's plan only from Make onward, so a suspended tab loses every unsaved pick, word and storyboard.
 
 ## The lab keeps every video (v9.17–v9.18)
 

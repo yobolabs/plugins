@@ -84,6 +84,7 @@ buildGroups), never storyboards. Do not re-raise this as a cost question.
 - Models for pictures, which fits which job: `remix-context` search "higgsfield gotchas" and the
   type files. Prompts over 5,000 characters are refused by the many-reference picture model: fall back to each rule's first sentence.
 - Never the same product twice in one shot or ad (several items in the source: show ONE of the merchant's, or different catalog items); real-photo look, merchant's own photo first (R30).
+- When the new product has a different shape from the ad's product and a person holds it, draw a reference picture of the cast holding the new product first and pick it in that scene: "Put my product in the storyboard" draws from the ad's real frames, so the held product keeps the old silhouette, and redo notes do not fix held shots.
 
 ## Keyframe sheet
 
