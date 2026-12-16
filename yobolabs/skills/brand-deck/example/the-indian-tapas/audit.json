@@ -1,0 +1,248 @@
+{
+ "headline": [
+  "Guests love the food.",
+  "Instagram went quiet."
+ ],
+ "source": "Instagram, Google Maps and Yelp, read 14 December 2026.",
+ "panels": [
+  {
+   "title": "Instagram",
+   "meta": "3,484 followers. Last post Dec 6.",
+   "shot": "shots/instagram.png",
+   "rows": [
+    {
+     "state": "bad",
+     "value": "0.5",
+     "target": "3+",
+     "label": "posts a week",
+     "note": "2 posts in 28 days"
+    },
+    {
+     "state": "ok",
+     "value": "67%",
+     "target": "50%+",
+     "label": "of posts are Reels",
+     "note": "1.8x the likes of photos"
+    },
+    {
+     "state": "bad",
+     "value": "0.9%",
+     "target": "2%+",
+     "label": "engagement per post",
+     "note": "Last 28 days"
+    }
+   ]
+  },
+  {
+   "title": "Google Maps",
+   "meta": "4.5 stars, 316 reviews",
+   "shot": "shots/gmaps.png",
+   "rows": [
+    {
+     "state": "ok",
+     "value": "4.5",
+     "target": "4.5+",
+     "label": "star rating",
+     "note": "Newest 30 average 3.9"
+    },
+    {
+     "state": "bad",
+     "value": "316",
+     "label": "Google reviews",
+     "note": "Desi Adda: 1,322"
+    },
+    {
+     "state": "ok",
+     "value": "Yes",
+     "target": "yes",
+     "label": "website on the listing",
+     "note": "theindiantapas.com"
+    }
+   ]
+  },
+  {
+   "title": "Yelp",
+   "meta": "4.6 stars, 26 reviews",
+   "shot": "shots/yelp.png",
+   "rows": [
+    {
+     "state": "ok",
+     "value": "4.6",
+     "target": "4+",
+     "label": "star rating",
+     "note": "Best in the corridor"
+    },
+    {
+     "state": "bad",
+     "value": "Small menu",
+     "label": "top complaint",
+     "note": "Then kiosk-only ordering",
+     "word": true
+    },
+    {
+     "state": "ok",
+     "value": "Kathi rolls",
+     "label": "top praise",
+     "note": "Paratha, bold spice",
+     "word": true
+    }
+   ]
+  }
+ ],
+ "diagnostic": {
+  "headline": [
+   "Your rating is strong.",
+   "Too few people are talking."
+  ],
+  "cols": [
+   "Indian street food, Jersey City",
+   "Google rating",
+   "Number of Google reviews"
+  ],
+  "unit": "reviews",
+  "bars": [
+   {
+    "name": "Laree Adda",
+    "stat": "4.2★",
+    "value": 2080
+   },
+   {
+    "name": "Desi Adda",
+    "stat": "4.7★",
+    "value": 1322
+   },
+   {
+    "name": "Bombay Vada House",
+    "stat": "4.0★",
+    "value": 344
+   },
+   {
+    "name": "The Indian Tapas",
+    "stat": "4.5★",
+    "value": 316
+   },
+   {
+    "name": "The Kati Roll Company",
+    "stat": "4.4★",
+    "value": 166
+   },
+   {
+    "name": "Indian Wraps",
+    "stat": "3.3★",
+    "value": 73
+   }
+  ],
+  "cards": [
+   [
+    "ph-star",
+    "4.5★",
+    "Your Google rating. Guests like the food."
+   ],
+   [
+    "ph-chat-circle-text",
+    "316",
+    "Google reviews. Desi Adda has 1,322, four times more."
+   ],
+   [
+    "ph-instagram-logo",
+    "2",
+    "Instagram posts in the last 28 days."
+   ],
+   [
+    "ph-calendar-x",
+    "0",
+    "Posts for Diwali, Lohri or Republic Day."
+   ]
+  ],
+  "source": "Google Maps, 12 December 2026."
+ },
+ "market": {
+  "headline": [
+   "Eight operators, one street-food corridor.",
+   "Nobody owns Mumbai."
+  ],
+  "cols": [
+   "Operator",
+   "Where",
+   "Google",
+   "Yelp",
+   "What they are"
+  ],
+  "rows": [
+   [
+    "The Indian Tapas",
+    "101 Greene St",
+    "4.5 / 316",
+    "4.6 / 26",
+    "Mumbai street food, run club"
+   ],
+   [
+    "Desi Adda",
+    "18 Liberty Ave",
+    "4.7 / 1,322",
+    "4.3 / 18",
+    "Vada pav, pav bhaji"
+   ],
+   [
+    "Laree Adda",
+    "287 Grove St",
+    "4.2 / 2,080",
+    "about 170",
+    "Pakistani, volume leader"
+   ],
+   [
+    "Bombay Vada House",
+    "131 Erie St",
+    "4.0 / 344",
+    "3.9 / 29",
+    "Vada pav counter"
+   ],
+   [
+    "The Kati Roll Company",
+    "924 Bergen Ave",
+    "4.4 / 166",
+    "-",
+    "National roll chain"
+   ],
+   [
+    "Indian Wraps Kathi Rolls",
+    "30 Mall Dr W",
+    "3.3 / 73",
+    "-",
+    "Mall food court"
+   ],
+   [
+    "Nandoo's",
+    "16 Liberty Ave",
+    "-",
+    "4.0 / 50",
+    "Indian fast food"
+   ],
+   [
+    "Mithaas",
+    "Jersey City",
+    "-",
+    "3.2 / 376",
+    "Sweets and chaat"
+   ]
+  ],
+  "insights": [
+   [
+    "ph-trend-up",
+    "The volume threat",
+    "Desi Adda: 4x your reviews."
+   ],
+   [
+    "ph-bowl-food",
+    "The closest menu",
+    "Bombay Vada House: same dish."
+   ],
+   [
+    "ph-flag-banner",
+    "The empty seat",
+    "Nobody owns the Mumbai story."
+   ]
+  ],
+  "source": "Google Maps and Yelp, pulled 12 December 2026. Dashes mean no comparable listing found."
+ }
+}

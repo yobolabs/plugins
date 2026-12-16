@@ -1,0 +1,240 @@
+{
+ "cover_sub": "Here is what we found, and your December plan.",
+ "cover_lead": "How Jersey City finds you today, who you are up against, and a December calendar made from your real dishes.",
+ "month": "December",
+ "headline": "12 posts, each with a job.",
+ "start": "2026-12-14",
+ "days": 21,
+ "strip": [
+  [
+   "ph-image",
+   "9 images",
+   "bring in orders"
+  ],
+  [
+   "ph-film-reel",
+   "3 Reels",
+   "reach new people"
+  ],
+  [
+   "ph-trend-up",
+   "0.5 → 5",
+   "posts a week"
+  ]
+ ],
+ "legend": "Gold = holiday. Tap any day to open the post.",
+ "moments": {
+  "2026-12-15": "Office parties",
+  "2026-12-21": "Christmas week",
+  "2026-12-25": "Christmas",
+  "2026-12-31": "New Year's Eve"
+ },
+ "posts": [
+  {
+   "day": "2026-12-15",
+   "asset": "p7",
+   "title": "Office party? We bring the street food.",
+   "caption": "Rolls, vada paav and masala fries for the whole team. Catering orders close Dec 19.",
+   "short": "Office party post"
+  },
+  {
+   "day": "2026-12-16",
+   "asset": "m1",
+   "title": "Kathi rolls, rolled fresh to order",
+   "caption": "Exchange Place lunch in one hand. Bold masalas, scratch-made chutneys.",
+   "short": "Kathi rolls"
+  },
+  {
+   "day": "2026-12-17",
+   "asset": "VIDEO1",
+   "title": "Reel: vada paav, in hand",
+   "caption": "Hand-held, street style. We make it with your vada paav.",
+   "short": "Reel"
+  },
+  {
+   "day": "2026-12-18",
+   "asset": "m6",
+   "title": "Vada paav. Get your spice.",
+   "caption": "Mumbai's favorite, made fresh at 101 Greene St. Friday lunch sorted.",
+   "short": "Vada paav"
+  },
+  {
+   "day": "2026-12-19",
+   "asset": "m8",
+   "title": "Mumbai in one bite",
+   "caption": "Dabeli: sweet, spicy, crunchy. Tell us your order in the comments.",
+   "short": "Dabeli"
+  },
+  {
+   "day": "2026-12-21",
+   "asset": "p1",
+   "title": "The Indian Tapas for Christmas",
+   "caption": "Holiday party? Bring the rolls. Trays for the office, the family and the friends who always ask where you got them."
+  },
+  {
+   "day": "2026-12-22",
+   "asset": "VIDEO2",
+   "title": "Reel: the chutney drop",
+   "caption": "Close-up pour on a dark table. We make it with your dahi bhalla."
+  },
+  {
+   "day": "2026-12-23",
+   "asset": "m3",
+   "title": "Let the chutney flow",
+   "caption": "Dahi bhalla, cool yogurt and two chutneys. The plate everyone shares."
+  },
+  {
+   "day": "2026-12-25",
+   "asset": "XMAS",
+   "title": "Merry Christmas",
+   "caption": "From our kitchen to your table."
+  },
+  {
+   "day": "2026-12-26",
+   "asset": "m7",
+   "title": "Masala fries. Not your usual side.",
+   "caption": "Dusted with our house masala. The day after Christmas calls for these."
+  },
+  {
+   "day": "2026-12-29",
+   "asset": "VIDEO3",
+   "title": "Reel: chai after the last run",
+   "caption": "Steam on a cold morning. We make it with your chai and the run club."
+  },
+  {
+   "day": "2026-12-31",
+   "asset": "p2",
+   "title": "2027 resolution: rolls",
+   "caption": "See you next year. Pick up rolls for New Year's Eve, order ahead at theindiantapas.com."
+  }
+ ],
+ "weekly": {
+  "now": [
+   "ph-heart",
+   "0.9%",
+   "engagement now",
+   "target 2%+"
+  ]
+ },
+ "next": [
+  {
+   "month": "January",
+   "items": [
+    {
+     "label": "New Year's Day 1",
+     "by": "post by Dec 28",
+     "asset": "n_newyearsda",
+     "date": "January 1",
+     "caption": "New year, first bite. Start 2027 with a roll from 101 Greene St."
+    },
+    {
+     "label": "Pravasi Bharatiya Divas 9",
+     "by": "post by Jan 5",
+     "asset": "p4",
+     "date": "January 9",
+     "caption": "From Mumbai to Jersey City: street food that made the trip. Happy Pravasi Bharatiya Divas."
+    },
+    {
+     "label": "Lohri 14",
+     "by": "post by Jan 10",
+     "asset": "p5",
+     "date": "January 14",
+     "caption": "Happy Lohri! Warm samosas and chutney for a cold Jersey night."
+    },
+    {
+     "label": "Makar Sankranti + Pongal 15",
+     "by": "post by Jan 11",
+     "asset": "p8",
+     "date": "January 15",
+     "caption": "Kite day fuel. Rolls built for one hand, so the other one holds the string. Happy Makar Sankranti and Pongal."
+    },
+    {
+     "label": "NFL playoffs from 16",
+     "by": "post by Jan 12",
+     "asset": "n_nflplayoff",
+     "date": "January 16",
+     "caption": "Playoff season is here. Trays of rolls and masala fries for every game. Order ahead before kickoff."
+    },
+    {
+     "label": "MLK Day 18",
+     "by": "post by Jan 14",
+     "asset": "n_mlkday18",
+     "date": "January 18",
+     "caption": "Today we honor Dr. Martin Luther King Jr. and his dream of one table for everyone."
+    },
+    {
+     "label": "Republic Day 26",
+     "by": "post by Jan 22",
+     "asset": "p6",
+     "date": "January 26",
+     "caption": "Saffron, white, green. Masala fries, lassi and mint chaas. Celebrate Republic Day with the trio."
+    }
+   ]
+  },
+  {
+   "month": "February",
+   "items": [
+    {
+     "label": "Lunar New Year 6",
+     "by": "post by Feb 2",
+     "asset": "n_lunarnewye",
+     "date": "February 6",
+     "caption": "Happy Lunar New Year! Here is to a year of full plates and full tables."
+    },
+    {
+     "label": "Vasant Panchami 11",
+     "by": "post by Feb 7",
+     "asset": "n_vasantpanc",
+     "date": "February 11",
+     "caption": "Happy Vasant Panchami. Spring starts in yellow."
+    },
+    {
+     "label": "Super Bowl LXI 14",
+     "by": "post by Feb 10",
+     "asset": "p3",
+     "date": "February 14",
+     "caption": "Game day trays: rolls and masala fries for the whole couch. Order ahead in the app before kickoff."
+    },
+    {
+     "label": "Valentine's Day 14",
+     "by": "post by Feb 10",
+     "asset": "p9",
+     "date": "February 14",
+     "caption": "Made for two. Share the sweet one this Valentine's Day."
+    },
+    {
+     "label": "Presidents' Day 15",
+     "by": "post by Feb 11",
+     "asset": "n_presidents",
+     "date": "February 15",
+     "caption": "Presidents' Day lunch, sorted. Rolls and fries at 101 Greene St."
+    }
+   ]
+  }
+ ],
+ "next_headline": [
+  "January and February,",
+  "ready if we keep going."
+ ],
+ "extend_pill": "Runs <b>January 1 to February 28</b> if you extend with Yobo.",
+ "fixes": [
+  [
+   "ph-instagram-logo",
+   "Quiet feed",
+   "5 posts a week",
+   "posts a week"
+  ],
+  [
+   "ph-calendar-check",
+   "Missed holidays",
+   "Every date covered",
+   "saves and shares"
+  ],
+  [
+   "ph-squares-four",
+   "Mixed look",
+   "One style",
+   "engagement 2%+"
+  ]
+ ]
+}

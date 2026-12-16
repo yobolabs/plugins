@@ -1,0 +1,176 @@
+"""Upload the run's images and videos, create the Slides App deck (first time) and publish it.
+
+    python publish.py <run_dir> --dry      upload nothing, publish nothing: list what would happen
+    python publish.py <run_dir>            upload, create or update, publish, verify
+
+Reads API_KEY (uploads) and APPS_API_KEY (apps) from the environment or a .env file (see README.md); never prints them.
+Safety: updates only the prototype id saved in <run_dir>/deck.json. If the slug already exists and this run did not
+create it, it stops instead of overwriting someone else's deck.
+Garda approved auto-publish for decks made by /brand-deck (14 Dec 2026).
+"""
+import hashlib, json, mimetypes, pathlib, re, shutil, sys, time, urllib.error, urllib.request, uuid
+
+import deck
+import seams
+
+SLIDES = seams.slides_public()                 # public host: page checks only
+SLIDES_API = seams.slides_api()                # API calls (the job proxy in job mode)
+LIVE = seams.live_base() + "/proto/"
+UA = "brand-deck/1.0"
+
+
+from config import env  # noqa: E402
+
+
+DECK_SITE = "cb58e443-4d13-4464-9ffc-92a9e80c2003"   # site "deck" = deck.pages.yobolabs.ai
+
+
+def apps_key():
+    """SLIDES_ADMIN_KEY can place a new page on a site; APPS_API_KEY cannot (its pages land on the default site)."""
+    try:
+        return env("SLIDES_ADMIN_KEY")
+    except SystemExit:
+        return env("APPS_API_KEY")
+
+
+def api(method, path, body=None, timeout=280):
+    req = urllib.request.Request(SLIDES_API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": "Bearer " + seams.token(apps_key), "Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            d = json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as ex:
+        return ex.code, {"error": ex.read()[:300].decode("utf-8", "replace")}
+    return 200, d.get("data", d)
+
+
+def upload(path):
+    if path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".svg", ".webp", ".gif"):
+        sys.exit(f"{path.name}: the Slides upload takes images only. Host the video elsewhere (see SKILL.md step 6) and put its https link in brand.json assets.")
+    data = path.read_bytes()
+    ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    bnd = uuid.uuid4().hex
+    safe = re.sub(r"[^A-Za-z0-9._-]", "-", path.name)
+    body = (f'--{bnd}\r\nContent-Disposition: form-data; name="file"; filename="{safe}"\r\nContent-Type: {ctype}\r\n\r\n').encode() + data + f"\r\n--{bnd}--\r\n".encode()
+    req = urllib.request.Request(SLIDES_API + "/api/upload", data=body, method="POST",
+                                 headers={"Authorization": "Bearer " + seams.token(lambda: env("API_KEY")), "Content-Type": "multipart/form-data; boundary=" + bnd, "User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=280) as r:
+        out = json.loads(r.read())
+    url = out.get("url") or (out.get("data") or {}).get("url")
+    if not url:
+        sys.exit(f"upload failed for {path.name}: {str(out)[:200]}")
+    return url
+
+
+def public_url(slug):
+    """Where the page really opens for a visitor: the deck site if it is there, else wherever Slides forwards to. None if nowhere."""
+    for u in (LIVE + slug, SLIDES + "/proto/" + slug):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                if r.status == 200 and b"<title>" in r.read(4000):
+                    return r.geturl()
+        except Exception:
+            pass
+    return None
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    run = pathlib.Path(sys.argv[1])
+    dry = "--dry" in sys.argv
+    d = deck.Deck(run)
+    d.check()
+    B = d.B
+
+    # 1. uploads (cached by file content, so reruns only send what changed)
+    cache_p = run / "uploads.json"
+    cache = json.loads(cache_p.read_text(encoding="utf-8")) if cache_p.exists() else {}
+    urls, todo = {}, []
+    for rel in d.files():
+        f = run / rel
+        if not f.exists():
+            sys.exit(f"file missing: {rel}")
+        h = hashlib.md5(f.read_bytes()).hexdigest()
+        if cache.get(rel, {}).get("md5") == h:
+            urls[rel] = cache[rel]["url"]
+        else:
+            todo.append((rel, f, h))
+    print(f"files: {len(urls)} already uploaded, {len(todo)} to upload")
+    if dry:
+        for rel, f, _ in todo:
+            print(f"  would upload {rel} ({f.stat().st_size / 1024:.0f} KB)")
+        print(f"would publish to {LIVE}{B['slug']}", "(update)" if (run / "deck.json").exists() else "(new deck)")
+        deck.build(run)
+        return
+    for rel, f, h in todo:
+        urls[rel] = upload(f)
+        cache[rel] = {"md5": h, "url": urls[rel]}
+        cache_p.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+        print("  uploaded", rel)
+
+    # 2. build with public URLs
+    html, d2 = deck.build(run, urls)
+    if d2.warn:
+        sys.exit("not publishing with warnings; fix them or remove the missing parts first")
+    (run / "out" / "published.html").write_text(html, encoding="utf-8")
+
+    # 3. create or update
+    meta_p = run / "deck.json"
+    meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
+    if not meta.get("id"):
+        code, r = api("POST", "/api/v1/prototypes", {"name": B["name"], "slug": B["slug"], "language": "html", "html": html, "siteId": DECK_SITE,
+                                                     "description": f"{B['name']} x Yobo: audit and {d.P['month']} plan"})
+        if code == 409:
+            sys.exit(f"A deck with the name or slug '{B['slug']}' already exists and was not made by this run. "
+                     f"Not overwriting it. Set a different brand.slug (for example {B['slug']}-2) or ask Garda.")
+        if code not in (200, 201) or not r.get("id"):
+            sys.exit(f"create failed ({code}): {str(r)[:300]}")
+        meta = {"id": r["id"], "slug": r.get("slug", B["slug"]), "created": time.strftime("%Y-%m-%d %H:%M")}
+        meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+        print("created prototype", meta["id"])
+    else:
+        try:
+            code, r = api("PATCH", f"/api/v1/prototypes/{meta['id']}", {"html": html})
+            if code != 200:
+                sys.exit(f"update failed ({code}): {str(r)[:300]}")
+        except Exception as ex:   # the save can land even when the read times out; the check below decides
+            print("update call ended with", type(ex).__name__, "- checking what the server has")
+
+    # 4. confirm the save, publish, confirm again
+    code, r = api("GET", f"/api/v1/prototypes/{meta['id']}")
+    if code != 200 or r.get("html") != html:
+        sys.exit("the server does not hold this build yet; run publish.py again")
+    code, r = api("POST", f"/api/v1/prototypes/{meta['id']}/publish", {})
+    if code != 200:
+        sys.exit(f"publish failed ({code}): {str(r)[:300]}")
+    code, r = api("GET", f"/api/v1/prototypes/{meta['id']}")
+    ok = code == 200 and r.get("status") == "published" and r.get("html") == html
+    slug = r.get("slug", meta["slug"])
+    wanted, where = LIVE + slug, public_url(slug)
+    meta.update({"url": where or wanted, "deck_site_url": wanted, "on_deck_site": where == wanted,
+                 "published": r.get("publishedAt"), "verified": bool(ok and where)})
+    ok = meta["verified"]
+    meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+
+    # 5. copy to the CSM folder
+    rj = run / "run.json"
+    if rj.exists():
+        csm = pathlib.Path(json.loads(rj.read_text(encoding="utf-8")).get("csm", ""))
+        if csm.is_dir():
+            (csm / "deck").mkdir(exist_ok=True)
+            shutil.copy2(run / "out" / "published.html", csm / "deck" / f"{B['slug']}-deck_{time.strftime('%Y-%m-%d')}.html")
+            (csm / "_data" / "brand-deck").mkdir(parents=True, exist_ok=True)   # own subfolder: never touch other _data files
+            for n in ("brand.json", "audit.json", "plan.json", "ledger.json", "deck.json", "run.json"):
+                if (run / n).exists():
+                    shutil.copy2(run / n, csm / "_data" / "brand-deck" / n)
+    print("published and verified:" if ok else "PUBLISH NOT VERIFIED:", meta["url"])
+    if ok and not meta["on_deck_site"]:
+        print("NOTE: the page is live, but NOT on the deck site. New pages made through the API land on the default site.\n"
+              f"      The site can only be set when a page is created (SLIDES_ADMIN_KEY + siteId). To get {wanted}, delete deck.json's id and publish again, then unpublish the old copy. Do not send the link above to a customer.")
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

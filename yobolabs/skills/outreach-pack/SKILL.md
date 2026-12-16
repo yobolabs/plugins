@@ -1,79 +1,80 @@
 ---
 name: outreach-pack
-description: Use when the runner works an outreach_pack job card (p193 outreach job board) — builds the merchant's page in the YoboLabs org through yobo's job page route, writes the outreach brief, and hands both to yobo's draft route. Never sends, never moves the card. Triggers include "outreach_pack", "outreach job", "outreach page", "draft the outreach", "/api/v1/internal/outreach".
+description: Use when the runner works an outreach_pack job card (p193 outreach job board) — takes the merchant's Instagram or website link from the job inputs, runs the yobolabs brand-deck skill end to end inside the job session (audit, 3-week plan, 9 images + 3 videos, published deck), spends credits through yobo's spend step, and hands the live deck url to yobo's draft route. Never sends, never moves the card. Triggers include "outreach_pack", "outreach job", "outreach deck", "outreach page", "draft the outreach", "/api/v1/internal/outreach".
 ---
 
-# Outreach pack (runner skill, p193 OUT-S2c)
+# Outreach pack v4 (runner skill, p193 OUT-B)
 
-One card = one target merchant. You build a page and a brief. Yobo's draft route is the only
-thing that moves the card (F4). **You never send a message and never move the card.**
-
-The job session talks to **yobo only**. Yobo creates the site, copies the template and publishes on
-the server side (single writer: yobo's outreach page route). You hold no slides key and no internal key.
+One card = one target merchant. In the job session you run the team's **brand-deck** skill
+(`yobolabs:brand-deck`) on the merchant's link. The skill's `scripts/shell/` is the approved deck design, so
+there is no template copy and no slot filling any more (v3's prepare / content / publish page calls are gone).
+Yobo's draft route is the only thing that moves the card. **You never send a message and never move the card.**
 
 ## Env — only what the job session has
 
 | What | Where | Use |
 |---|---|---|
-| Job credential | `<job dir>/job-credential` (0600; expiry in `job-credential.expires`) | `Authorization: Bearer <token>` on every yobo call below. Read the file at call time; never print, echo or copy the token. |
-| Yobo base | `<job dir>/job.json` `base` (the task also names it as `yobo_base`) | origin of every call: `<yobo base>/api/v1/internal/outreach/jobs/{jobId}/…` |
+| Job credential | `<job dir>/job-credential` (0600; expiry in `job-credential.expires`) | The only credential. brand-deck's scripts read the file themselves; never print, echo or copy the token. |
+| Yobo base | `<job dir>/job.json` `base` (the task also names it as `yobo_base`) | origin of every yobo call: `<yobo base>/api/v1/internal/outreach/jobs/{jobId}/…` |
+| Intake helper | `job_intake.py` (tools skill slack-intake `scripts/`; the task names its path) | `outreach-inputs` and `outreach-draft`: they use the job credential without the token reaching your commands. |
 
-No base in `job.json` → stop with the verdict `no_yobo_base`. Never guess a host and never use a
-runner-wide default. A 401 `credential_expired` means the job is no longer open: stop, do not retry.
+No base in `job.json` → stop with the verdict `no_yobo_base`. Never guess a host. A 401 `credential_expired`
+means the job is no longer open: stop, do not retry. `{jobId}` is this card's job id; never put another job's id in a path.
 
-Every call below: `Authorization: Bearer <job-credential>`, `Content-Type: application/json`.
-`{jobId}` is this card's job id. Never put another job's id in a path.
+**No keys in the job env.** No slides key, Apify token, Higgsfield key or internal key. Set these two for brand-deck and
+it calls slides, Apify and generation through yobo's job-credential proxy:
+
+```bash
+export BRAND_DECK_PROXY_BASE="<yobo base>/api/v1/internal/outreach/jobs/<jobId>/proxy"
+export BRAND_DECK_JOB_CRED_FILE="<job dir>/job-credential"
+export BRAND_DECK_WORK="<job dir>/brand-deck"      # runs, ledger and spend facts live here
+python <brand-deck>/scripts/config.py              # must say "job mode"
+```
+
+Higgsfield MCP is not used in the job: images and videos go through brand-deck's `scripts/gen.py`.
 
 ## Steps
 
-1. **Read inputs.** `GET …/jobs/{jobId}/inputs` → `{targetOrgId, merchantName, slug, website, instagram, dna}`.
-   Read only; never write to the target org.
-2. **Screenshot Instagram locally** (`instagram` handle; no handle → `website`). The screenshot is for the
-   brief: describe what it shows. Upload it only through the job asset route if the task names one;
-   otherwise it stays local and is described in the brief.
-3. **Prepare the page.** `POST …/jobs/{jobId}/page {"action":"prepare"}` → `{siteId, micrositeId, subdomain, content}`.
-   Yobo claims the label (slug, then the next free label), stamps the target and copies the outreach
-   template. Calling it again for the same job returns the same site: safe to repeat after a crash.
-   Keep `siteId`, `micrositeId`, `subdomain` exactly as returned; they go in the draft.
-4. **Fill the content.** Take the returned `content` as it is. Replace **every** `{{field}}` token with a
-   fact about this merchant from step 1 (name, DNA, website, Instagram) or the screenshot. Rules:
-   - Leave no `{{…}}` token behind. A token you have no fact for: rewrite the sentence without it; never
-     invent a fact (prices, addresses, awards).
-   - Images: a `CustomCode` block with a plain `<img src="…">` (the `Image` block breaks on remote URLs).
-     Use only image URLs you read from the merchant's own website or Instagram.
-   - Keep the structure (zones, block ids, order). Change text and image sources only.
-5. **Write the content.** `POST …/jobs/{jobId}/page {"action":"content","content": <filled content>}` → `{ok:true}`.
-   Yobo writes it to this job's own microsite; the body never names a microsite.
-6. **Publish.** `POST …/jobs/{jobId}/page {"action":"publish"}` → `{url}`. Open the url once and check the
-   merchant's name shows and no `{{` is visible.
-7. **Write the brief** (markdown): who the merchant is, what the page shows (with the url), what the
-   Instagram screenshot shows, the opening line for the owner.
-8. **Hand over.** `POST …/jobs/{jobId}/draft {siteId, micrositeId, subdomain, briefMd}`.
-   - 200 `{state:"qa"}` → done. Stop.
-   - 409 `{error:"site_*"}` → the site does not match this card. Do not post another card's site; report
-     the code as a failure (below).
-   - 502 `card_move_failed` → yobo recorded it on the job; stop, do not retry in a loop.
-
-## Page route refusals
-
-A refusal answers 4xx with `{error: <code>}`; yobo logs it and puts it on the card. Do not retry a 4xx.
-
-| Code | Meaning | You do |
-|---|---|---|
-| `subdomain_taken_by_merchant` | the merchant's own site holds the label (the job is already failed) | stop; never claim it |
-| `template_missing` | no outreach template is configured | post the failure, stop |
-| `credential_expired` / `bad_credential` | job closed or the token is not this job's | stop |
+1. **Read inputs.** `python <job_intake.py> outreach-inputs <job dir>` writes `<job dir>/outreach-inputs.json`
+   (`{targetOrgId, merchantName, slug, website, instagram, dna}`). Read only; never write to the target org.
+   Take the merchant link: the `instagram` handle (as `https://www.instagram.com/<handle>/`), else `website`.
+   No link of either kind → failure `no_merchant_link` (see On any failure). Business DNA (`dna`) is a source for the
+   brand's name, logo, category, city and menu: tag those "Business DNA".
+2. **Run brand-deck end to end** on that link, following its SKILL.md (job mode section) with **no questions**: its
+   ground rules, steps 1 to 10 and its ledger cap (9 images + 3 videos, USD 10) apply unchanged. Use `slug` from the
+   inputs as `--name`'s slug seed so the deck slug is the merchant's.
+3. **Spend step before every paid call.** Every audit run, image and video is charged in credits (Sean m1620).
+   `spend.py <run> audit 1.7 "social audit"` before `run_audit.py`; `gen.py` calls the step for each image and video itself
+   (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
+   **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
+   yet) goes into `<run>/spend-facts.jsonl` and into the verdict; keep working. The brand-deck ledger cap still stops generation.
+4. **Publish** with brand-deck's `publish.py` (through the proxy). Use only a url it prints after `published and verified:`
+   whose host is `deck.pages.yobolabs.ai` and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
+   unverified publish, is failure `publish_failed`; never hand that url over.
+5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://deck.pages.yobolabs.ai/proto/<slug>"}`,
+   then `python <job_intake.py> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
+   - 200 `{state:"qa"}` → done, go to step 6.
+   - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
+   - 502 `card_move_failed` → yobo recorded it; stop, do not retry in a loop.
+6. **Write the verdict** (markdown, in the job dir and in your last message), so the reviewer can check before Approve:
+   the deck url; merchant and link used; images and videos made (counts) and any video that is a poster only; credits
+   per the ledger (`ledger.py <run> status`) next to the spend facts (accepted / refused, with codes); the
+   brand-deck assumptions list; anything not verified; a source tag for every figure on the deck (brand-deck's tags).
+   Never claim a spend was recorded when a fact says it was refused.
 
 ## On any failure
 
-`POST …/jobs/{jobId}/draft {failed: {code, reason}}` — `code` is snake_case (`ig_unreadable`,
-`publish_failed`, `template_missing`, `content_unfilled` …), `reason` one plain sentence. The card shows it as
-`failure_code`.
+`python <job_intake.py> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
+Codes: `no_yobo_base`, `no_merchant_link`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
+The card shows it as `failure_code`. A spend refusal alone is not a failure.
 
 ## Never
 
 - Send anything to the merchant (WhatsApp, email, SMS). Approval and send are human lanes (OUT-S3a/S3b).
 - Move the card or call Cadra transitions.
-- Call slides directly, or use any key other than the job credential.
+- Use any key other than the job credential, or call slides, Apify or Higgsfield directly. Put no key in the env or on a command line.
+- Edit brand-deck's `scripts/shell/` by hand, or raise its ledger cap.
+- Invent a number, rating, review count, competitor, address, price or date (brand-deck's real-products and source-tag rules).
+- Hand over a link that is not `deck.pages.yobolabs.ai/proto/<slug>`, or a `gruns.pages` link.
 - Write to the target org's data, or put an org id in the draft body (422).
 - Print, log or paste the job credential.

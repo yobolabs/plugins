@@ -1,0 +1,138 @@
+{
+ "name": "The Indian Tapas",
+ "slug": "the-indian-tapas",
+ "ig": "indiantapas101",
+ "location": "101 Greene St, Jersey City",
+ "category_label": "Restaurant",
+ "bio": "Contemporary Indian Street Food with a twist of fusion.\nTikka, Haryali, Chicken / Paneer Rolls, Bao Buns, Vada Paav,",
+ "website": "theindiantapas.com",
+ "posts": "89",
+ "followers": "3,487",
+ "following": "54",
+ "market": "US",
+ "category": "F&B",
+ "status": "Paid User",
+ "theme": {
+  "neutral": "warm",
+  "accent": "#f29f05",
+  "display": "Anton",
+  "body": "Archivo",
+  "upper": true,
+  "display_weight": 400,
+  "logo_invert": true
+ },
+ "logo": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/logo-black.6f5be572.png",
+ "avatar": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-avatar.7a49bda7.png",
+ "tags": "#jerseycity #indianstreetfood #vadapav",
+ "assets": {
+  "m1": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m1.2e5d3900.jpg",
+  "m2": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m2.25193970.jpg",
+  "m3": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m3.99f09231.jpg",
+  "m4": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m4.8236d619.jpg",
+  "m5": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m5.edd42a59.jpg",
+  "m6": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/m6.77810dda.jpg",
+  "m7": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/m7.50e9ca86.jpg",
+  "m8": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/m8.ca306d54.jpg",
+  "m9": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/m9.b7cfe08b.jpg",
+  "p1": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p1.aa28f8da.jpg",
+  "p2": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p2.bf083c61.jpg",
+  "p3": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p3.0ef813a1.jpg",
+  "p4": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p4.08526c00.jpg",
+  "p5": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p5.a9c0c6e2.jpg",
+  "p6": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/p6.724ed2f0.jpg",
+  "p7": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/p7.d744c20a.jpg",
+  "p8": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/p8.48974a88.jpg",
+  "p9": "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/p9.0c62d989.jpg",
+  "VIDEO1": "https://derrylditramaneti-design.github.io/test-img/video-lp/04nov-team/r128.mp4",
+  "VIDEO2": "https://derrylditramaneti-design.github.io/test-img/video-lp/04nov-team/r115.mp4",
+  "VIDEO3": "https://derrylditramaneti-design.github.io/test-img/umkm-deck/core2/r160.mp4",
+  "XMAS": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242573472-95f695a6-xmas-final.jpg",
+  "POSTER_VIDEO1": "https://derrylditramaneti-design.github.io/test-img/video-lp/04nov-team/r128.jpg",
+  "POSTER_VIDEO2": "https://derrylditramaneti-design.github.io/test-img/video-lp/04nov-team/r115.jpg",
+  "POSTER_VIDEO3": "https://derrylditramaneti-design.github.io/test-img/umkm-deck/core2/r160.jpg",
+  "n_newyearsda": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242570505-30be6304-jan1-final.jpg",
+  "n_nflplayoff": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242571096-3fb4fd4c-nfl-final.jpg",
+  "n_mlkday18": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242571540-0738d58b-mlk-final.jpg",
+  "n_lunarnewye": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242572061-30636088-lny-final.jpg",
+  "n_vasantpanc": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242572539-97a1c721-vasant-final.jpg",
+  "n_presidents": "https://yobo-oss-bucket.s3.ap-southeast-1.amazonaws.com/slides/uploads/1797242573066-18d53f82-pres-final.jpg"
+ },
+ "posters": {
+  "VIDEO1": "POSTER_VIDEO1",
+  "VIDEO2": "POSTER_VIDEO2",
+  "VIDEO3": "POSTER_VIDEO3"
+ },
+ "cover_fan": [
+  "p1",
+  "p3",
+  "p5",
+  "p4"
+ ],
+ "feed_today": [
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/ig-01.67255e1e.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/ig-02.f602421d.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-03.48559c55.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@9e1f16294495a138b3629563d119c3be8651b1f5/us-decks/indian-tapas/ig-04.264deea0.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-05.f4347ef6.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-06.3f8c6503.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-07.3bb3b36e.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-11.26ee6936.jpg",
+  "https://cdn.jsdelivr.net/gh/derrylditramaneti-design/test-img@8c3c9dd567695b88f60a5252cd8375cf97542903/us-decks/indian-tapas/ig-12.0114f715.jpg"
+ ],
+ "feed_makeover": [
+  "m1",
+  "m4",
+  "m6",
+  "m2",
+  "m5",
+  "m3",
+  "m7",
+  "m8",
+  "m9"
+ ],
+ "highlights": [
+  [
+   "m1",
+   "Menu"
+  ],
+  [
+   "p7",
+   "Catering"
+  ],
+  [
+   "m5",
+   "Sweets"
+  ],
+  [
+   "m9",
+   "Visit us"
+  ]
+ ],
+ "captions": {
+  "m2": [
+   "",
+   "Mumbai street snacks: vada paav and Kutch dabeli. Order online, pick up at 101 Greene St."
+  ],
+  "m4": [
+   "",
+   "Soft buns and spicy puns. Our bao buns, stuffed and stacked since day one."
+  ],
+  "m5": [
+   "",
+   "Save room for sweet. Gulab jamun and rasmalai, because the last bite is the best bite."
+  ],
+  "m9": [
+   "",
+   "Come hungry. Rolls, masala fries and chutneys at 101 Greene St, Jersey City."
+  ]
+ },
+ "reel_notes": {
+  "r128": "Fast cuts of food held up close to the camera. We remake it with your vada paav and rolls.",
+  "r115": "A lemon squeeze, then plated close-ups. We remake it with your chaat and chutneys.",
+  "r160": "Spices swirl into a steaming cup. We remake it with your chai."
+ },
+ "reel_skip": {
+  "r128": 2,
+  "r115": 2
+ }
+}
