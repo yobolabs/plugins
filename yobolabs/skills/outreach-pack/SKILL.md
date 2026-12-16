@@ -74,9 +74,12 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
    **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
    yet) goes into `<run>/spend-facts.jsonl` and into the verdict; keep working. The brand-deck ledger cap still stops generation.
 4. **Publish** with brand-deck's `publish.py` (through the proxy). Use only a url it prints after `published and verified:`
-   whose host is `deck.pages.yobolabs.ai` and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
+   whose host is the job environment's deck site and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
    unverified publish, is failure `publish_failed`; never hand that url over.
-5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://deck.pages.yobolabs.ai/proto/<slug>"}`,
+   - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
+     `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
+     before `publish.py`, so its verify checks the site the deck lands on.
+5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://<deck host>/proto/<slug>"}`,
    then `python3 <job_intake.py> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
@@ -100,6 +103,6 @@ The card shows it as `failure_code`. A spend refusal alone is not a failure.
 - Use any key other than the job credential, or call slides, Apify or Higgsfield directly. Put no key in the env or on a command line.
 - Edit brand-deck's `scripts/shell/` by hand, or raise its ledger cap.
 - Invent a number, rating, review count, competitor, address, price or date (brand-deck's real-products and source-tag rules).
-- Hand over a link that is not `deck.pages.yobolabs.ai/proto/<slug>`, or a link on another pages site.
+- Hand over a link that is not `<the job environment's deck host>/proto/<slug>`, or a link on another pages site.
 - Write to the target org's data, or put an org id in the draft body (422).
 - Print, log or paste the job credential.
