@@ -74,6 +74,10 @@ def spaced(d, text, y, path, size=27, track=9, fill=(255, 255, 255), rules=True,
 
 
 def rgb(s):
+    """'R,G,B' or a hex colour ('#e79e42')."""
+    s = s.strip()
+    if s.startswith("#") and len(s) == 7:
+        return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
     return tuple(int(x) for x in s.split(","))
 
 
