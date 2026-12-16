@@ -51,6 +51,9 @@ Empty `BD_SKILL` → failure `audit_failed` with the reason "brand-deck skill no
 Higgsfield MCP is not used in the job: images and videos go through brand-deck's `scripts/gen.py`. The proxy renders and
 hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `GET {proxy}/higgsfield/jobs/{id}` until
 `completed`; the mp4 url is public https), so the job makes the skill's normal 3 videos.
+A video model reaches the proxy through `outreach.higgsfield_models`. When its `ads_gen.video_accounts` account has
+another name, the entry is an object `{"kind": "video", "account": "<account id or model>"}`; an account missing from
+`ads_gen.video_accounts` refuses the take with `video_account_unset`.
 
 ## Steps
 
