@@ -4,8 +4,9 @@ brand.json: "lang": "id" gives an Indonesian deck (fixed labels, day and month n
 or with "en", nothing changes. The text you write in audit.json, plan.json and brand.json is never touched: write
 that in the deck's language yourself.
 
-Every fixed English string must be found in the page, or the build stops. That way a design change cannot leave
-a half-translated deck unnoticed. To add a language: add its table to TABLES.
+Every fixed English string must be found in the page, or the build stops (a string of a section the deck left out,
+SECTION_OF, is checked only when that section is built). That way a design change cannot leave a half-translated
+deck unnoticed. To add a language: add its table to TABLES.
 """
 import re, sys
 
@@ -57,6 +58,10 @@ ID_PAIRS = [
  ("(c[0]||'Ready to post')", "(c[0]||'Siap diposting')"), ("'Reference reel'", "'Reel referensi'"), ("'<b>Reel style</b>'", "'<b>Gaya Reel</b>'"),
 ]
 
+# English strings that live in a section the deck builds only when its data exists: checked only when that
+# section is in the page (deck.py builds diagnostic only when audit.json has one).
+SECTION_OF = {'<p class="kick">Diagnostic</p>': 'data-id="diagnostic"'}
+
 TABLES = {"id": {"months": BULAN, "days": HARI, "pairs": ID_PAIRS, "of": "dari", "to": "sampai", "example_week": "Contoh minggu"}}
 
 
@@ -98,7 +103,7 @@ def install(deck):
             h, n = _html(self)
         finally:
             deck.MONTHS = _en
-        miss = [a for a, _ in T["pairs"] if a not in h]
+        miss = [a for a, _ in T["pairs"] if a not in h and SECTION_OF.get(a, "") in h]
         for a, b in T["pairs"]:
             h = h.replace(a, b)
         for en, loc in T["days"].items():
