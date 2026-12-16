@@ -113,6 +113,10 @@ hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `G
 Codes: `no_yobo_base`, `no_merchant_link`, `business_closed`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
 The card shows it as `failure_code`. A spend refusal alone is not a failure.
 
+## Proving an outreach job on prod
+
+Prod targets exclude every test org (`outreach.excluded_org_ids`; the targets route answers 422 `not_qualified` for one), so a prod proof plan that names a test org cannot run. The first prod card needs a real qualified merchant picked by the outreach stakeholder (the business owner, through their desk), asked before the prod cut; the deck stays internal (card to QA, nothing sent).
+
 ## Never
 
 - Send anything to the merchant (WhatsApp, email, SMS). Approval and send are human lanes (OUT-S3a/S3b).
