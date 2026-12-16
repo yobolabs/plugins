@@ -99,6 +99,8 @@ hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `G
    - 200 `{state:"qa"}` → done, go to step 6.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
    - 502 `card_move_failed` → yobo recorded it; stop, do not retry in a loop.
+    - 502 with no `error` code → the call did not reach the draft route (tunnel or host down). Check `<yobo base>/api/health`;
+      when it answers 200, call outreach-draft once more. Still failing → the verdict names the status and the card stays; never loop.
 6. **Write the verdict** (markdown, in the job dir and in your last message), so the reviewer can check before Approve:
    the deck url; merchant and link used; images and videos made (counts) and any video that is a poster only; credits
    per the ledger (`ledger.py <run> status`) next to the spend facts (accepted / refused, with codes); the
