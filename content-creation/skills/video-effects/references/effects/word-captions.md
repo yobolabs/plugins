@@ -17,7 +17,7 @@ Back to [SKILL.md](../../SKILL.md).
 ## Timing
 - Each word shows from its Whisper `start` to the next word's `start` (no gaps; hold the last word of a line to its `end` + 6 frames).
 - Phrase mode: group 2–3 words; break a group at punctuation or a pause > 0.35 s. The group holds for its whole span.
-- Active-word highlight switches on the word's `start` frame, hard cut, no fade.
+- Active-word highlight starts on the word's `start` frame, hard cut, no fade.
 - Optional pop-in: scale 0.85 → 1.0 over 4 frames, `spring({ damping: 200 })`. Never fade.
 
 ## Build

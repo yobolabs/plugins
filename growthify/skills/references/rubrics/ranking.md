@@ -12,8 +12,8 @@ Anchored to precedent: the class of movement the cited cases actually produced o
 - **B** — one solid cited case, OR strong mechanism theory with clear preconditions met.
 - **C** — plausible-only. C-grade candidates may advance but never above a B-grade with comparable impact, and their experiment cards must say `evidence: C — this test IS the evidence`.
 
-### 3. Reversibility / blast radius — {flag-gated | ship-and-kill | one-way}
-- **flag-gated** — behind a feature flag, per-segment, instant off. Floats UP the ranking.
+### 3. Reversibility / blast radius — {instant-undo | ship-and-kill | one-way}
+- **instant-undo** — per-segment, undone at once. Floats UP the ranking.
 - **ship-and-kill** — removable, but users will have seen it (pricing display, badge economies).
 - **one-way** — hard to retract without trust damage (loyalty currency devaluation, public leaderboards, pricing structure). Sinks DOWN and triggers the "wargame the build" escalation offer.
 
@@ -24,7 +24,7 @@ Stage, brand voice, segment psychology. `stretch` is legal (sometimes the stretc
 What must exist before the experiment can read out. `new-surface` (needs events/pipelines that don't exist) is a real cost — cards carrying it rank below equals that can read out on existing instrumentation.
 
 ## Ordering rule
-Rank lexicographically by: evidence-weighted impact first (A-large > B-large ≥ A-moderate > …), then reversibility (flag-gated up), then instrumentation (measured-today up), then fit. Ties are legal — say so rather than inventing separation.
+Rank lexicographically by: evidence-weighted impact first (A-large > B-large ≥ A-moderate > …), then reversibility (instant-undo up), then instrumentation (measured-today up), then fit. Ties are legal — say so rather than inventing separation.
 
 **Structural-precondition override** — a mechanic that is the structural precondition for other portfolio members (its ABSENCE makes their primary metric un-producible: no autonomous runs → empty digest → empty inbox → nothing to win back) floats ABOVE evidence-grade lexicography. Rank it first even at a lower evidence grade, tag it `structural-precondition`, and name the dependency it unblocks.
 

@@ -158,7 +158,7 @@ brief's rules are scattered (~31 rules across ~19 files; p141 consolidates them,
 decisions out of msg-api). Until then, check all of these before concluding "the brief is broken":
 
 1. **The p75 payment gate checks the PLAN, not credits.** A brand with credits but no paid plan is
-   still gated. A test org needs the paywall switched off on the definition (`no_paywall`).
+   still gated. A test org needs the paywall waived on the definition (`no_paywall`).
 2. **A CRM `Test` tag skips the contact.** A recipient whose contact carries the Test tag is skipped
    from sends. Untag it for the run, restore the tag after (tester numbers keep it permanently).
 3. **Deactivating a task expired already-sent CTAs.** Turning a task OFF marked its `notified` runs

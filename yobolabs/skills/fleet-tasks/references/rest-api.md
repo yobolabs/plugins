@@ -47,7 +47,7 @@ cookie: this lane does not read sessions, which is the whole reason it exists.
 
 | Method | Path | What it does |
 |---|---|---|
-| `GET` | `/definitions?includeInactive=` | list + **fleet status** (feature flag, send mode) |
+| `GET` | `/definitions?includeInactive=` | list + **fleet status** (send mode) |
 | `POST` | `/definitions` | create (`id` absent) or update (`id` present). **Cannot set `is_active`** |
 | `GET` | `/definitions/{taskId}` | one row + `audienceFingerprint` + live `audienceCount` |
 | `POST` | `/definitions/{taskId}/activation` | **the only writer of `is_active`.** Both gates live here |
@@ -65,7 +65,7 @@ Codes: `401` bad key · `400` schema (`issues[]` names the field) · `404` no su
 `409` preflight failed, or an illegal state-machine edge · `412` **the preview gate**, with
 `reason`.
 
-**`setSendMode` is deliberately absent.** Flipping the delivery kill switch has a wider blast
+**`setSendMode` is deliberately absent.** Changing the delivery send mode has a wider blast
 radius than the rest of this surface. `send_mode` is returned READ-ONLY on `GET /definitions`;
 change it in the ops UI.
 
@@ -165,21 +165,12 @@ curl -s -X POST -H "X-Internal-API-Key: $KEY" -H 'Content-Type: application/json
   -d '{"isActive":false}' "$YOBO/api/v1/internal/agent-tasks/definitions/$TASK/activation"
 ```
 
-A kill switch that needs a working preview is one that is unavailable in the minute it is needed.
+A stop action that needs a working preview is unavailable in the minute it is needed.
 One merchant instead of the fleet: `{"orgId":N,"boDisabled":true}` on `/enrolments`.
 
 ## Traps this API will not save you from
 
-### 1. `agent_tasks` ABSENT means ENABLED
-
-`GET /definitions` returns `fleet.featureEnabled` so you never have to guess. An absent
-`feature_flags` row is **ON** — the inversion is deliberate, so a task runs the moment ops
-activates it. Only a present row with `is_enabled=false` kills the fleet. `rollout_percentage` is
-**not read**; a partial fleet is an `audience` filter, which is previewable.
-
-An operator assuming the usual polarity concludes the fleet is off while it is running.
-
-### 2. Zero runs is a GATE diagnosis, not "the workers are down"
+### 1. Zero runs is a GATE diagnosis, not "the workers are down"
 
 **A gate 1–7 skip writes NO run row.** `resolveEffectiveTask` returns `{due:false, reason}`, the
 scanner bumps an *in-memory* counter, and only `due` rows reach `claimRuns`. So none of the seven
@@ -201,7 +192,7 @@ It re-runs the REAL resolver, so it cannot drift from the scanner. Reasons: `tas
 debugging it: a per-merchant `send_time_hour` BEATS the definition's hour and is invisible on
 every other surface. Gate 7 is at-or-after inside a 60-minute catch-up window, not equality.
 
-### 3. `notified` is not delivery
+### 2. `notified` is not delivery
 
 A run reaching `notified` means yobo handed the message to a transport. Three layers below that
 each fake success:
@@ -215,7 +206,7 @@ each fake success:
 `GET /definitions` returns `fleet.sendMode` and a sentence saying which is in force. Fixing layer
 1 reveals layer 2 underneath; on dev the gateway is a mock. See `yobo:whatsapp`.
 
-### 4. The other four
+### 3. The other four
 
 - **`inputTemplate` is `.strict()`.** Only `task`, `context` and `dataGate` are ever read.
   `{"prompt":"…"}` is a **400 here** — it used to save cleanly and run the default prompt forever.

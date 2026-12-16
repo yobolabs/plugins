@@ -75,8 +75,7 @@ account. Users add it with the one line above.
 
 ## The 19 tools
 
-18 are visible while Back Office `mcp.ads_publish_enabled` is off (the seeded default):
-`submit_ad_for_publish` is hidden until it is switched on. A user also only sees the tools and
+All 19 are visible, `submit_ad_for_publish` included. A user also only sees the tools and
 entities their Yobo role allows — a missing tool is usually a missing permission.
 
 **Read (7)**
@@ -205,7 +204,7 @@ A known code also carries `catalog {code, ref, kind, forward, fix, retry, said}`
 | `not_found` | no such record (or no Business DNA yet) |
 | `conflict` | duplicate, e.g. already a member |
 | `precondition_failed` | state forbids it (ACTIVE/COMPLETED campaign, preview too large, creatives out of sync with the brief) |
-| `write_disabled` | assistant writes (or ad publishing) switched off → do it in the app |
+| `write_disabled` | assistant writes (or ad publishing) unavailable for this account → do it in the app |
 | `rate_limited` | too fast → wait the retry-after seconds |
 | `daily_limit_reached` | daily invite / launch / generation count used up |
 | `spend_limit_reached` | creative spend over the run cap or the org's daily cap |

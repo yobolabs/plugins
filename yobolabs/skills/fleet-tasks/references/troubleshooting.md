@@ -46,16 +46,7 @@ unless you look. An org silently pinned to another hour reads as `not-due` with 
 screen explaining it. Check `agent_task_subscriptions.send_time_hour` before debugging gate 7.
 
 
-**There is now ONE flag, and it is feature-level: `agent_tasks`.**
-
-| | |
-|---|---|
-| **Absent row** | **ENABLED** — this inversion is the point; a task runs the moment ops activates it |
-| `is_enabled = false` | the fleet kill switch, one UPDATE, no restart |
-| `rollout_percentage` | **not read.** A partial fleet is an `audience` filter, which ops can preview |
-
-The old gate answered "was a second, invisible switch also thrown?" — and creating a definition
-never threw it. Two live tasks were lost that way. Nothing to toggle now.
+**No feature-level gate sits above the definitions.** A task runs the moment ops activates it; `rollout_percentage` is not read, and a partial fleet is an `audience` filter, which ops can preview.
 
 **"The brief was wrong" may not be the fleet brief.** A merchant's morning message in a WhatsApp
 group can be the chat agent answering an interactive "open, morning" turn, not the fleet run.

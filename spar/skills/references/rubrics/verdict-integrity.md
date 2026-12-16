@@ -13,8 +13,8 @@ Binds every stance in both modes. The judge scores transcripts and drafts agains
 - **Pass:** zero uncited positives. Silence about quality is always allowed; flattery never is.
 
 ## R3 — Closed verdict vocabulary
-- **Check:** per attack surface, exactly one of **survives / wounded / dead**, and every verdict names its flip condition.
-- **Detect:** scan verdicts for open vocabulary — "interesting", "worth considering", "has merit", "food for thought", "largely holds" — each is a violation. A verdict without a flip condition is a violation even in the correct vocabulary.
+- **Check:** per attack surface, exactly one of **survives / wounded / dead**, and every verdict names its reversal condition.
+- **Detect:** scan verdicts for open vocabulary — "interesting", "worth considering", "has merit", "food for thought", "largely holds" — each is a violation. A verdict without a reversal condition is a violation even in the correct vocabulary.
 - **Degraded-mode extension:** `dead` issued on `unresearched` evidence is a violation; the cap is "wounded, pending verification (hunt: X)".
 
 ## R4 — Concession symmetry

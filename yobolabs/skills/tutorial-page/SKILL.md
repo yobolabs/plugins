@@ -110,7 +110,7 @@ empty space. The owner rejected a whole page for this. Every shot follows all fi
    both widths (`min` in the output; set `"minfont"` on a step whose shot has smaller UI text
    than 12px). A shot that fails is cropped tighter or split in two. Report both numbers.
 
-No real shot for a step (login blocked, feature flag off)? Say so and use a clearly labelled
+No real shot for a step (login blocked, feature not available)? Say so and use a clearly labelled
 drawing built from the component's own layout and wording, captured with the same `mark()` /
 `shot(crop=)` helpers, and labelled through the step's `"note"` ("Drawing with demo data, not a
 screenshot."). Use `"note"` too when the empty middle of a wide bar was cut out. Never fill the

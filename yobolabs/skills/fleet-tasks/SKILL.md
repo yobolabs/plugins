@@ -43,13 +43,12 @@ Three tables, two lanes plus an outbox (`src/db/schema/agent-tasks.ts`):
 
 | Table | Lane | Notes |
 |---|---|---|
-| `agent_task_definitions` | ops / fleet | Platform-level, **no `org_id`**. `is_active` ships false — the fleet kill switch |
+| `agent_task_definitions` | ops / fleet | Platform-level, **no `org_id`**. `is_active` ships false — the activation gate |
 | `agent_task_subscriptions` | merchant | **Sparse.** A row exists only on first deviation; a NULL column means inherit |
 | `agent_task_runs` | outbox | One row per `(task, org, merchant-local day)`. That unique index is both the idempotency key and the scanner's claim |
 
 Workers (`src/server/workers/agent-task-{scanner,runner,reconcile}.worker.ts`): scanner every
-5 min, runner at `limits.concurrency`, reconcile every 30 min. All three gated on
-`AGENT_TASKS_ENABLED=true` and they run in the hand-deployed **`worker-service` container** (a raw
+5 min, runner at `limits.concurrency`, reconcile every 30 min. All three run in the hand-deployed **`worker-service` container** (a raw
 `docker run`, NOT Coolify — corrected 2026-09-18), not Vercel — a Vercel deploy does not rebuild them.
 
 Surfaces: `/backoffice/agent-tasks` (ops, gated on `admin:agent_tasks_read` / `_manage`,
@@ -121,7 +120,7 @@ different, much smaller one.
 
 Gates 1/3/4 (ops) and 5–7 (merchant); a gate skip writes **NO run row**, so zero runs is a gate
 diagnosis, not dead workers. **When a task shows no runs or a merchant got nothing, read
-`references/troubleshooting.md`** (gate table, gate-7 catch-up window, `send_time_hour` override, the one `agent_tasks` flag).
+`references/troubleshooting.md`** (gate table, gate-7 catch-up window, `send_time_hour` override).
 
 ## WhatsApp is a two-step pull, never a push
 
@@ -180,8 +179,8 @@ the merchant has spoken on most. No platform conversation -> refused `no_platfor
 `failed`, no brief - by design, **no fallback** (`platform-notify.ts:32`,
 `delivery/whatsapp.adapter.ts:62`). The old `defaultSender` / `resolveYoboSender()` path is gone.
 
-⚠️ **The fix sat behind a flag, off, for 15 days (history; the flag is now deleted).** Built
-2026-09-03, flipped on the prod worker 2026-09-18. Measured before the flip: all 191 CTAs in 8 days left from one WABA, and 62 of
+⚠️ **The fix sat unreleased for 15 days (history).** Built
+2026-09-03, live on the prod worker 2026-09-18. Measured before the flip: all 191 CTAs in 8 days left from one WABA, and 62 of
 71 recipients belonged on another line. Nothing errors — Meta delivers, the run reads `notified`,
 the gateway says `READ`. The only symptom is a second thread on the merchant's phone. **Answer
 "which number did they get it from" in the gateway by wamid (`waba_id`), never in yobo.**

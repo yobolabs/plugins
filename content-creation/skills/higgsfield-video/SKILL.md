@@ -171,7 +171,7 @@ Driving the merchant's open lab tab for them (one CDP connection, DOM only): `re
 
 ### Edit on the source's own frames (universal)
 
-Beat timing is a basic principle on every video surface and every music track (the source's own or a new one); never gate it behind a toggle or offer it as an optional feature. Every cut lands ON the music's beat: the snapped time `cuts[].on_beat`
+Beat timing is a basic principle on every video surface and every music track (the source's own or a new one); never make it optional. Every cut lands ON the music's beat: the snapped time `cuts[].on_beat`
 from `analyze-video` run on the track that plays (nearest beat; the half-beat after it when two cuts share one beat), not the source's own cut
 frame. Source reels often cut 100–250 ms after the beat, and copying their cut times copies that lag (a 23-cut reel
 ran +215 ms late on every beat). Each picture or clip window plays once (hold it 2 beats rather than repeat it), the clip's payoff frame lands on a beat and the end card on the music's last hit. Voiced parts are the exception: their cuts follow the speech. Use frame-exact times,

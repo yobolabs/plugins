@@ -8,7 +8,7 @@ Back to [SKILL.md](../SKILL.md). Read when picking a model, building a request, 
 |---|---|---|
 | Seedance 2.5 reference-to-video | `/bytedance/seedance-2.5/reference-to-video` | `prompt`, `image_urls` ≤30, `video_urls` ≤10, `audio_urls` ≤10, `duration` 4–30, `resolution` 480p/720p/1080p, `aspect_ratio` 16:9 4:3 1:1 3:4 9:16 21:9, `generate_audio` (default true), `bitrate_mode` |
 | Seedance 2.0 reference-to-video | `/bytedance/seedance-2.0/reference-to-video` | as above; `image_urls` ≤9, `video_urls` ≤3, `duration` ≤15 |
-| Kling O3 image-reference | `/kling-video/o3/image-reference` | `prompt` (≤2,500, longer is cut), `image_urls` ≤7, `duration` 3–15, `mode` std/pro/4k, `sound` on/off (default off), `aspect_ratio` 16:9 9:16 1:1, optional `first_frame_url` / `last_frame_url`, `multi_shots` + `multi_prompt` (1–6 shots, each `{prompt, duration}`) |
+| Kling O3 image-reference | `/kling-video/o3/image-reference` | `prompt` (≤2,500, longer is cut), `image_urls` ≤7, `duration` 3–15, `mode` std/pro/4k, `sound` on or off (silent unless set), `aspect_ratio` 16:9 9:16 1:1, optional `first_frame_url` / `last_frame_url`, `multi_shots` + `multi_prompt` (1–6 shots, each `{prompt, duration}`) |
 | Kling O3 video-reference | `/kling-video/o3/video-reference` | `prompt`, `video_urls` exactly 1, `image_urls` ≤4, `duration` 3–10, `mode` std/pro |
 | Kling 4.0 reference-to-video | `/kling-video/v4.0/reference-to-video` | `prompt` + `elements` (integer Kling element ids, required). Picture links are not accepted |
 | Kling 4.0 image-to-video | `/kling-video/v4.0/image-to-video` | `prompt` + `image_url` (one start frame), 3–30 s, 720p/1080p |

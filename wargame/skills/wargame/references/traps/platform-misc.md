@@ -78,10 +78,10 @@
 - Countermove: confirm repo/dir/branch/process before deeper theories; boot order cadra-web BEFORE cadra-api
 - Source: CLAUDE.md, yobo-app-path-correction, feedback_dev_process_churn_one_supervisor
 
-### PM-14 Templating on a feature flag nobody consumes
-- Signal: new `features.hide_X` flag seeds fine, gates nothing; nav item never hides
-- Cause: the copied "pattern" only DEFINES the flag (`isAdStudioHidden`, Sidebar.tsx:750, never consumed) — the live patterns are the consumed spreads (`!isReferralHidden` :839, `!isWorkflowsHidden` :852)
-- Countermove: before templating on a flag, grep the CONSUMPTION site, not the definition; prove by seeding the flag and observing the gate flip
+### PM-14 Templating on a hide-setting nobody consumes
+- Signal: new `features.hide_X` setting seeds fine, gates nothing; nav item never hides
+- Cause: the copied "pattern" only DEFINES the setting (`isAdStudioHidden`, Sidebar.tsx:750, never consumed) — the live patterns are the consumed spreads (`!isReferralHidden` :839, `!isWorkflowsHidden` :852)
+- Countermove: before templating on a setting, grep the CONSUMPTION site, not the definition; prove by seeding it and observing the nav change
 - Source: `_yobo-context/_wargames/p34-social-publishing/calibration.md` F29 — verified `yobo` Sidebar.tsx:747/:750 vs :839/:852 (Fable-direct shipped this defect)
 
 ### PM-15 Calendar surfaces bucket by the browser tz, not the artifact's stored tz

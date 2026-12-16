@@ -41,7 +41,7 @@ date: 2026-07-06 · source: Porter, "What Is Strategy?", HBR 1996; Rumelt 2011 �
 "Where in the value chain does the profit actually pool, and are you capturing it or feeding someone who does? Who has pricing power over YOU (suppliers, platforms, key hires)?"
 date: 2026-07-06 · source: Gadiesh & Gilbert, "Profit Pools," HBR 1998; Porter five forces, HBR 1979/2008 · grade: A
 
-## Platform kill-switch
+## Platform dependency
 "Which single partner, platform, or customer can materially damage you with one policy change? What's the dependency cap and the hedge?"
 date: 2026-07-06 · source: Zynga 2012 10-K risk factors (the canonical disclosure); platform-economics literature (Cusumano/Gawer) · grade: B
 

@@ -107,7 +107,7 @@ Only for an ad campaign created in the Yobo ads builder, status draft or error.
 
 ## Submit an ad campaign (paused on Meta)
 
-Visible only when Back Office `mcp.ads_publish_enabled` is on.
+Visible to any user whose Yobo role allows ad publishing.
 
 1. `get_ad_review {ad_campaign_id}` → checklist, budget, ad-set tree. Fix blockers in the app.
 2. `submit_ad_for_publish {ad_campaign_id}` → preview + code.

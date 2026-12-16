@@ -32,14 +32,14 @@ is wrong because it force-disables RLS.
 
 | Column | Notes |
 |---|---|
-| `key` | Stable handle. It used to name a per-task feature flag; that gate is retired, so renaming is now safe |
+| `key` | Stable handle. Renaming is safe |
 | `agent_uuid` | The Cadra agent. No picker in the UI — paste it |
 | `input_template` | jsonb. See *The JSON contract* below |
 | `schedule` | `{kind:'daily',hour}` or `{kind:'weekly',dow,hour}`; `dow` 0 = Sunday |
 | `audience` | `{mode:'all'}` or `{mode:'filter', …}` |
 | `default_channel` | one of `mock` `in_app` `email` `whatsapp` `cadra_channel` |
 | `auto_enrol` | do merchants with no subscription row participate |
-| `is_active` | ships **false**; the fleet kill switch, gate 1 |
+| `is_active` | ships **false**; the activation gate, gate 1 |
 | `limits` | jsonb, see defaults below |
 | `alternative_on_exhaustion` | jsonb, fires once on `notified → expired`. Deliberately **not** Zod-validated — its shape is unspecified and inventing one would pin a guess |
 
@@ -192,7 +192,7 @@ Guards read the failure off the **locked row** in `transitionRun` (`fromStatusRe
 `failed/send-error` rows **automatically only when** the attempt was a definitive rejection OR
 both the recorded and the current transport replay the run's key — up to
 `MAX_DELIVERY_ATTEMPTS = 3` in total, within `RESEND_WINDOW_HOURS = 24`, never behind a closed
-ops gate / `agent_tasks` flag / audience (gates 1, 3, 4, 5, 6 pre-checked — counted
+ops gate / audience (gates 1, 3, 4, 5, 6 pre-checked — counted
 `resendGateClosed`), never after the run's merchant-local day (`resend-stale`). Ambiguous
 failures on a keyless transport (email, `cadra_channel`, WhatsApp via the platform sender)
 stay failed and are counted `resendAmbiguous`.
@@ -585,9 +585,6 @@ SELECT current_user, (SELECT rolbypassrls FROM pg_roles WHERE rolname = current_
 SELECT key, is_active, default_channel, schedule, limits, input_template
   FROM agent_task_definitions ORDER BY created_at;
 
--- ONE feature-level flag. NO ROW = ENABLED; only an explicit false stops the fleet.
-SELECT name, org_id, is_enabled FROM feature_flags WHERE name = 'agent_tasks';
-
 SELECT d.key, r.status, r.status_reason, count(*) n, max(r.run_local_date) last
   FROM agent_task_runs r JOIN agent_task_definitions d ON d.id = r.task_id
   GROUP BY 1,2,3 ORDER BY n DESC;
@@ -641,7 +638,7 @@ never appear in `agent_task_runs.status_reason`. Only post-claim reasons (`budge
 | `agent_task.alert.task-never-ran` | reconcile pass 5, once per task per day | *that* an active task has never produced a row, past 25h (daily) or 8d (weekly) |
 
 Corollary: **zero run rows is not evidence that the workers are down.** Check for a
-same-database task that *does* have recent rows before concluding `AGENT_TASKS_ENABLED` is off.
+same-database task that *does* have recent rows before concluding the workers are down.
 
 ### The budget cap is per definition, and it is sticky
 
@@ -653,27 +650,9 @@ has not broken — it has spent its month. Observed 2026-08-31: a task carrying
 
 Raise the cap on the definition; there is no separate reset, the window is the calendar month.
 
-### Flags
+### Gates
 
-Two gates, both shipping OFF:
-
-1. `AGENT_TASKS_ENABLED` env — gates worker boot entirely. Lives on the **worker container**,
-   not Vercel, so its absence from `vercel env ls` proves nothing.
-2. `agent_tasks` — ONE feature-level flag, read once per tick. **An absent row means ENABLED.**
-   `rollout_percentage` is not consulted; a partial fleet is an `audience` filter.
-
-Flag resolution is one query per definition (global row + this audience's overrides), not one
-per merchant — the live digest scanner's per-merchant `isEnabled` call is 5000 round trips a
-tick at 5000 merchants. Precedence is copied from `FeatureFlagService.evaluate`, not
-reinvented: `org_id ASC NULLS FIRST, id DESC`, take the last, so a per-org row beats the global
-row and among duplicate globals the highest id wins (`UNIQUE(name, org_id)` treats NULLs as
-distinct, so duplicate globals really are possible).
-
-**One deliberate deviation:** rollout hashes the **org id** rather than falling back to
-`Math.random()` as `evaluateRollout` does when the context carries no user. A scanner tick has
-no user, so random would re-roll every merchant every five minutes and a merchant at 50% would
-receive their brief on a coin flip with no way to reproduce a complaint. Hashing means the same
-merchant is on the same side forever, and widening only ever adds.
+The workers boot with the **worker container**, not Vercel, so their absence from `vercel env ls` proves nothing. A task runs the moment ops activates it (gate 1); `rollout_percentage` is not consulted, and a partial fleet is an `audience` filter.
 
 ### Permissions
 
@@ -711,7 +690,6 @@ lines. Runbook: `_yobo-context/_runbooks/yobo-fleet-agent-tasks-prod.md` §3.2.
 | Whole fleet | `is_active = false` (gate 1) |
 | One merchant | `bo_disabled = true` on their subscription (gate 3) |
 | A cohort | narrow the `audience` filter (gate 4) |
-| Everything, hard | `AGENT_TASKS_ENABLED=false` + redeploy the worker container |
 
 No code rollback is needed for any of these.
 
@@ -724,7 +702,7 @@ Prove each layer separately; never infer one from another.
 1. **Routes exist** — `/backoffice/agent-tasks` returns 307→login while a nonsense back-office
    path returns 404; `/settings/scheduled-briefs` returns 200.
 2. **Workers boot** — a run row appears within 5 minutes of the scheduled local hour. No row at
-   all means gate 1/2/4 or `AGENT_TASKS_ENABLED`.
+   all means gate 1/2/4.
 3. **Send succeeds** — the run reaches `notified`, not `failed`. `send-error` with `132000`
    means the template's parameter count is wrong or the clamp is not deployed.
 4. **Tap answers** — the merchant taps and receives the brief. This is the only step that

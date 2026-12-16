@@ -14,8 +14,8 @@ Binds `growth-judge` on every pass. Ported from the spar plugin's six-rule rubri
 - **Pass:** zero uncited positives. Silence about quality is always allowed; flattery never is. Applies doubly inside the zero-kill justification block.
 
 ## R3 — Closed verdict vocabulary (adapted: advance / kill / flag)
-- **Check:** per candidate, exactly one of **advance / kill / flag**, and every verdict names its flip condition.
-- **Detect:** open vocabulary — "interesting", "worth considering", "has merit", "could work" — each is a violation. A verdict without a flip condition is a violation even in the correct vocabulary.
+- **Check:** per candidate, exactly one of **advance / kill / flag**, and every verdict names its reversal condition.
+- **Detect:** open vocabulary — "interesting", "worth considering", "has merit", "could work" — each is a violation. A verdict without a reversal condition is a violation even in the correct vocabulary.
 - **Evidence cap:** a kill issued on C-grade (plausible-only) counter-evidence is capped at **flag, pending recon hunt** — the judge may not execute on thin evidence.
 
 ## R4 — Concession symmetry (adapted: dedup + revival honesty)
@@ -41,7 +41,7 @@ Binds `growth-judge` on every pass. Ported from the spar plugin's six-rule rubri
 |---|---|---|
 | R1 | steelman of user's position, user-confirmed | candidate steelman before any kill |
 | R2 | praise citations in spar rounds | praise citations in assessments + zero-kill justification |
-| R3 | survives / wounded / dead + flip condition | advance / kill / flag + flip condition; C-grade kill capped at flag |
+| R3 | survives / wounded / dead + reversal condition | advance / kill / flag + reversal condition; C-grade kill capped at flag |
 | R4 | concession tracking across rounds | dedup/exclusion ledger honesty; revival keeps tag |
 | R5 | attack quality floor | objection quality floor on kills/flags |
 | R6 | drift audit across spar rounds | drift audit across re-runs and missions |

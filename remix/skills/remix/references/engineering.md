@@ -8,7 +8,7 @@ does not need this file. Every rule keeps its source quote and date.
 **remix lives in yobo only.**
 
 Every remix runs in yobo on the one yobo record;
-the slides remix pipeline is switched off (never a second path), then the Ad Studio remix editor and the Ad Library move
+the slides remix pipeline is retired (never a second path), then the Ad Studio remix editor and the Ad Library move
 into yobo. New remix work goes into yobo; never add remix behaviour to slides. Design: `REVIEW.md` §13.29.
 
 **build every video from a template.**

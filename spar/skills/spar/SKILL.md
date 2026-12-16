@@ -39,7 +39,7 @@ Restate the position STRONGER than the user made it: add the best evidence they 
 
 ### 4. Assault (main conversation VOICES red-team — no dispatch, no latency)
 Run the red-team procedure (`agents/red-team.md`) inline, using the brief + personas + pack:
-1. Decompose the steelman into its claim chain; list every load-bearing assumption **including the unstated frame** (is the goal itself right?) — and run a **CONSTRAINT-challenge pass**: every constraint the position marks fixed gets one first-principles attack — state the real limit it protects, then test whether the stated form is broader than that limit ("no sales force" must not inflate to "no selling"). A constraint that eliminates a motion carries its own verdict + flip condition, like any bet.
+1. Decompose the steelman into its claim chain; list every load-bearing assumption **including the unstated frame** (is the goal itself right?) — and run a **CONSTRAINT-challenge pass**: every constraint the position marks fixed gets one first-principles attack — state the real limit it protects, then test whether the stated form is broader than that limit ("no sales force" must not inflate to "no selling"). A constraint that eliminates a motion carries its own verdict + reversal condition, like any bet.
 2. Guaranteed reactions first: matching failure-modes pack entries + base-rate violations are certainties, not hypotheticals — cite them.
 3. Per assumption, walk the four evidence classes — **base rate / incentive / precedent / logic** — wearing the persona whose incentives most oppose it; open with their signature question. Attack the strongest point too, not just flanks.
 4. Keep the top **3–5** attacks that clear the quality floor (attributed + evidence-classed + falsifiable); drop the rest. Format each:
@@ -48,7 +48,7 @@ Run the red-team procedure (`agents/red-team.md`) inline, using the brief + pers
 Never attack conceded ground. Always attack position vN (the latest amendment), not stale versions.
 
 ### 5. Verdict (main conversation)
-Per attack **surface** (not per attack): **survives / wounded / dead** + the single flip condition (the one thing that would most change the verdict). Closed vocabulary — no "interesting", no "worth considering". Demand evidence ranks **payment > usage > signup > attention** — a free instrument measures politeness/curiosity, not demand. Degraded cap: no `dead` on `unresearched` evidence — maximum is "wounded, pending verification (hunt: X)".
+Per attack **surface** (not per attack): **survives / wounded / dead** + the single reversal condition (the one thing that would most change the verdict). Closed vocabulary — no "interesting", no "worth considering". Demand evidence ranks **payment > usage > signup > attention** — a free instrument measures politeness/curiosity, not demand. Degraded cap: no `dead` on `unresearched` evidence — maximum is "wounded, pending verification (hunt: X)".
 
 Then the user responds free-form:
 - **concede** → log the concession; that ground is never re-litigated.
@@ -62,7 +62,7 @@ Append attacks, verdicts, and responses to the state file **after every round**.
 - **"check that"** → dispatch `spar-recon` in single-claim hunt mode with the disputed claim. It returns `verified`/`refuted` + dated citation + grade, or `unknown` + the hunt trail. Verdicts depending on the claim are **suspended** until it returns; patch the fact base with the result.
 
 ### 7. Close
-1. **Verdict summary** — every attack surface with final verdict + flip condition.
+1. **Verdict summary** — every attack surface with final verdict + reversal condition.
 2. **Position delta** — v0 vs vN: what changed and which attacks forced it.
 3. **Surviving unknowns** + open hunts; under degraded mode, list **every verdict capped by missing research** and offer to resolve them by running the research now.
 4. **Ledger** — assumptions and human decisions carried out of the spar.
@@ -81,7 +81,7 @@ Append attacks, verdicts, and responses to the state file **after every round**.
 | Prep | 1 dispatch: `spar-recon` | position, type, domain, pack path if exists | domain brief (fact base, actor map, base rates, personas, question battery) | brief path recorded |
 | Steelman | main conversation | position vN + brief | steelman text | user confirm logged |
 | Assault | main conversation (voices red-team; no dispatch = no latency) | steelman + brief + prior concessions | 3–5 attacks (attributed, evidence-classed, falsifiable) | attacks appended |
-| Verdict | main conversation | attacks + user responses | per-surface verdicts + flip conditions | verdicts + concessions appended; position vN+1 if amended |
+| Verdict | main conversation | attacks + user responses | per-surface verdicts + reversal conditions | verdicts + concessions appended; position vN+1 if amended |
 | "go deep" | 2 ∥ dispatches: `spar-cascade`, `spar-scout` | position vN + actor map | consequence tree / opportunity register | findings appended |
 | "check that" | 1 dispatch: `spar-recon` | disputed claim | verified/refuted + citation, or `unknown` + hunt trail | fact base patched |
 | Close | main conversation, then 1 dispatch: `spar-judge` | full state file | verdict summary, position delta, unknowns, ledger; drift-audit report | state finalized; distill proposed |
@@ -92,7 +92,7 @@ The `spar-red-team` agent is dispatched only in mission mode — or when the jud
 Evidence ladder, in order: (1) user-provided docs → (2) internal artifacts + memory/sessions → (3) cached domain pack, staleness disclosed → (4) model knowledge, tagged `unresearched`. Under degradation: every claim that would need a fresh source is tagged `unresearched`; base-rate attacks downgrade to `logic` evidence class; **no `dead` verdicts on `unresearched` evidence** (cap: "wounded, pending verification (hunt: X)"); the close lists every capped verdict.
 
 ## Verdict integrity (law — all six, every spar)
-Full rubric with detection checks: `../references/rubrics/verdict-integrity.md`. In brief: **R1** no attack before the steelman is confirmed fair · **R2** no unearned praise — every positive cites the evidence that earned it · **R3** closed verdict vocabulary + flip conditions, always · **R4** concession symmetry — defeated attacks are declared dead; a red team that never loses a point is theater · **R5** attack quality floor — attributed + evidence-classed + falsifiable, or it's filler · **R6** drift audit at close — softening across rounds gets flagged openly. Depth theater (claimed order > walked order) is the judge's #1 fraud target on deep dives.
+Full rubric with detection checks: `../references/rubrics/verdict-integrity.md`. In brief: **R1** no attack before the steelman is confirmed fair · **R2** no unearned praise — every positive cites the evidence that earned it · **R3** closed verdict vocabulary + reversal conditions, always · **R4** concession symmetry — defeated attacks are declared dead; a red team that never loses a point is theater · **R5** attack quality floor — attributed + evidence-classed + falsifiable, or it's filler · **R6** drift audit at close — softening across rounds gets flagged openly. Depth theater (claimed order > walked order) is the judge's #1 fraud target on deep dives.
 
 ## Ceremony budget
 Every ritual must earn its tokens. Light spars shrink prep, persona count, and round length — never the gates: steelman confirm, quality floor, closed vocabulary, and concession logging always hold. If a position is too trivial to deserve the gates, decline to spar and just answer the question.

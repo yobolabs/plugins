@@ -150,7 +150,7 @@ when another person got the brief and the run reads `notified` with no run error
 
 Definitions, schedule (hour **and** minute), audience rules, channel, `auto_enrol`, all six limits,
 `alternative_on_exhaustion`, per-merchant ops-disable / overrides (row actions in the
-matching-merchants modal), the delivery kill switch, and a preflight gate on Activate. The Audience
+matching-merchants modal), the delivery send mode, and a preflight gate on Activate. The Audience
 tab shows only the rules; **View matching merchants** opens a modal backed by
 `bo.listAudienceMembers` (the scanner's own predicate, with Reachable and Will-run per merchant).
 Detail, including which control writes which column and what preflight actually proves:

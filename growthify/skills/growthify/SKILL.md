@@ -28,7 +28,7 @@ Returns the six growth-brief inputs, epistemically tagged (verified/inferred/ass
 Compose ONE structural-diagnosis sentence — the organizing inversion the mission turns on — from the recon brief and the returned cards. Send it to the judge with the cards: the top-3 ranked mechanics must each trace to it. A parts list of tagged observations is not a diagnosis. The thesis leads the growth-brief's diagnosis section.
 
 ### 4. Judge gate — dispatch `growth-judge` (one)
-Send ALL cards + pointers to the three rubrics. Judge returns ledger, verdicts (advance/kill/flag + flip conditions), ranked portfolio, integrity note.
+Send ALL cards + pointers to the three rubrics. Judge returns ledger, verdicts (advance/kill/flag + reversal conditions), ranked portfolio, integrity note.
 
 **Bounded kill protocol (orchestrator side):** if the pass has zero kills AND zero flags AND >8 candidates AND no per-survivor justification block → re-dispatch ONCE with the stricter instruction ("your pass advanced everything unjustified — re-judge under R2/R5; justify every survivor or kill"). A justified zero-kill pass STANDS, first time or second. Never re-dispatch twice. Record re-run count for the integrity note.
 

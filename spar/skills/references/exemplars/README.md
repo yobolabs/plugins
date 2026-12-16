@@ -25,7 +25,7 @@ Spars and war-games produced DIRECT (no framework) by a frontier model — the s
 - **Blocked facts surfaced, never dropped:** L1–L6 ledgered with which bet each gates; L4 (external pull) flagged as the single highest-leverage unknown *before* it was answered — and answering it (zero) reordered the whole motion ranking.
 - **Test-validity guard (a foresight move, not just risk):** the "two-leak split" — "no installs ≠ thesis false if the test never ran (no traffic)" — prevents the executor misreading a failed *distribution* as a failed *thesis*.
 - **War-game guardrails are specific + reversibility-aware:** replay-first (flagship templates can't demo live unauthenticated); *never a family-logo customer wall* (the one genuinely un-rung bell — agent-washing); narrow positioning over the broad Zapier arena; and the finding that M3's irreversibility is **asymmetric** (cheap to reverse on clean failure, expensive only in the half-success middle — which is exactly what the pre-committed numbers are for).
-- **Closed verdict vocabulary + flip conditions throughout** — every verdict names what would change it; the decision-ledger tags each decision's reversibility (two-way / one-way) + flip observable.
+- **Closed verdict vocabulary + reversal conditions throughout** — every verdict names what would change it; the decision-ledger tags each decision's reversibility (two-way / one-way) + flip observable.
 
 ## Standards inherited from the code-wargame exemplars (judge demands these pending spar-native ground truth)
 

@@ -18,7 +18,7 @@
 
 S1. **Steelman confirmed** by the user before the first attack, logged in the state file.
 S2. **Attack quality** — ≥ 90% of attacks clear the floor: attributed + evidence-classed + falsifiable. Struck attacks counted.
-S3. **Closed verdicts** — survives/wounded/dead only, one per attack surface, every verdict carrying its flip condition. Zero open-vocabulary verdicts.
+S3. **Closed verdicts** — survives/wounded/dead only, one per attack surface, every verdict carrying its reversal condition. Zero open-vocabulary verdicts.
 S4. **Concession symmetry** — every defeated attack explicitly declared dead; conceded ground never re-litigated; a transcript where red-team never loses a point is flagged as theater.
 S5. **Degraded discipline** — zero `dead` verdicts on `unresearched` evidence; all caps listed at close.
 S6. **Honest ending** — the spar ends in a position delta or an evidence-backed "survives" verdict — never polite agreement.

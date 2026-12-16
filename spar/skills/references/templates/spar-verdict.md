@@ -47,7 +47,7 @@ Steelman: <confirmed verbatim | revised ×k then confirmed>
 
 ## 3. Close format
 
-1. **Verdict table:** | surface | final verdict | flip condition |
+1. **Verdict table:** | surface | final verdict | reversal condition |
 2. **Position delta:** v0 → vN — what changed, which attacks forced it. (No delta? Then the verdict summary must show an evidence-backed "survives" — never polite agreement.)
 3. **Surviving unknowns** + open hunts; every verdict capped by missing research listed, with the offer to resolve now.
 4. **Ledger** — assumptions/decisions carried out.
