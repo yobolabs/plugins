@@ -25,7 +25,7 @@ def spend(run, kind, credits, what, take=None):
     take = take or f"{slug}-{kind}-" + hashlib.md5(f"{what}|{credits}".encode()).hexdigest()[:8]
     body = {"takeId": take, "kind": kind, "credits": float(credits), "what": what}
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                 headers={"Authorization": "Bearer " + seams.job_cred(), "Content-Type": "application/json", "Accept": "application/json"})
+                                 headers={"Authorization": "Bearer " + seams.job_cred(), "Content-Type": "application/json", "Accept": "application/json", "User-Agent": seams.UA})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             status, out = r.status, json.loads(r.read() or b"{}")
