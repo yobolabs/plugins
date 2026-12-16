@@ -111,7 +111,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
 - A paid prod proof brief opens with the standing paid-test OK (golden wiki `ad-studio-video/product-rules.md` row R16: paid test drafts are pre-authorized, prod included): a chief or lead clearance alone reads to a tester as no consent. Remix and Theme Pack cards carry no price by rule (`remix-agent` § No price in chat or on cards): a card with no cost is correct, a card with a price is the finding.
-  - When a paid proof tap is cleared up to a credit cap, the rig reads the merchant's balance before and after the tap, never a cost on the card.
+  - The read-the-cost-before-tapping rule applies only to a tap cleared up to a credit cap.
 - A "card never reached the chat" finding is re-read at least 10 minutes after the ask (delivery row and chat) before it is carded; a late card is a latency finding, not a missing one.
 
 - A rig that sends a turn and then taps the new card takes its set of existing buttons only after the thread stops loading, and picks the new card by an ancestor holding that card's own text, never by "not seen before" alone: history rows that render late look new. Read the card text before any paid tap.
