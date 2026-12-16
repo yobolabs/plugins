@@ -68,12 +68,15 @@ hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `G
    No link of either kind → failure `no_merchant_link` (see On any failure). Business DNA (`dna`) is a source for the
    brand's name, logo, category, city and menu: tag those "Business DNA".
 2. **Run brand-deck end to end** on that link, following its SKILL.md (Read it from `$BD_SKILL`; job mode section) with **no questions**, every script via `"$BD_PY"`: its
-   ground rules, steps 1 to 10 and its ledger cap (9 images + 3 videos, USD 10) apply unchanged. The deck slug is the
-   merchant's: `inputs.slug` (empty: the slugified `merchantName`), never a contact's or person's name. Pass it as
+   ground rules, steps 1 to 10 and its ledger cap (9 images + 3 videos, USD 10) apply unchanged. The deck slug is
+   `inputs.slug` (empty: the slugified `merchantName`). Pass it as
    `init.py --slug <slug>` with `--name <merchantName>`, and write the same value as `brand.json` `slug` (init.py and
    publish.py read the inputs file in job mode and hold to it). The 3 videos are made through the proxy too
    (brand-deck job mode: `gen.py ... video`, the mp4 link it prints is the asset); a poster stands in only for a clip
    that was refused or failed.
+   - An `inputs.slug` that does not come from `merchantName` (a contact word or a person's name): publish with it anyway
+     (init.py and publish.py accept no other), never rename the deck by hand, and add the verdict line
+     `inputs slug looks contact-shaped: <slug>` so the inputs route gets fixed.
 3. **Spend step before every paid call.** Every audit run, image and video is charged in credits.
    `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"` before `scripts/run_audit.py`; `gen.py` calls the step for each image and video itself
    (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
