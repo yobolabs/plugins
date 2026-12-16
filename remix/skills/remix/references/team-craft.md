@@ -20,3 +20,5 @@ Rules the team's own remixes proved (2+ posts or a seen result). Source and evid
 ## Video words and the safety check
 
 Video words never carry age words (juvenile, baby, young, little girl or boy), even for animals or objects: the video model's safety check reads them as a minor and refuses the part. Size a creature by comparison ("small, about as long as the product"). When a part is refused as unsafe content, strip age words and brand names from the words first (the product photo already shows the brand), then make it again once.
+
+- A render that must keep a reference picture (approved draft, kept part) sends that picture as the authority plus only the lines that do not describe the scene (product truth, no text, no logo, her change). Never repeat the scene or composition text the reference was made from: where text and picture disagree, the model follows the text.
