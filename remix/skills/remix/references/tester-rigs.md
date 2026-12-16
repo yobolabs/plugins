@@ -32,6 +32,8 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 - The web chat polls only while its tab is in front. Bring the tab to the front before waiting on a reply.
 - A draft or final video that fails with a provider HTTP 400 shows "This video isn't working out" with no progress line before it. Check the run record, not the chat.
+- A Theme Pack flag or finding proof runs on a FINAL: make one final from a flagged draft. Drafts never show findings (views.ts runItemView shows them on final, ready jobs only), so a draft viewer without a finding is not a FAIL.
+- A no-photo product proof names its path in the brief before any paid step: the web picker refuses a photo-less product (that refusal is the web proof); chat research fills a photo on any org with web or IG presence; the failed-tile path needs an org with nothing findable.
 
 ## Gallery use resumes runs: one open run per proof org
 
