@@ -101,6 +101,8 @@ hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `G
    per the ledger (`ledger.py <run> status`) next to the spend facts (accepted / refused, with codes); the
    brand-deck assumptions list; anything not verified; a source tag for every figure on the deck (brand-deck's tags).
    Never claim a spend was recorded when a fact says it was refused.
+   - A take whose spend was accepted but whose generate or poll failed has no asset (gen.py debits before it generates):
+     list its take id in the verdict as `debited, no asset (refund)`.
 
 ## On any failure
 
