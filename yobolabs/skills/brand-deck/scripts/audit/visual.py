@@ -18,6 +18,8 @@ import datetime as dt, html, io, json, re, shutil, statistics, subprocess, sys, 
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import seams  # noqa: E402
 from audit import find_chrome, text_report, previous, LABELS, DEFAULT_CTA  # noqa: E402
 
 e = html.escape
@@ -590,13 +592,13 @@ def upload_slides(pptx, title, folder, share_domain=None):
         + pptx.read_bytes() + f"\r\n--{b}--".encode()
     req = urllib.request.Request("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true"
                                  "&fields=id,webViewLink", data=body, method="POST",
-                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}"})
+                                 headers={"Authorization": f"Bearer {tok}", "Content-Type": f"multipart/related; boundary={b}", "User-Agent": seams.UA})
     res = json.loads(urllib.request.urlopen(req, timeout=180).read())
     if share_domain:
         perm = json.dumps({"type": "domain", "role": "writer", "domain": share_domain}).encode()
         urllib.request.urlopen(urllib.request.Request(
             f"https://www.googleapis.com/drive/v3/files/{res['id']}/permissions?supportsAllDrives=true&sendNotificationEmail=false",
-            data=perm, method="POST", headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}), timeout=60)
+            data=perm, method="POST", headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json", "User-Agent": seams.UA}), timeout=60)
     return res.get("webViewLink") or f"https://docs.google.com/presentation/d/{res['id']}/edit"
 
 

@@ -19,6 +19,7 @@ import sys
 SLIDES_DEFAULT = "https://slides.yobolabs.ai"
 LIVE_DEFAULT = "https://deck.pages.yobolabs.ai"
 APIFY_DEFAULT = "https://api.apify.com"
+UA = "brand-deck/1.0"   # the one User-Agent every outbound call sends; Cloudflare 1010 refuses the default Python-urllib one
 
 
 def _e(name):

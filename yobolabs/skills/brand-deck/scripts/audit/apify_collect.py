@@ -53,7 +53,7 @@ def token():
 def run_actor(actor, payload, tok, timeout=300):
     url = f"{seams.apify_api()}/v2/acts/{actor}/run-sync-get-dataset-items?timeout={timeout}"
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST",
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {tok}"})
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {tok}", "User-Agent": seams.UA})
     with urllib.request.urlopen(req, timeout=timeout + 30) as r:
         return json.loads(r.read())
 

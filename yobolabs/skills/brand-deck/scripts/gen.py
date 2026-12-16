@@ -28,7 +28,7 @@ DEFAULT_CREDITS = {"image": 1.25, "video": 12.5}
 
 def call(method, path, body=None, timeout=120):
     req = urllib.request.Request(seams.higgs_api() + path, method=method, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + seams.job_cred(), "Content-Type": "application/json", "Accept": "application/json"})
+                                 headers={"Authorization": "Bearer " + seams.job_cred(), "Content-Type": "application/json", "Accept": "application/json", "User-Agent": seams.UA})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.loads(r.read() or b"{}")
@@ -78,7 +78,7 @@ def main():
         sys.exit(f"generation {gid} not done after {a.wait_s}s (charged, ledger has it). Job id {gid}: report it, do not resubmit.")
     out_p = pathlib.Path(a.out) if a.out else run / "gen" / "raw" / f"{a.id}.{'png' if a.kind == 'image' else 'mp4'}"
     out_p.parent.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(urllib.request.Request(r["url"], headers={"User-Agent": "brand-deck/1.0"}), timeout=280) as resp:
+    with urllib.request.urlopen(urllib.request.Request(r["url"], headers={"User-Agent": seams.UA}), timeout=280) as resp:
         out_p.write_bytes(resp.read())
     print(f"generated {a.id}: {out_p}")
 

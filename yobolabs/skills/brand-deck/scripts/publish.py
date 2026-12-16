@@ -16,7 +16,7 @@ import seams
 SLIDES = seams.slides_public()                 # public host: page checks only
 SLIDES_API = seams.slides_api()                # API calls (the job proxy in job mode)
 LIVE = seams.live_base() + "/proto/"
-UA = "brand-deck/1.0"
+UA = seams.UA
 
 
 from config import env  # noqa: E402
@@ -72,7 +72,7 @@ def public_url(slug):
     """Where the page really opens for a visitor: the deck site if it is there, else wherever Slides forwards to. None if nowhere."""
     for u in (LIVE + slug, SLIDES + "/proto/" + slug):
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(u, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
                 if r.status == 200 and b"<title>" in r.read(4000):
                     return r.geturl()
