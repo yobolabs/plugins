@@ -70,6 +70,12 @@ Web login for a WhatsApp test phone's own org: mint a dev chat-entry link throug
 - A card that shows no buttons on web is read from the page's own history call (`/api/v1/copilot/webchat/main/history`): the card row needs contentRich (kind "buttons") and its remixId; a null contentRich is a payload fault, not a render fault. Report ids and keys only, never her text.
 - A choice-card tap fix (for example [Make ads]) is proven from a turn that makes the agent post that card, or a stored card: a plain "make ads" ask makes the agent start the ad set itself and post no card, so the fixed tap is never pressed. Check the card is on screen before the tap.
 
+## Theme Pack text-fit proofs need a new drafts run
+
+A Theme Pack proof of the copy layers (headline, support, CTA) runs on a NEW drafts run, whose writer writes the copy.
+A draft Edit or Vary keeps the source item's copy: her note is read into logo, text-box and picture changes only, so it
+proves nothing about text fit.
+
 ## Lane proofs read by the lane owner
 
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
