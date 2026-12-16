@@ -54,7 +54,7 @@ When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the sk
 - **Language.** Write the deck in the language the brand posts in. An Indonesian brand that posts in Indonesian gets an Indonesian deck, in natural everyday Indonesian.
 - **Customer-facing page.** No internal notes, credits, costs, "to confirm" lines, creation dates or team signatures on the deck.
 - **Secrets.** Keys live in `.env` or the environment. Scripts read them. Never print, paste or log them.
-- **Links.** Only a `deck.pages.yobolabs.ai` link may go to a customer. Never a `gruns.pages` link.
+- **Links.** Only a `deck.pages.yobolabs.ai` link may go to a customer. Never a link on another pages site.
 - Facts in the client files carry a source tag: `[Web: url]`, `[BQ]`, `[Chat]`, `[Inferred]`. Unknown stays "Unknown".
 
 ## Steps

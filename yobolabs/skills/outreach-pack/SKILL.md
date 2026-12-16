@@ -68,7 +68,7 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
 2. **Run brand-deck end to end** on that link, following its SKILL.md (Read it from `$BD_SKILL`; job mode section) with **no questions**, every script via `"$BD_PY"`: its
    ground rules, steps 1 to 10 and its ledger cap (9 images + 3 videos, USD 10) apply unchanged. Use `slug` from the
    inputs as `--name`'s slug seed so the deck slug is the merchant's.
-3. **Spend step before every paid call.** Every audit run, image and video is charged in credits (Sean m1620).
+3. **Spend step before every paid call.** Every audit run, image and video is charged in credits.
    `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"` before `scripts/run_audit.py`; `gen.py` calls the step for each image and video itself
    (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
    **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
@@ -100,6 +100,6 @@ The card shows it as `failure_code`. A spend refusal alone is not a failure.
 - Use any key other than the job credential, or call slides, Apify or Higgsfield directly. Put no key in the env or on a command line.
 - Edit brand-deck's `scripts/shell/` by hand, or raise its ledger cap.
 - Invent a number, rating, review count, competitor, address, price or date (brand-deck's real-products and source-tag rules).
-- Hand over a link that is not `deck.pages.yobolabs.ai/proto/<slug>`, or a `gruns.pages` link.
+- Hand over a link that is not `deck.pages.yobolabs.ai/proto/<slug>`, or a link on another pages site.
 - Write to the target org's data, or put an org id in the draft body (422).
 - Print, log or paste the job credential.
