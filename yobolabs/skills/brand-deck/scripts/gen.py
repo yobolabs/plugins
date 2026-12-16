@@ -37,6 +37,8 @@ def call(method, path, body=None, timeout=120):
             return ex.code, json.loads(ex.read() or b"{}")
         except ValueError:
             return ex.code, {}
+    except (urllib.error.URLError, TimeoutError, OSError) as ex:
+        return 0, {"error": f"{type(ex).__name__}: {ex}"}      # no answer (timeout, connection): the wait loop polls again
 
 
 def main():
@@ -67,11 +69,13 @@ def main():
     subprocess.run([sys.executable, str(HERE / "ledger.py"), str(run), "add", str(credits), what, str(gid)], check=True)   # charged once started
     end = time.time() + a.wait_s
     while time.time() < end:
-        code, r = call("GET", f"/jobs/{gid}")
+        code, r = call("GET", f"/jobs/{gid}", timeout=330)   # a video GET waits up to outreach.video_poll_seconds (route max 300 s)
         st = r.get("status") if isinstance(r, dict) else None
         if st == "completed" and r.get("url"):
             break
-        if st == "failed" or code >= 400:
+        if code == 0 or code >= 500:
+            print(f"poll {gid}: no answer ({code}), polling again")
+        elif st == "failed" or code >= 400:
             sys.exit(f"generation {gid} failed ({code}): {r.get('error') if isinstance(r, dict) else ''}")
         time.sleep(10)
     else:
@@ -81,6 +85,7 @@ def main():
     with urllib.request.urlopen(urllib.request.Request(r["url"], headers={"User-Agent": seams.UA}), timeout=280) as resp:
         out_p.write_bytes(resp.read())
     print(f"generated {a.id}: {out_p}")
+    print(f"result url {a.id}: {r['url']}")   # public https (yobo rehosts it): a video's asset link, a still's --start link
 
 
 if __name__ == "__main__":
