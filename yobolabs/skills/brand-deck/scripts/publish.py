@@ -89,6 +89,9 @@ def main():
     d = deck.Deck(run)
     d.check()
     B = d.B
+    want = seams.job_slug()
+    if want and not re.fullmatch(re.escape(want) + r"(-[0-9]+)?", B["slug"]):
+        sys.exit(f"job mode: brand.slug {B['slug']!r} is not the merchant's slug from the job inputs. Set brand.slug to {want!r}.")
 
     # 1. uploads (cached by file content, so reruns only send what changed)
     cache_p = run / "uploads.json"

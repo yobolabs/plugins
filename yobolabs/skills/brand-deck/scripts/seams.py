@@ -10,10 +10,14 @@ are called through the yobo job-credential proxy, with the job credential as the
   BRAND_DECK_PROXY_BASE      {yobo}/api/v1/internal/outreach/jobs/{jobId}/proxy      (no trailing slash)
   BRAND_DECK_JOB_CRED_FILE   path of the job's job-credential file (read at every call, never printed)
   BRAND_DECK_SPEND_URL       optional; default is the proxy base with /proxy replaced by /spend
+  BRAND_DECK_INPUTS_FILE     optional; the job's outreach-inputs.json, default &lt;parent of BRAND_DECK_WORK&gt;/outreach-inputs.json
+                             (job_slug(): the deck slug is the merchant's, inputs.slug, else the slugified merchant name)
 Proxy paths:  {proxy}/slides/<slides path>   {proxy}/apify/<apify path>   {proxy}/higgsfield/<path>
 Public page checks (publish.py) always use the public hosts above, never the proxy.
 """
+import json
 import os
+import re
 import sys
 
 SLIDES_DEFAULT = "https://slides.yobolabs.ai"
@@ -69,6 +73,31 @@ def apify_api():
 
 def higgs_api():
     return proxy_base() + "/higgsfield" if proxy_on() else ""
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"['\u2019]", "", (s or "").lower())).strip("-")
+
+
+def job_inputs():
+    """Job mode only: the job inputs (outreach-inputs.json, written by job_intake.py outreach-inputs), else {}."""
+    if not proxy_on():
+        return {}
+    p = _e("BRAND_DECK_INPUTS_FILE")
+    if not p:
+        w = _e("BRAND_DECK_WORK")
+        p = os.path.join(os.path.dirname(w), "outreach-inputs.json") if w else ""
+    try:
+        v = json.load(open(p, encoding="utf-8")) if p else {}
+    except (OSError, ValueError):
+        v = {}
+    return v if isinstance(v, dict) else {}
+
+
+def job_slug():
+    """Job mode: the merchant's deck slug: inputs.slug, else the slugified merchantName. Never a person's name. "" outside a job."""
+    i = job_inputs()
+    return slugify(i.get("slug") or "") or slugify(i.get("merchantName") or "")
 
 
 def spend_url():

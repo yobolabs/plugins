@@ -11,6 +11,7 @@ import argparse, datetime, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import config  # noqa: E402
+import seams  # noqa: E402
 
 MARKETS = ("ID", "US", "Other")
 CATEGORIES = ("F&B", "Beauty & Clinic", "Health & Wellness", "Apparel", "Services", "Other")
@@ -40,6 +41,10 @@ def main():
     a = ap.parse_args()
 
     slug = a.slug or re.sub(r"[^a-z0-9]+", "-", re.sub(r"['\u2019]", "", a.name.lower())).strip("-")
+    if seams.proxy_on() and seams.job_slug():   # job mode: the deck slug is the merchant's (job inputs), never a contact's name
+        if slug != seams.job_slug():
+            print(f"job mode: slug {seams.job_slug()!r} from the job inputs (not {slug!r})")
+        slug = seams.job_slug()
     run = config.work() / "runs" / slug
     for d in ("photos", "shots", "gen", "out"):
         (run / d).mkdir(parents=True, exist_ok=True)

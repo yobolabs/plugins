@@ -42,7 +42,12 @@ When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the sk
 - Before the audit, run `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"`.
 - A spend refusal prints `SPEND REFUSED` and is written to `<run>/spend-facts.jsonl`. It is a fact for the report, never a reason to stop.
 - Hosts can be set with `BRAND_DECK_SLIDES_BASE`, `BRAND_DECK_LIVE_BASE`, `BRAND_DECK_APIFY_BASE` (defaults are today's hosts). See `scripts/seams.py`.
-- Videos: the proxy has no video host. Use the poster image as the asset and say so in the report (step 6.7).
+- **Videos: make the 3 videos (step 6.6) through the proxy.** It renders the clip (MAGI-2) and hosts the mp4 on a public https link. Per video:
+  1. the 9:16 start still: `"$BD_PY" scripts/gen.py <run> image v1-still --prompt-file F --aspect 9:16 --ref <photo url> ...`, then `finish.py image` with the logo as usual. Take its `--start` link from gen.py's `result url v1-still:` line (or `publish.upload()` the finished still).
+  2. the clip: `"$BD_PY" scripts/gen.py <run> video v1 --prompt-file F --start <https still link> --duration 5`. It runs the ledger and the spend step, then polls until the mp4 is ready (each poll can take a minute; a clip takes 2 to 8 minutes, so work on other steps meanwhile) and saves `<run>/gen/raw/v1.mp4`.
+  3. host: put the `result url v1:` link gen.py prints in `brand.json` `assets` for the video key (yobo already hosts it; do not run step 6.7's Higgsfield upload). Make the poster with `"$BD_PY" scripts/finish.py poster <run>/gen/raw/v1.mp4 <run>/gen/v1.jpg`.
+  Only a refused or failed clip (gen.py exits with the reason) falls back to its poster image as the asset; say which and why in the report.
+- **Slug: the merchant's, from the job inputs.** `init.py` and `publish.py` read `<job dir>/outreach-inputs.json` (or `BRAND_DECK_INPUTS_FILE`): the slug is `inputs.slug`, else the slugified merchant name. Write that same value as `brand.json` `slug`; `publish.py` refuses any other (a `-2` suffix is allowed). Never a contact's or person's name. `--name` is the merchant (business) name.
 
 ## Ground rules
 
