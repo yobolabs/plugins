@@ -120,6 +120,11 @@ The card shows it as `failure_code`. A spend refusal alone is not a failure.
 
 ## Proving an outreach job on prod
 
+A proof counts only for the plugin version the job session loaded. A session loads plugins when it starts, so read
+the yobolabs cache version from the brand-deck path the job session read; a job started before the fix's version was
+installed proves the old text, and the proof waits for a new job. Never update the marketplace from the job or the
+proof session: the install job does that.
+
 Prod targets exclude every test org (`outreach.excluded_org_ids`; the targets route answers 422 `not_qualified` for one), so a prod proof plan that names a test org cannot run. The first prod card needs a real qualified merchant picked by the outreach stakeholder (the business owner, through their desk), asked before the prod cut; the deck stays internal (card to QA, nothing sent).
 
 ## Never
