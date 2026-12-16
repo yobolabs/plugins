@@ -51,6 +51,7 @@ def api(method, path, body=None, timeout=280):
 
 
 def upload(path):
+    path = pathlib.Path(path)  # callers pass a str or a Path
     if path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".svg", ".webp", ".gif"):
         sys.exit(f"{path.name}: the Slides upload takes images only. Host the video elsewhere (see SKILL.md step 6) and put its https link in brand.json assets.")
     data = path.read_bytes()
