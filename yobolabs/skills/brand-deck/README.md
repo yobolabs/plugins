@@ -17,8 +17,9 @@ Unzip anywhere the agent can read and run files. Tell it: "Read `brand-deck/SKIL
 
 1. **Python 3.10 or newer**, then in the `brand-deck` folder:
    ```
-   pip install -r requirements.txt
+   bash scripts/bootstrap.sh      # makes one venv (~/.cache/brand-deck/venv) and installs requirements.txt into it; prints its python path
    ```
+   Use that python for every script (`"$(bash scripts/bootstrap.sh)" scripts/config.py`). Plain `pip install -r requirements.txt` also works on a machine whose Python is not externally managed.
 2. **ffmpeg** on your path (needed for the 3 videos). Windows: `winget install Gyan.FFmpeg`. Mac: `brew install ffmpeg`.
 3. **Google Chrome** installed (the audit draws its phone cards with it).
 4. **Keys.** Copy `.env.example` to `.env` (in the `brand-deck` folder, or in the folder you run your agent from) and fill it in:
@@ -34,7 +35,7 @@ Unzip anywhere the agent can read and run files. Tell it: "Read `brand-deck/SKIL
 6. **Ops shared drive (optional).** If Google Drive for desktop is running and you can see `Shared drives/Ops/CSM`, client folders are written there. If not, they are written to `brand-deck-work/clients/` in the folder you run from.
 7. Check it:
    ```
-   python scripts/config.py
+   "$(bash scripts/bootstrap.sh)" scripts/config.py
    ```
    Every key should say `set`.
 

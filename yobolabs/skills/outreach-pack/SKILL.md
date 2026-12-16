@@ -21,30 +21,55 @@ Yobo's draft route is the only thing that moves the card. **You never send a mes
 No base in `job.json` → stop with the verdict `no_yobo_base`. Never guess a host. A 401 `credential_expired`
 means the job is no longer open: stop, do not retry. `{jobId}` is this card's job id; never put another job's id in a path.
 
-**No keys in the job env.** No slides key, Apify token, Higgsfield key or internal key. Set these two for brand-deck and
-it calls slides, Apify and generation through yobo's job-credential proxy:
+**No keys in the job env.** No slides key, Apify token, Higgsfield key or internal key. brand-deck calls slides, Apify and
+generation through yobo's job-credential proxy, driven by these env vars. **job-intake sets them before the session starts
+(OUT-BT): read them from the env first** and only when one is absent derive it as below:
+
+| Env var | Derived when absent |
+|---|---|
+| `BRAND_DECK_PROXY_BASE` | `<yobo base>/api/v1/internal/outreach/jobs/<jobId>/proxy` |
+| `BRAND_DECK_JOB_CRED_FILE` | `<job dir>/job-credential` |
+| `BRAND_DECK_WORK` | `<job dir>/brand-deck` (runs, ledger and spend facts live here) |
+| `CSM_ROOT` | `<job dir>/clients` (client folder; not a shared drive in a job) |
 
 ```bash
-export BRAND_DECK_PROXY_BASE="<yobo base>/api/v1/internal/outreach/jobs/<jobId>/proxy"
-export BRAND_DECK_JOB_CRED_FILE="<job dir>/job-credential"
-export BRAND_DECK_WORK="<job dir>/brand-deck"      # runs, ledger and spend facts live here
-python <brand-deck>/scripts/config.py              # must say "job mode"
+export BRAND_DECK_PROXY_BASE="${BRAND_DECK_PROXY_BASE:-<yobo base>/api/v1/internal/outreach/jobs/<jobId>/proxy}"
+export BRAND_DECK_JOB_CRED_FILE="${BRAND_DECK_JOB_CRED_FILE:-<job dir>/job-credential}"
+export BRAND_DECK_WORK="${BRAND_DECK_WORK:-<job dir>/brand-deck}"
+export CSM_ROOT="${CSM_ROOT:-<job dir>/clients}"
 ```
+
+**Find brand-deck's SKILL.md** by the newest plugin cache path, not by a fixed version folder (the cache path changes on every
+plugin version), and **Read it** with the file reader. Do not call `Skill()` for it:
+
+```bash
+BD_SKILL="$(ls -t ~/.claude/plugins/cache/*/*/*/skills/brand-deck/SKILL.md 2>/dev/null | head -1)"   # newest by mtime
+BD_DIR="$(dirname "$BD_SKILL")"                   # <brand-deck>: every "scripts/..." path is under here
+```
+Empty `BD_SKILL` → failure `audit_failed` with the reason "brand-deck skill not found in the plugin cache".
 
 Higgsfield MCP is not used in the job: images and videos go through brand-deck's `scripts/gen.py`.
 
 ## Steps
 
-1. **Read inputs.** `python <job_intake.py> outreach-inputs <job dir>` writes `<job dir>/outreach-inputs.json`
+0. **Bootstrap brand-deck's python (first step, every job).** Bare `python` on the job Mac can be Python 2 and bare `pip` is refused
+   (externally managed). Build or reuse the one venv, and run every brand-deck script with it:
+   ```bash
+   BD_PY="$(bash "$BD_DIR/scripts/bootstrap.sh")"   # prints the venv python path; idempotent; re-run it in any shell call that lost BD_PY
+   cd "$BD_DIR" && "$BD_PY" scripts/config.py        # must say "job mode"
+   ```
+   `bootstrap.sh` failing (no `python3` 3.10+, install error) → failure `audit_failed` with its last stderr line as the reason.
+   Never `pip install` anywhere else. Use `python3` (never bare `python`) for `job_intake.py`.
+1. **Read inputs.** `python3 <job_intake.py> outreach-inputs <job dir>` writes `<job dir>/outreach-inputs.json`
    (`{targetOrgId, merchantName, slug, website, instagram, dna}`). Read only; never write to the target org.
    Take the merchant link: the `instagram` handle (as `https://www.instagram.com/<handle>/`), else `website`.
    No link of either kind → failure `no_merchant_link` (see On any failure). Business DNA (`dna`) is a source for the
    brand's name, logo, category, city and menu: tag those "Business DNA".
-2. **Run brand-deck end to end** on that link, following its SKILL.md (job mode section) with **no questions**: its
+2. **Run brand-deck end to end** on that link, following its SKILL.md (Read it from `$BD_SKILL`; job mode section) with **no questions**, every script via `"$BD_PY"`: its
    ground rules, steps 1 to 10 and its ledger cap (9 images + 3 videos, USD 10) apply unchanged. Use `slug` from the
    inputs as `--name`'s slug seed so the deck slug is the merchant's.
 3. **Spend step before every paid call.** Every audit run, image and video is charged in credits (Sean m1620).
-   `spend.py <run> audit 1.7 "social audit"` before `run_audit.py`; `gen.py` calls the step for each image and video itself
+   `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"` before `scripts/run_audit.py`; `gen.py` calls the step for each image and video itself
    (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
    **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
    yet) goes into `<run>/spend-facts.jsonl` and into the verdict; keep working. The brand-deck ledger cap still stops generation.
@@ -52,7 +77,7 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
    whose host is `deck.pages.yobolabs.ai` and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
    unverified publish, is failure `publish_failed`; never hand that url over.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://deck.pages.yobolabs.ai/proto/<slug>"}`,
-   then `python <job_intake.py> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
+   then `python3 <job_intake.py> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
    - 502 `card_move_failed` → yobo recorded it; stop, do not retry in a loop.
@@ -64,7 +89,7 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
 
 ## On any failure
 
-`python <job_intake.py> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
+`python3 <job_intake.py> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
 Codes: `no_yobo_base`, `no_merchant_link`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
 The card shows it as `failure_code`. A spend refusal alone is not a failure.
 

@@ -19,23 +19,27 @@ All paths below are relative to this skill's folder. `<run>` means the run folde
 
 ## Before the first run on a machine
 
+One venv holds everything the scripts import. Build or reuse it (a no-op when ready; run it again at the top of any shell call that has lost `BD_PY`):
 ```bash
-python scripts/config.py
+BD_PY="$(bash scripts/bootstrap.sh)"     # prints the venv python path (default ~/.cache/brand-deck/venv, or $BRAND_DECK_VENV)
+"$BD_PY" scripts/config.py
 ```
+Every command below is written with `"$BD_PY"`. Never run a script with bare `python` (it can be Python 2) and never use bare `pip`: both can hit the wrong interpreter or an externally managed one. If `bootstrap.sh` fails, say what it printed in the report and stop (rule 4 under "When to stop").
+
 It shows the work folder, the client folder and which keys are set (never their values). Anything `MISSING`: stop and tell the person to follow `README.md`. Do not ask them to paste a key into the chat; keys go in the `.env` file.
 
 What this skill needs from the agent platform it runs on:
-- **Shell + Python 3.10+** with `pip install -r requirements.txt`, and `ffmpeg` on the path (videos only).
+- **Shell + `python3` 3.10+** (`scripts/bootstrap.sh` makes the venv and installs `requirements.txt` into it), and `ffmpeg` on the path (videos only).
 - **Image and video generation.** Written for the Higgsfield connector (GPT Image 2.6 for images, MAGI-2 for clips). If Higgsfield is not connected, use whatever image tool the platform has, with the same method in step 6. With no image tool at all: use the brand's real photos with the headline set in type, make no videos, and say so in the report.
 - **A browser tool** to look at the built page (step 7). With none, rely on `deck.py`'s own checks and say the visual check was skipped.
 - **Web search / fetch** for the competitor and calendar research.
 
 ## Job mode (an outreach job session)
 
-When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the skill runs inside a yobo outreach job and holds no keys. `python scripts/config.py` says "job mode". Then:
+When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the skill runs inside a yobo outreach job and holds no keys. `"$BD_PY" scripts/config.py` says "job mode". Then:
 - Slides upload and publish (`publish.py`) and Apify (`run_audit.py`) call the yobo job-credential proxy with the job credential. Nothing else changes.
-- Higgsfield is not connected. Every image and video goes through `python scripts/gen.py <run> image|video <id> --prompt-file F ...` (see its header), which runs ledger `can`, the yobo spend step, the generation and ledger `add`, in that order.
-- Before the audit, run `python scripts/spend.py <run> audit 1.7 "social audit"`.
+- Higgsfield is not connected. Every image and video goes through `"$BD_PY" scripts/gen.py <run> image|video <id> --prompt-file F ...` (see its header), which runs ledger `can`, the yobo spend step, the generation and ledger `add`, in that order.
+- Before the audit, run `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"`.
 - A spend refusal prints `SPEND REFUSED` and is written to `<run>/spend-facts.jsonl`. It is a fact for the report, never a reason to stop.
 - Hosts can be set with `BRAND_DECK_SLIDES_BASE`, `BRAND_DECK_LIVE_BASE`, `BRAND_DECK_APIFY_BASE` (defaults are today's hosts). See `scripts/seams.py`.
 - Videos: the proxy has no video host. Use the poster image as the asset and say so in the report (step 6.7).
@@ -65,16 +69,16 @@ From the link, find: brand name, Instagram handle, website, city and country, wh
 
 ### 2. Folders
 ```bash
-python scripts/init.py --name "<Brand>" --ig <handle> --site <site> --market US --category "F&B" --status Prospect
+"$BD_PY" scripts/init.py --name "<Brand>" --ig <handle> --site <site> --market US --category "F&B" --status Prospect
 ```
 It prints the run folder, the client folder and the audit root. An existing client folder is reused and nothing in it is overwritten. If one exists, read its files first: they hold what we already know.
 
 ### 3. Audit
 Write a one-row `<run>/brands.csv` (columns as in `scripts/audit/brands.example.csv`; `maps` is the place name plus city, `yelp` the Yelp page link when there is one), then:
 ```bash
-python scripts/run_audit.py <run>      # Instagram, TikTok, ads, Maps, Yelp + score + phone cards (about USD 0.10 of Apify)
+"$BD_PY" scripts/run_audit.py <run>      # Instagram, TikTok, ads, Maps, Yelp + score + phone cards (about USD 0.10 of Apify)
 ```
-It prints the audit folder. Check the Maps match is the right place. Open `story.json` there; if it lists `todo` stats, fill them from the reviews in the raw files and run `python scripts/run_audit.py <run> --visual` again.
+It prints the audit folder. Check the Maps match is the right place. Open `story.json` there; if it lists `todo` stats, fill them from the reviews in the raw files and run `"$BD_PY" scripts/run_audit.py <run> --visual` again.
 - **Fewer than three phone cards** (no Yelp, no TikTok, common in Indonesia): build the third panel from what you can read, for example the booking or ordering path: is there a link in bio, do captions ask for a booking, how fast is the reply promise. Use a screenshot of their own latest post as its image.
 - **Online-only brand (no shop to visit)**: in `brands.csv` write `none` in the `maps` column so no place or Yelp lookup runs, and `website` in `sell_dest` (the allowed values are `website`, a marketplace name, or delivery apps such as `gofood;grabfood`). Its three panels are Instagram, TikTok, and the shop: product page rating, review count, price, offer. Build the shop phone image from the real product page.
 - **Logo is an SVG or only on the pack**: take the wordmark from the site header or favicon, make it a transparent PNG, and check it reads on a dark page.
@@ -133,9 +137,9 @@ Icons are Phosphor names such as `ph-star`, `ph-instagram-logo`, `ph-calendar-ch
 ### 6. Make the 12 assets (USD 10 cap)
 Budget on Higgsfield: image 1.25 credits, video still 1.25 + 5 second clip 12.5. The full set is about 53 credits, about USD 3. The cap is 166 credits. On another image tool, enter its real cost in USD divided by 0.06 as "credits".
 ```bash
-python scripts/ledger.py <run> can 1.25 "p1 office party"     # exit 1 = stop, do not generate
-python scripts/ledger.py <run> add 1.25 "p1 office party" <job_id>
-python scripts/ledger.py <run> status
+"$BD_PY" scripts/ledger.py <run> can 1.25 "p1 office party"     # exit 1 = stop, do not generate
+"$BD_PY" scripts/ledger.py <run> add 1.25 "p1 office party" <job_id>
+"$BD_PY" scripts/ledger.py <run> status
 ```
 Method (reference-pack):
 1. Layout reference: the brand's own best-performing post. One idea per image, always with a headline.
@@ -144,29 +148,29 @@ Method (reference-pack):
 3. Make all 9 in one visual style (same type, same colour, same crop) so the grid reads as one brand. Send the 9 jobs together, then wait.
 4. Look at every result. Wrong text, garbled label or a product that no longer looks like theirs: fix the prompt and redo once (check `can` first). Still wrong: use the real photo with the headline set in type instead.
    **People are the product (makeup artist, salon, clinic, trainer, tailor): do not generate the images at all.** Models redraw faces, and a redrawn client is not her work. Set the headline in type on the real photo instead:
-   `python scripts/typeset.py <run>/photos/work-1.jpg <run>/gen/p1.jpg --label "SOFT GLAM" --head "Lembut dan rapi," --sub "tanpa berlebihan" --handle "@brand" [--before <run>/photos/before.jpg] [--font <run>/fonts/Head.ttf --font2 <run>/fonts/Script.ttf]`
+   `"$BD_PY" scripts/typeset.py <run>/photos/work-1.jpg <run>/gen/p1.jpg --label "SOFT GLAM" --head "Lembut dan rapi," --sub "tanpa berlebihan" --handle "@brand" [--before <run>/photos/before.jpg] [--font <run>/fonts/Head.ttf --font2 <run>/fonts/Script.ttf]`
    Download two Google Fonts that match their feed into `<run>/fonts/`. The same tool is the fallback for any image that came back wrong twice.
-5. `python scripts/finish.py image <run>/gen/raw/p1.png <run>/gen/p1.jpg --logo <run>/photos/logo.png --pos br` pastes the real logo and exports 1080x1350.
+5. `"$BD_PY" scripts/finish.py image <run>/gen/raw/p1.png <run>/gen/p1.jpg --logo <run>/photos/logo.png --pos br` pastes the real logo and exports 1080x1350.
 6. Videos: make a 9:16 still the same way, then a 5 second clip of it (MAGI-2: slow push-in, steam, pour, product motion without hands). No music. Then
    The three start stills cost 1.25 credits each. A clip can take 2 to 8 minutes: keep working on other steps while it runs.
    Clips of real people drift: use a slow push-in only, compare the last frame with the first, and trim the clip where the face starts to change. If it changes within 2 seconds, use the still as a poster instead.
-   `python scripts/finish.py video <run>/gen/raw/v1.mp4 <run>/gen/v1.mp4 --logo <run>/photos/logo.png --end "<one line>"` and `python scripts/finish.py poster <run>/gen/v1.mp4 <run>/gen/v1.jpg`.
+   `"$BD_PY" scripts/finish.py video <run>/gen/raw/v1.mp4 <run>/gen/v1.mp4 --logo <run>/photos/logo.png --end "<one line>"` and `"$BD_PY" scripts/finish.py poster <run>/gen/v1.mp4 <run>/gen/v1.jpg`.
 7. **Host the videos.** The Slides upload takes images only. Put each finished mp4 on a public https link and write that link in `brand.json` `assets` for the video key (keep the local path under `video_files`). With Higgsfield: `media_upload` (video/mp4), `curl -X PUT` the file to the upload link, `media_confirm`, (the PUT must send the headers `Content-Type: video/mp4` and `If-None-Match: *`), then use the returned link. No way to host a video: use its poster image as the asset and say so in the report.
 8. At the end, compare the ledger with the generation tool's own usage list. On a shared account count only this run's jobs.
 Higgsfield tip: reference photos can be uploaded with `publish.upload()` and passed to `media_import_url` as links.
 
 ### 7. Build and check
 ```bash
-python scripts/deck.py <run>            # preview build; stops on dashes, missing fields or files
-python -m http.server 8793 --directory <run>/out     # then open http://localhost:8793/index.html
+"$BD_PY" scripts/deck.py <run>            # preview build; stops on dashes, missing fields or files
+"$BD_PY" -m http.server 8793 --directory <run>/out     # then open http://localhost:8793/index.html
 ```
 Check on desktop and on phone size (375 wide): every slide fits, no broken images, every calendar day opens its post with the right caption, videos play, text is readable on the accent colour, the brand's own row and bar are highlighted. Do not press Like or Dislike while testing: it writes to the real votes sheet. Fix and rebuild until clean. Stop the preview server you started.
 Check at 1440 x 900, at 1024 x 768 and at 375 wide. Screenshots can lag behind a slide change: wait a second, or measure positions instead of trusting one screenshot.
 
 ### 8. Publish
 ```bash
-python scripts/publish.py <run> --dry   # shows what will be uploaded
-python scripts/publish.py <run>         # uploads, creates the deck on the deck site, publishes, verifies, copies files to the client folder
+"$BD_PY" scripts/publish.py <run> --dry   # shows what will be uploaded
+"$BD_PY" scripts/publish.py <run>         # uploads, creates the deck on the deck site, publishes, verifies, copies files to the client folder
 ```
 It prints `published and verified: <url>` only after the public link really opens. If it adds a NOTE that the page is not on the deck site, `SLIDES_ADMIN_KEY` is missing: report the link as internal only. To change a live deck later, edit the JSON and run `publish.py` again; it updates the same deck.
 
@@ -186,7 +190,7 @@ If the assets show real people (clients, staff), add one line: consent for reusi
 1. The link does not lead to one clear business (dead link, private account, several brands). Say what you found and ask for the right link.
 2. `ledger.py can` says STOP. Finish the deck with the assets that exist, real photos for the rest, and say so in the report.
 3. `publish.py` says the slug already exists and this run did not make it. Do not overwrite. Report it.
-4. A key is missing. Say which one (by name) and point to `README.md`.
+4. A key is missing. Say which one (by name) and point to `README.md`. Same for `bootstrap.sh` failing (no `python3` 3.10+, or the install fails).
 
 ## Gotchas
 - Instagram CDN links expire within days: download photos in step 3, never hot-link them.
