@@ -126,6 +126,7 @@ installed proves the old text, and the proof waits for a new job. Never update t
 proof session: the install job does that.
 
 Prod targets exclude every test org (`outreach.excluded_org_ids`; the targets route answers 422 `not_qualified` for one), so a prod proof plan that names a test org cannot run. The first prod card needs a real qualified merchant picked by the outreach stakeholder (the business owner, through their desk), asked before the prod cut; the deck stays internal (card to QA, nothing sent).
+An org that already has a target is also not qualified while `outreach.cooloff_days` holds that target inside its window, and always when the row is blank (`cooloff`): pick an org with no prior target.
 
 ## Never
 
