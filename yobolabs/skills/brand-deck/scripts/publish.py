@@ -22,7 +22,13 @@ UA = "brand-deck/1.0"
 from config import env  # noqa: E402
 
 
-DECK_SITE = "cb58e443-4d13-4464-9ffc-92a9e80c2003"   # site "deck" = deck.pages.yobolabs.ai
+def deck_site():
+    """The Slides site id a new deck is created on (the "deck" site, deck.pages.yobolabs.ai).
+    In an outreach job the yobo proxy sets siteId itself (config row outreach.deck_site_id), so none is sent.
+    Outside a job it comes from BRAND_DECK_SITE_ID (env or .env); an id is never written in this public repo."""
+    if seams.proxy_on():
+        return None
+    return env("BRAND_DECK_SITE_ID")
 
 
 def apps_key():
@@ -120,8 +126,9 @@ def main():
     meta_p = run / "deck.json"
     meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
     if not meta.get("id"):
-        code, r = api("POST", "/api/v1/prototypes", {"name": B["name"], "slug": B["slug"], "language": "html", "html": html, "siteId": DECK_SITE,
-                                                     "description": f"{B['name']} x Yobo: audit and {d.P['month']} plan"})
+        code, r = api("POST", "/api/v1/prototypes", dict({"name": B["name"], "slug": B["slug"], "language": "html", "html": html,
+                                                     "description": f"{B['name']} x Yobo: audit and {d.P['month']} plan"},
+                                                    **({"siteId": site} if (site := deck_site()) else {})))
         if code == 409:
             sys.exit(f"A deck with the name or slug '{B['slug']}' already exists and was not made by this run. "
                      f"Not overwriting it. Set a different brand.slug (for example {B['slug']}-2) or ask Garda.")

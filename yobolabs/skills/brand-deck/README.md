@@ -29,6 +29,7 @@ Unzip anywhere the agent can read and run files. Tell it: "Read `brand-deck/SKIL
    | `APIFY_TOKEN` | Reads Instagram, TikTok, Google Maps, Yelp | Apify console, Settings, API and Integrations. Ask your lead for the team token. |
    | `API_KEY` | Uploads images to Slides | CRM (crm.yobolabs.ai), profile menu, API Keys |
    | `SLIDES_ADMIN_KEY` | Creates the deck on the deck site and publishes it | Same place. The key needs the app (prototype) and site permissions. Ask your lead if yours cannot see sites. |
+   | `BRAND_DECK_SITE_ID` | The deck site a new deck is created on (deck.pages.yobolabs.ai) | Ask your lead. Not needed inside an outreach job: the job sets it. |
 
    Never paste a key into a chat. Never commit `.env` to git.
 5. **Image and video generation.** Connect Higgsfield in your agent (Claude: Settings, Connectors, Higgsfield). The skill uses about 50 credits a run. No Higgsfield: the agent uses whatever image tool it has, or real photos with the headline in type and no videos.
