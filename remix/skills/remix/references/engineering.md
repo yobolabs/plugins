@@ -768,7 +768,7 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 - Worker swaps lose in-flight jobs: a draining container can claim a job and die. The re-delivery sees a fresh claim and must hand it back, not answer busy. Read both containers' logs until the old one is gone.
 - A limit or gate that fires writes a run-ledger row (step, key, cause with its score), not only a log, so a daily count can come from the database. Logs disappear with their containers.
 - Cadra structured output has no optional keys: a new output field is always present, empty when unused. Every reader strips it before the function version flips. The script schema is strict, so one unknown key means no stored script. The writers' merchant-view trailer is stripped the same way.
-- REMIX_REFUSALS_OFF softens every run guard, including the merchant-press check on paid phases. Merchant-charged edges must never be softened. Check any new "refusals off" switch for money edges.
+- No run guard is softened on a merchant-charged edge: the merchant-press check on paid phases always runs, and any change that relaxes a guard is checked for money edges first.
 - The refusals switch does not reach the gates in the tools module. Never assume a new gate is off on prod because the variable is set.
 - A park or set-aside must keep open asks open and write a ledger row. Any path that closes an ask leaves a record (a ledger row or a line), never only a closed time.
 - A failed job kept in run state can read as the failure of a later tap, and delivery dedupe by job id then silences the stop line. Match each failure to the tap that caused it.

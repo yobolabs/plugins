@@ -153,7 +153,7 @@ DDL), `hasConnector`.
 **The preview gate** (`_components/definition-editor.tsx`): Activate is unavailable until the
 audience currently in the form has been previewed; editing any audience control withdraws
 activation and invalidates the preview, and forces `isActive` false on the same edit — a
-switch left checked while disabled still submits `isActive: true`. The mistake this stops is
+box left checked while disabled still submits `isActive: true`. The mistake this stops is
 not "ops forgot to preview", it is previewing twelve merchants, widening, and activating
 against four thousand paid runs. A stale preview that survives an edit is worse than none,
 because the number it reports is one ops has every reason to trust.
