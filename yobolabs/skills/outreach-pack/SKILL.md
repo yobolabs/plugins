@@ -89,6 +89,9 @@ hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `G
    whose host is the job environment's deck site and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
    unverified publish, is failure `publish_failed`; never hand that url over.
    - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
+    - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
+      `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
+      `slug <slug> already live from an earlier run; published as <slug>-2`.
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://<deck host>/proto/<slug>"}`,
