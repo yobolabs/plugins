@@ -73,6 +73,9 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
    (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
    **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
    yet) goes into `<run>/spend-facts.jsonl` and into the verdict; keep working. The brand-deck ledger cap still stops generation.
+   - After the audit, before any generation: when the bio or the newest posts say the business closed or was sold, or the
+     newest post is over 12 months old and the website does not resolve, stop with failure `business_closed` and the
+     evidence in the reason.
 4. **Publish** with brand-deck's `publish.py` (through the proxy). Use only a url it prints after `published and verified:`
    whose host is the job environment's deck site and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
    unverified publish, is failure `publish_failed`; never hand that url over.
@@ -93,7 +96,7 @@ Higgsfield MCP is not used in the job: images and videos go through brand-deck's
 ## On any failure
 
 `python3 <job_intake.py> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
-Codes: `no_yobo_base`, `no_merchant_link`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
+Codes: `no_yobo_base`, `no_merchant_link`, `business_closed`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
 The card shows it as `failure_code`. A spend refusal alone is not a failure.
 
 ## Never

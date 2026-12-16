@@ -86,6 +86,7 @@ It prints the audit folder. Check the Maps match is the right place. Open `story
 - **Hidden likes**: when most posts hide likes the audit marks engagement as unknown. Show it as hidden with no target, and compare on posting pace and booking wording instead.
 - **Collab posts**: count posting pace on all grid posts, and show "N of 12 from their own account" as its own row.
 - **Maps matched the parent or sister business**: accept it only if their bio or site ties the two together, and say so in the source line.
+- **Maps or Yelp found by name alone**: after the collect, check the Yelp and Maps names and city match the brand. A mismatch is dropped from every panel and noted in the source line. When the city is unknown, write `none` in the `maps` column.
 - On Windows set `PYTHONIOENCODING=utf-8` before running any script that prints captions.
 Then:
 - Copy the three most telling `phone_<key>.png` files to `<run>/shots/`.
