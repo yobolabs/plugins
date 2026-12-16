@@ -33,6 +33,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 - The web chat polls only while its tab is in front. Bring the tab to the front before waiting on a reply.
 - A draft or final video that fails with a provider HTTP 400 shows "This video isn't working out" with no progress line before it. Check the run record, not the chat.
 - A Theme Pack flag or finding proof runs on a FINAL: make one final from a flagged draft. Drafts never show findings (views.ts runItemView shows them on final, ready jobs only), so a draft viewer without a finding is not a FAIL.
+- A Theme Pack draft renders only on the accounts in `ads_gen.theme_pack.draft_image_accounts` (no row: the default chain, logged). A no-fallback proof reads each draft item's rendered provider and attempt count; a happy-path run does not prove the all-accounts-fail path.
 - A no-photo product proof names its path in the brief before any paid step: the web picker refuses a photo-less product (that refusal is the web proof); chat research fills a photo on any org with web or IG presence; the failed-tile path needs an org with nothing findable.
 
 ## Gallery use resumes runs: one open run per proof org
@@ -75,6 +76,7 @@ Web login for a WhatsApp test phone's own org: mint a dev chat-entry link throug
 A Theme Pack proof of the copy layers (headline, support, CTA) runs on a NEW drafts run, whose writer writes the copy.
 A draft Edit or Vary keeps the source item's copy: her note is read into logo, text-box and picture changes only, so it
 proves nothing about text fit.
+A copy layer that does not fit at its floor size is left out and listed on the item's check as `textDropped` (its unfit roles). A headline-at-least-support proof needs a draft that drew the support line: a draft with support in `textDropped` proves nothing about it.
 
 ## Lane proofs read by the lane owner
 
