@@ -110,7 +110,7 @@ sign-in, no Cadra key field; how it is wired: lab manual → "Where it runs"). N
 or ask anyone to paste a key. Its defaults are the product defaults unless the owner said otherwise
 and the quote is on file. A spec, story or "parity: Left" row that diverges from the lab is a BUG in the port: fix the
 port to match the lab, never a silent default (that is how the ad's own music, per-shot line drawings and the
-breakdown view all shipped off). **It is never a question to the owner**. **Nothing is decided by
+breakdown view all went missing). **It is never a question to the owner**. **Nothing is decided by
 code**. What a remix does comes
 from our written expertise: the principles (`HOW-REMIX-WORKS.md` §A), this skill, the lab manual and the owner's quoted
 rules. Code, the lab page's code included, only carries that out. "The code does X" is never a reason for X. Where code

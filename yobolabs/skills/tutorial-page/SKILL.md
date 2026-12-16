@@ -195,7 +195,7 @@ Site dropdown, click Create Landing Page, then `lp set-content` the new id. The 
 ## Critical rules
 
 - **Draft only.** `publish` = public page. Never without explicit approval in this conversation.
-- **Only live features.** Dev-only work stays off the page.
+- **Only live features.** Dev-only work is left out of the page.
 - **Claims match the product.** If the owner says it is broken, drop the section. Don't soften it.
 - **One shot per step.** A step with no visual is not done.
 - **Readable or it does not ship.** Small viewport, cropped to the action, one numbered ring,

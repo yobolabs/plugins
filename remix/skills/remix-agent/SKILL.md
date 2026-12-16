@@ -41,7 +41,7 @@ Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical ru
   merchant sees it. A source ad is optional: a script becomes the brief and runs the same pipeline. Every way in
   becomes a template, the one plan on the run record. The lab's defaults are the product defaults.
 - Harm guarded: a check that invents its own target, or a spec that silently diverges from the lab, ships a video
-  nobody agreed to (that is how the ad's own music and per-shot line drawings shipped off).
+  nobody agreed to (that is how the ad's own music and per-shot line drawings went missing).
 - Example: a 2 s scene carrying a 10 s beat is caught on the storyboard, not after the paid render.
 - **A bad storyboard means a bad video.** The video model copies the storyboard: a wrong product, panel count, stray old product or wrong person on the grid becomes the video. Fix every storyboard fault at the storyboard (prompt, inputs, review, redraw) before any video part starts, never "later in the video".
 

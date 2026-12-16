@@ -115,7 +115,7 @@ Second by second, never one frame per scene: 1 fps strip, source over result; ag
 
 One Cadra AI function (`remix_qa_review`) checks the storyboards, each made part and the final joined video **next to
 the original ad's own frames**, so a fault the original also shows passes. The reviewer is the AI function named by yobo config
-`ads_gen.remix_qa_function_key` (a value, not an on/off switch; never blank it to turn QA off). Order of fixes: free first (re-trim at the join,
+`ads_gen.remix_qa_function_key` (a function key value, not a way to disable QA; never blank it to skip QA). Order of fixes: free first (re-trim at the join,
 redraw a storyboard), then ONE paid re-render of a part per approved go (our cost; the cap has a `LIMITS.md` row),
 then hold the video and ask the merchant ONE question with [Remake it] / [Keep it]. A fixed video reaches the chat with
 exactly one plain fix line, never a list of checks.
