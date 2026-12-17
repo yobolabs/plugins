@@ -12,6 +12,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 - A fresh test contact is any fictional digits used as `phone_number`. It gets its own conversation and auto onboarding.
 - Onboarding needs about 12 min of answers before a business exists: name, topics, spend, Instagram handle, website. A phone with no business answers "Can you make me a video ad?" with onboarding, not with ready ads.
+- The first inbound message to a new conversation shows the business picker, and the agent does not read it. Send the test message again after the conversation is bound to the agent.
 
 ## Open remix swallows new input
 
@@ -82,3 +83,8 @@ A copy layer that does not fit at its floor size is left out and listed on the i
 ## Lane proofs read by the lane owner
 
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
+
+## Grading an ad ask
+
+- Find the `ad_requests` row created after the ask time, and check that each job's request id matches it. A repeated or reworded ask in the same chat can reuse an older staged request and start paid work without a Make ads tap.
+- To test the photo judge as down, use a unit test or code-level fault injection. A system_config key cannot do it: an unknown function key still runs the judge, and `ads_research.photo_qc_timeout_ms` is read only by tests.
