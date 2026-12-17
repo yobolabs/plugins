@@ -147,7 +147,6 @@ Answer each yes or no. A "no" is a fail, and the harm is listed.
 
 ## 5. Common mistakes
 
-- A product shown worn or in use appears only on the person. Never repeat the same product flat, boxed or floating beside them in the same ad: that is two focal subjects and reads as a collage. Why: the viewer sees two products where there is one, and the ad looks assembled, not shot.
 **General photography**
 - Product too small, or the frame filled with the room instead of the food.
 - Wrong angle: tall drinks and burgers shot from above, flat pizzas from eye level.

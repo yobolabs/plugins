@@ -14,6 +14,11 @@ never present them as platform rules.
 1. **One focal point, one message, little text on the picture.** One hero (product or person) and one idea per ad;
    one headline of 3-7 words, at most one support line, one CTA; long copy goes in the caption. Why: scattered
    layouts and dense text lose attention in a feed. → references/layout-composition.md, references/typography.md
+   The picture prompt is the full art direction: it names the one subject and how it is shown (worn, held, in use or
+   alone), who is in frame and what they do, the set, props, light and camera, where each block of words sits and what
+   it must not cover, and the logo's place; anything not named is not drawn. Why: an image model fills every gap with
+   its own guess (a second copy of the product, text across a face), and patching each guess with a case rule grows an
+   endless list.
 2. **Readable is a number.** Text needs 4.5:1 contrast (3:1 for large text and buttons), measured on the worst pixels
    behind it, not the average. When a picture fails, move the text, then add a shade or panel. Why: an unreadable
    offer is no offer. → references/color-contrast.md
