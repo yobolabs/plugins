@@ -104,7 +104,7 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
      `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
      `slug <slug> already live from an earlier run; published as <slug>-2`.
-   - Moving an existing deck (the owner says reuse, no rebuild): no audit and no generation. The proxy refuses reading a
+   - Moving an existing deck (the merchant already has a built deck page or prototype, or the owner says reuse: never rebuild): no audit and no generation. The proxy refuses reading a
      prototype this job did not create (409 `deck_not_created`), so fetch the published html from the deck's public page and
      check it has no external script src. `publish.py` `main()` always rebuilds from `brand.json`: run `init.py` first
      (`--slug` from the inputs), save the fetched html as `<run>/out/index.html` and `<run>/out/published.html` (`copy_to_csm`
