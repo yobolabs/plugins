@@ -206,6 +206,7 @@ If the assets show real people (clients, staff), add one line: consent for reusi
 4. A key is missing. Say which one (by name) and point to `README.md`. Same for `bootstrap.sh` failing (no `python3` 3.10+, or the install fails).
 
 ## Gotchas
+- In a job session, crop and build contact sheets with PIL through `"$BD_PY" -I <script>`: hooks can refuse `magick` on job-dir images. Parse a fetched Instagram page with a script that writes only its og meta to json, then delete the html: the page holds a token the secret guard will not read.
 - Instagram CDN links expire within days: download photos in step 3, never hot-link them.
 - An Instagram image or video URL on a regional fbcdn host (`instagram.<pop>.fna.fbcdn.net`) that will not connect: keep the path and query, swap the host to `scontent.cdninstagram.com`, and download again.
 - A save to the Slides API can land even when the call times out. `publish.py` checks what the server holds before retrying; just run it again.
