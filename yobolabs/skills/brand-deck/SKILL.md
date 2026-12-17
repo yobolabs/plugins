@@ -162,6 +162,7 @@ Method (reference-pack):
    **People are the product (makeup artist, salon, clinic, trainer, tailor): do not generate the images at all.** Models redraw faces, and a redrawn client is not her work. Set the headline in type on the real photo instead:
    `"$BD_PY" scripts/typeset.py <run>/photos/work-1.jpg <run>/gen/p1.jpg --label "SOFT GLAM" --head "Lembut dan rapi," --sub "tanpa berlebihan" --handle "@brand" [--before <run>/photos/before.jpg] [--font <run>/fonts/Head.ttf --font2 <run>/fonts/Script.ttf]`
    Download two Google Fonts that match their feed into `<run>/fonts/`. The same tool is the fallback for any image that came back wrong twice.
+   On a square source photo `--ay` does nothing (the photo fills 4:5 by height), so printed titles stay. Crop the clean area first; when it is wide, place it near the top of a 4:5 canvas filled with the post's own background colour (sample a corner pixel), then typeset that. Check every result for leftover printed words.
 5. `"$BD_PY" scripts/finish.py image <run>/gen/raw/p1.png <run>/gen/p1.jpg --logo <run>/photos/logo.png --pos br` pastes the real logo and exports 1080x1350.
 6. Videos: make a 9:16 still the same way, then a 5 second clip of it (MAGI-2: slow push-in, steam, pour, product motion without hands). No music. Then
    The three start stills cost 1.25 credits each. A clip can take 2 to 8 minutes: keep working on other steps while it runs.
