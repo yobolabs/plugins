@@ -29,6 +29,8 @@ that could validate — it starts a paid job.
 
 ## Choosing
 
+A model shown only in the Higgsfield web app has no API route: the API key cannot run it (`model_not_found`), and it needs a browser session. Before planning a render, confirm the model has a route in the API docs.
+
 | Need | Model |
 |---|---|
 | Many references (storyboards + sheets + props), up to 30 s | Seedance 2.5 |
