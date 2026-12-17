@@ -102,6 +102,8 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"<the url publish.py printed>"}`,
    then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
+   - 200 `{state:"working", next:"retry", code}` → yobo took the fault as ours and asks for ONE more try: redo the step that failed (re-run publish.py for `publish_failed` or a page step, else repeat the same call) and post again once. Never a third try.
+   - 200 `{state:"needs_input", attentionCode}` → yobo parked the card for the team: stop and write the verdict naming the code. A send-back that moves the card to ai_outreach resumes the same job from the failed step; nothing is charged twice.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
    - 502 `card_move_failed` → yobo recorded it; stop, do not retry in a loop.
     - 502 with no `error` code → the call did not reach the draft route (tunnel or host down). Check `<yobo base>/api/health`;
@@ -121,6 +123,7 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
 `<job-intake.sh> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
 Codes: `no_yobo_base`, `no_merchant_link`, `business_closed`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
 The card shows it as `failure_code`. A spend refusal alone is not a failure.
+A posted failure gets the same two answers as step 5: an our-side code first answers `next:"retry"` (one more try), then `needs_input`.
 
 ## Proving an outreach job on prod
 
