@@ -16,7 +16,7 @@ Yobo's draft route is the only thing that moves the card. **You never send a mes
 |---|---|---|
 | Job credential | `<job dir>/job-credential` (0600; expiry in `job-credential.expires`) | The only credential. brand-deck's scripts read the file themselves; never print, echo or copy the token. |
 | Yobo base | `<job dir>/job.json` `base` (the task also names it as `yobo_base`) | origin of every yobo call: `<yobo base>/api/v1/internal/outreach/jobs/{jobId}/…` |
-| Intake helper | `job_intake.py` (tools skill slack-intake `scripts/`; the task names its path) | `outreach-inputs` and `outreach-draft`: they use the job credential without the token reaching your commands. |
+| Intake helper | `job-intake.sh` (tools skill slack-intake `scripts/`; the task names its path; `job_intake.py` run alone cannot import its modules) | `outreach-inputs` and `outreach-draft`: they use the job credential without the token reaching your commands. |
 
 No base in `job.json` → stop with the verdict `no_yobo_base`. Never guess a host. A 401 `credential_expired`
 means the job is no longer open: stop, do not retry. `{jobId}` is this card's job id; never put another job's id in a path.
@@ -64,8 +64,8 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    cd "$BD_DIR" && "$BD_PY" scripts/config.py        # must say "job mode"
    ```
    `bootstrap.sh` failing (no `python3` 3.10+, install error) → failure `audit_failed` with its last stderr line as the reason.
-   Never `pip install` anywhere else. Use `python3` (never bare `python`) for `job_intake.py`.
-1. **Read inputs.** `python3 <job_intake.py> outreach-inputs <job dir>` writes `<job dir>/outreach-inputs.json`
+   Never `pip install` anywhere else. Call the intake helper through `job-intake.sh`, never `python3 job_intake.py` directly.
+1. **Read inputs.** `<job-intake.sh> outreach-inputs <job dir>` writes `<job dir>/outreach-inputs.json`
    (`{targetOrgId, merchantName, slug, website, instagram, dna}`). Read only; never write to the target org.
    Take the merchant link: the `instagram` handle (as `https://www.instagram.com/<handle>/`), else `website`.
    No link of either kind → failure `no_merchant_link` (see On any failure). Business DNA (`dna`) is a source for the
@@ -98,7 +98,7 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://<deck host>/proto/<slug>"}`,
-   then `python3 <job_intake.py> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
+   then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.
    - 502 `card_move_failed` → yobo recorded it; stop, do not retry in a loop.
@@ -116,7 +116,7 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
 
 - Spend refused on the first take with `payer_unset`: treat the whole job as unfunded. Make all 12 assets with typeset.py on the brand's own photos (crop text-free areas from their posts when clean photos are few), put the 3 Reel slots in as poster stills, and name the skipped takes in the verdict.
 - A 403 on the deck create after every upload succeeded is the proxy or Slides refusing the create, not a network fault: retry once, then post failed `publish_failed` naming the status. Uploads are recorded, so a send-back only re-runs publish.py.
-`python3 <job_intake.py> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
+`<job-intake.sh> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
 Codes: `no_yobo_base`, `no_merchant_link`, `business_closed`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
 The card shows it as `failure_code`. A spend refusal alone is not a failure.
 

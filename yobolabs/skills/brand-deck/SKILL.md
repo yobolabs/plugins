@@ -30,7 +30,7 @@ It shows the work folder, the client folder and which keys are set (never their 
 
 What this skill needs from the agent platform it runs on:
 - **Shell + `python3` 3.10+** (`scripts/bootstrap.sh` makes the venv and installs `requirements.txt` into it), and `ffmpeg` on the path (videos only).
-- **Image and video generation.** Written for the Higgsfield connector (GPT Image 2.6 for images, MAGI-2 for clips). If Higgsfield is not connected, use whatever image tool the platform has, with the same method in step 6. With no image tool at all: use the brand's real photos with the headline set in type, make no videos, and say so in the report.
+- **Image and video generation.** Written for the Higgsfield connector (GPT Image 2.6 for images, MAGI-2 for clips). If Higgsfield is not connected, use whatever image tool the platform has, with the same method in step 6. With no image tool at all: use the brand's real photos with the headline set in type, make no videos, and say so in the report. Frames from the brand's own Reels count as real photos (`videoUrl` in the audit's `ig_raw.json`; one ffmpeg frame per eighth of the clip); pick frames with no burned-in text, or crop it away with `--ay`.
 - **A browser tool** to look at the built page (step 7). With none, rely on `deck.py`'s own checks and say the visual check was skipped.
 - **Web search / fetch** for the competitor and calendar research.
 
@@ -202,6 +202,7 @@ If the assets show real people (clients, staff), add one line: consent for reusi
 
 ## Gotchas
 - Instagram CDN links expire within days: download photos in step 3, never hot-link them.
+- An Instagram image or video URL on a regional fbcdn host (`instagram.<pop>.fna.fbcdn.net`) that will not connect: keep the path and query, swap the host to `scontent.cdninstagram.com`, and download again.
 - A save to the Slides API can land even when the call times out. `publish.py` checks what the server holds before retrying; just run it again.
 - A page's site can only be set when it is created. `publish.py` does that with `SLIDES_ADMIN_KEY`. A page made without it lands on the default site and cannot be moved: delete the `id` in `<run>/deck.json`, publish again, then unpublish the old copy.
 - The deck falls back to an empty phone when a panel has no image, and `publish.py` refuses to publish with warnings.
