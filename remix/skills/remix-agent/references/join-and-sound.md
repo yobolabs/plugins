@@ -108,6 +108,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 - A video part made in one generation call can hold two or more ad shots. The clip then has its own cut or cuts inside.
 - Yobo measures the clip's inner cut or cuts and passes the clip as ONE SLOT PER AD SHOT. Each slot plays a window of the same clip. The boundary at the clip's own cut is fixed: piece A ends exactly at the cut, piece B starts there.
 - Trim only each piece's outer end to its ad shot's length. Hold the end frame (`holdMs`) when a piece is short.
+- A piece much longer than its ad shot (more than about 1.4x) is never sped up whole: pick the sub-range that holds the shot's beats in order (read a labelled contact sheet of the piece), drop the idle head or tail, and retime only that sub-range onto the ad's frames. The cut frames stay the ad's.
 - Every ad cut then sits on a join, never inside a clip.
 - Never ask for a second render to fix timing. Only a clip whose inner cut is missing or too far from the ad's shot change goes to `unfixable` (one split remake, then the finding).
 - A kept part that ends inside a continuous shot ends on the last frame before the old product first shows (measure it on a frame strip); a template scene edge after that frame keeps the old product on screen. The join there is a hard cut: a generated part's background never matches the ad's frame for frame.
