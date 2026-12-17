@@ -114,7 +114,7 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
 
 ## On any failure
 
-- Spend refused on the first take with `payer_unset`: treat the whole job as unfunded. Make all 12 assets with typeset.py on the brand's own photos (crop text-free areas from their posts when clean photos are few), put the 3 Reel slots in as poster stills, and name the skipped takes in the verdict.
+- Spend refused on the first take with `payer_unset`, or 409 with no error code (`error: null` in spend-facts): treat the whole job as unfunded. Make all 12 assets with typeset.py on the brand's own photos (crop text-free areas from their posts when clean photos are few), put the 3 Reel slots in as poster stills, and name the skipped takes in the verdict.
 - A 403 on the deck create after every upload succeeded is the proxy or Slides refusing the create, not a network fault: retry once, then post failed `publish_failed` naming the status. Uploads are recorded, so a send-back only re-runs publish.py.
 `<job-intake.sh> outreach-draft <job dir> <body.json>` with `{"failed":{"code":"<snake_case>","reason":"<one plain sentence>"}}`.
 Codes: `no_yobo_base`, `no_merchant_link`, `business_closed`, `ig_unreadable`, `audit_failed`, `publish_failed`, `deck_url_refused`, `ledger_stop_no_deck`.
