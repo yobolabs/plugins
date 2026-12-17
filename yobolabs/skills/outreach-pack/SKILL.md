@@ -94,6 +94,9 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    through yobo's page route (`POST …/jobs/{jobId}/page` prepare → content → publish), never as a Slides app. Use only the
    url it prints after `published and verified:` (also `deck.json` `url`). An unverified publish, or a page step that
    fails, is failure `publish_failed`; never hand that url over.
+   - After `published and verified:`, fetch the url and compare its `<title>` and meta description with
+     `<run>/out/index.html`. Template text there still hands over, with the verdict line
+     `page title/preview shows template text: <title>`, so the reviewer sees it before Approve.
    - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
@@ -143,6 +146,6 @@ An org that already has a target is also not qualified while `outreach.cooloff_d
 - Use any key other than the job credential, or call slides, Apify or Higgsfield directly. Put no key in the env or on a command line.
 - Edit brand-deck's `scripts/shell/` by hand, or raise its ledger cap.
 - Invent a number, rating, review count, competitor, address, price or date (brand-deck's real-products and source-tag rules).
-- Hand over a link that is not `<the job environment's deck host>/proto/<slug>`, or a link on another pages site.
+- Hand over any url other than the one `publish.py` printed after `published and verified:`.
 - Write to the target org's data, or put an org id in the draft body (422).
 - Print, log or paste the job credential.
