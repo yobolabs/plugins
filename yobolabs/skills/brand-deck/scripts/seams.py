@@ -13,6 +13,8 @@ are called through the yobo job-credential proxy, with the job credential as the
   BRAND_DECK_INPUTS_FILE     optional; the job's outreach-inputs.json, default &lt;parent of BRAND_DECK_WORK&gt;/outreach-inputs.json
                              (job_slug(): the deck slug is the merchant's, inputs.slug, else the slugified merchant name)
 Proxy paths:  {proxy}/slides/<slides path>   {proxy}/apify/<apify path>   {proxy}/higgsfield/<path>
+Page route (job mode only): the proxy base with /proxy replaced by /page. publish.py publishes the deck there as a Slides
+landing page (prepare -> content -> publish), not as a Slides app; uploads still go through {proxy}/slides/api/upload.
 Public page checks (publish.py) always use the public hosts above, never the proxy.
 """
 import json
@@ -98,6 +100,14 @@ def job_slug():
     """Job mode: the merchant's deck slug: inputs.slug, else the slugified merchantName. Never a person's name. "" outside a job."""
     i = job_inputs()
     return slugify(i.get("slug") or "") or slugify(i.get("merchantName") or "")
+
+
+def page_url():
+    """Job mode: yobo's outreach page route ({yobo}/api/v1/internal/outreach/jobs/{jobId}/page), else ""."""
+    if not proxy_on():
+        return ""
+    b = proxy_base()
+    return (b[: -len("/proxy")] if b.endswith("/proxy") else b) + "/page"
 
 
 def spend_url():
