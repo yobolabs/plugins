@@ -180,6 +180,7 @@ Check at 1440 x 900, at 1024 x 768 and at 375 wide. Screenshots can lag behind a
 "$BD_PY" scripts/publish.py <run>         # uploads, creates the deck on the deck site, publishes, verifies, copies files to the client folder
 ```
 It prints `published and verified: <url>` only after the public link really opens. If it adds a NOTE that the page is not on the deck site, `SLIDES_ADMIN_KEY` is missing: report the link as internal only. To change a live deck later, edit the JSON and run `publish.py` again; it updates the same deck.
+Before the first publish, open `https://deck.pages.yobolabs.ai/proto/<slug>`: a live page this run did not make means the slug is taken (the dry run does not check). Set `brand.json` `slug` to `<slug>-2` and publish that.
 
 ### 9. Client files
 In the client folder write these if they do not exist yet (if they do, add to them, never overwrite):
@@ -196,7 +197,7 @@ If the assets show real people (clients, staff), add one line: consent for reusi
 ## When to stop
 1. The link does not lead to one clear business (dead link, private account, several brands). Say what you found and ask for the right link.
 2. `ledger.py can` says STOP. Finish the deck with the assets that exist, real photos for the rest, and say so in the report.
-3. `publish.py` says the slug already exists and this run did not make it. Do not overwrite. Report it.
+3. `publish.py` says the slug already exists and this run did not make it, and `<slug>-2` is taken too. Do not overwrite. Report it.
 4. A key is missing. Say which one (by name) and point to `README.md`. Same for `bootstrap.sh` failing (no `python3` 3.10+, or the install fails).
 
 ## Gotchas
