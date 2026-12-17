@@ -103,6 +103,11 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
      `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
      `slug <slug> already live from an earlier run; published as <slug>-2`.
+   - Moving an existing deck (the owner says reuse, no rebuild): no audit and no generation. The proxy refuses reading a
+     prototype this job did not create (409 `deck_not_created`), so fetch the published html from the deck's public page and
+     check it has no external script src. `publish.py` `main()` always rebuilds from `brand.json`: call its
+     `publish_job_page(<run>, <html>)` directly (scripts dir on `sys.path`, job env set), then `copy_to_csm`, and hand over
+     the url it returns (step 5). The verdict names the source deck and that the html came from its public page.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"<the url publish.py printed>"}`,
    then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
