@@ -36,6 +36,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 - A Theme Pack flag or finding proof runs on a FINAL: make one final from a flagged draft. Drafts never show findings (views.ts runItemView shows them on final, ready jobs only), so a draft viewer without a finding is not a FAIL.
 - A Theme Pack draft renders only on the accounts in `ads_gen.theme_pack.draft_image_accounts` (no row: the default chain, logged). A no-fallback proof reads each draft item's rendered provider and attempt count; a happy-path run does not prove the all-accounts-fail path.
 - A proof of a research or photo-check fix asks with new words or in a fresh conversation, then reads the new ad_requests row (created after LIVE) before counting it: a repeated ask reuses the run's open request and proves the old code.
+  - A proof turn that needs no earlier history (not a remix start: a remix always moves to Main Chat): open `/chat?ui=desktop` and click the New side chat control (aria-label "New side chat"). Plain `/chat` is one thread per org and carries earlier turns and refusals into the next proof.
 - A no-photo product proof names its path in the brief before any paid step: the web picker refuses a photo-less product (that refusal is the web proof); chat research fills a photo on any org with web or IG presence; the failed-tile path needs an org with nothing findable.
 
 ## Gallery use resumes runs: one open run per proof org
