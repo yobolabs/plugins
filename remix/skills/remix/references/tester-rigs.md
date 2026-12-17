@@ -42,6 +42,8 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 
 Before a dev remix proof, count the proof org's open runs. Run proofs in an org with one open run at a time, so a fresh proof does not resume an old run.
 
+To judge an image-remix run, read `remix_runs.state.image` (`read.status`, `needsFill.asked`/`picked`, `adsJob`), never the `phase` column: image runs keep the same phase by design.
+
 A proof that needs a fresh run starts from a ready ad the org never used: "Use" on an ad whose latest run is unfinished reopens that run and no new owner turn fires; when the latest run is finished, Use opens a new run. Read the run id in the database. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty).
 
 A low-credit cancel proof starts from the Ad Library path (the run carries `adLibraryItemId`): its credit gate fires at reading time. A ready-ad Use in a low-credit org does not hit the gate at start and goes to needs.
