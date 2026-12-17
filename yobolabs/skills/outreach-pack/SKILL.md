@@ -95,11 +95,11 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    url it prints after `published and verified:` (also `deck.json` `url`). An unverified publish, or a page step that
    fails, is failure `publish_failed`; never hand that url over.
    - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
-    - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
-      `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
-      `slug <slug> already live from an earlier run; published as <slug>-2`.
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
+   - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
+     `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
+     `slug <slug> already live from an earlier run; published as <slug>-2`.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"<the url publish.py printed>"}`,
    then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
