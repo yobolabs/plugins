@@ -19,6 +19,6 @@ Parse a fetched page with a script that writes only the og meta to json, then de
 
 ## Google Maps and delivery apps
 
-- Ratings for the brand and its competitors: signed-out Google Maps (search list or place page) in browser-use. Review counts are hidden in the limited view, so leave them out and drop the diagnostic slide.
+- Ratings for the brand and its competitors: signed-out Google Maps in browser-use. Open `/maps/search/<name and address>` (in the limited view a place URL or phone emulation can render blank): it gives rating, hours, website and order-online; the nearby search gives competitor ratings. Review counts are hidden, so write them "not verified" and drop the diagnostic slide.
 - Storefront photo for a location post: the place hero `img` src on googleusercontent, re-fetched with the size suffix `=w1080-h1350-k-no`, is a full-size real photo.
 - GoFood restaurant pages block bots (WAF): not a photo source.
