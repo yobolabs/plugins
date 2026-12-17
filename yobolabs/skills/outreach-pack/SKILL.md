@@ -96,7 +96,8 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    fails, is failure `publish_failed`; never hand that url over.
    - After `published and verified:`, fetch the url and compare its `<title>` and meta description with
      `<run>/out/index.html`. Template text there still hands over, with the verdict line
-     `page title/preview shows template text: <title>`, so the reviewer sees it before Approve.
+     `page title/preview shows template text: <title>`, so the reviewer sees it before Approve. A url path that shows the
+     template page name (`/outreach-deck-template`) gets the verdict line `page path shows template name: <path>` too.
    - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
@@ -105,8 +106,10 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
      `slug <slug> already live from an earlier run; published as <slug>-2`.
    - Moving an existing deck (the owner says reuse, no rebuild): no audit and no generation. The proxy refuses reading a
      prototype this job did not create (409 `deck_not_created`), so fetch the published html from the deck's public page and
-     check it has no external script src. `publish.py` `main()` always rebuilds from `brand.json`: call its
-     `publish_job_page(<run>, <html>)` directly (scripts dir on `sys.path`, job env set), then `copy_to_csm`, and hand over
+     check it has no external script src. `publish.py` `main()` always rebuilds from `brand.json`: run `init.py` first
+     (`--slug` from the inputs), save the fetched html as `<run>/out/index.html` and `<run>/out/published.html` (`copy_to_csm`
+     copies `published.html` and reads `run.json`; `publish_job_page` writes only `deck.json`), then call
+     `publish_job_page(<run>, <html>)` directly (scripts dir on `sys.path`, job env set), then `copy_to_csm(<run>, {"slug": <slug>})`, and hand over
      the url it returns (step 5). The verdict names the source deck and that the html came from its public page.
 5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"<the url publish.py printed>"}`,
    then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
