@@ -128,6 +128,9 @@ wants to change it. Lab manual: `remix-context` search "Remix lab — how it wor
 - Headless browser: the lab's ad preview loads only on a visible page. If `document.visibilityState` reads hidden and the step line stays "Wait for the ad to load.", send CDP `Page.bringToFront` and `Emulation.setFocusEmulationEnabled` (enabled true), then call `load()` on the preview `<video>`; it then shows "Loaded: … s".
 
 ## Lab traps seen 2026-11-06 (fast-cut food montage, KB note 2026-11-06-fast-cut-food-montage-lab-misses-8544)
+- Kling O3 without a reference video turns a multi-panel storyboard into a cut montage. For a one-shot scene use Kling O3 + video (Send the ad's own shot on) or Seedance; measure the part with scdet before the join.
+- On a music-only ad the lab writes the song's lyrics as "Spoken: …" into the scene words: delete it (write "No one speaks; music only.") after every rebuild of the words and before any paid part.
+- Changing a needs photo and walking forward from step 3 clears the approved storyboard (the redraw is paid). Settle the photos before the storyboard; to change only the video model or the ad's-own-shot switch after approval, set `#vmodel` and `input[name=useAd]` in place (change event) and stay on step 6.
 - **A storyboard grid sent to the video model carries no panel labels.** Captions like "1 · 0.1 s" on the grid were
   drawn into the Seedance 2.5 video (top-left). Send the grid without labels, and the prompt says to ignore panel
   layout and to put no text on screen (text rule: `../remix-agent/SKILL.md` P5).
