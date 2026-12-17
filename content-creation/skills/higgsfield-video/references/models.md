@@ -42,3 +42,4 @@ A model shown only in the Higgsfield web app has no API route: the API key canno
 
 - Draft at 480p (Seedance) or `std` (Kling); re-render only winners at 1080p / `pro`.
 - A paid run needs the payer's OK. Free checks: reading the source, building sheets locally, invalid-body probes.
+- Get a render's price from `POST /estimate/<route>` first: it is free and returns USD per second. Never start a paid job to learn its price.
