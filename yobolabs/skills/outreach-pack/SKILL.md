@@ -47,6 +47,7 @@ BD_SKILL="$(ls -t ~/.claude/plugins/cache/*/*/*/skills/brand-deck/SKILL.md 2>/de
 BD_DIR="$(dirname "$BD_SKILL")"                   # <brand-deck>: every "scripts/..." path is under here
 ```
 Empty `BD_SKILL` → failure `audit_failed` with the reason "brand-deck skill not found in the plugin cache".
+Set `BD_SKILL` and `BD_DIR` again on every RUN, a send-back included, and prefer the brand-deck and job-intake paths the attempt's prompt file names: a send-back can name a newer plugin version, and only its scripts carry the fix. A path kept from the first attempt runs old scripts.
 
 Higgsfield MCP is not used in the job: images and videos go through brand-deck's `scripts/gen.py`. The proxy renders and
 hosts video (`POST {proxy}/higgsfield/generate` kind `video`, model `magi-2`; `GET {proxy}/higgsfield/jobs/{id}` until
