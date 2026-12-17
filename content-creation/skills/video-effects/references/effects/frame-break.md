@@ -23,6 +23,7 @@ Back to [SKILL.md](../../SKILL.md).
 
 ## Build
 - Remotion: `<FrameBreak plate bgPlate matte impact={{x:.75,y:.45}} shards={22} seed>`. Build shards by Delaunay triangulation of 30 random points (fixed `seed`, so every render is the same). Each shard is a `clip-path: polygon()` copy of the plate.
+- Shards drawn in code: fill each piece with real glass texture cropped from footage that already shows debris, desaturated and contrast-lifted; add a slight refraction shift of what is behind, bright edges and a 6-8 sample shutter, and clear the frame in about 0.3 s. Flat tinted polygons read as drawn at phone size.
 - No FFmpeg step.
 
 ## Inputs
