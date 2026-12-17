@@ -20,6 +20,8 @@ made-up product) changes the data and returns the fact; it does not refuse the c
 that adds a refusal (gate G4). Enforced at the harness (one principle line on every agent) and in these skills,
 not in a knowledge base. Full rule, hook and review checks: `agent-ops:agent-no-refusals`.
 
+**Facts are dated, and the newest wins** (`agent-ops:agent-no-refusals`): the owner offers or declines only from the newest fact on a thing; an older failure is shown as history, and an old or unknown fact is tried again before saying it cannot be done.
+
 Credits: no golden page yet (`_context/yobo/_wiki/credits/how-credits-work.md` is owed by the yobo wiki owner); until it exists read `_context/yobo/_wiki/feature-credits.md` (old p10 costs) and the yobo code (`src/server/services/credits/`, `src/server/credit-api/`, `src/extensions/video-production/money/video-accounts.ts`) before any change that generates, holds, charges, releases or mentions credits.
 
 Flows are steps the agent tracks, not a rail: see `yobo:yobo-agents` Critical rules.
