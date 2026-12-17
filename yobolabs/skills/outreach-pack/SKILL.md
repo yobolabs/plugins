@@ -89,16 +89,17 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
    - After the audit, before any generation: when the bio or the newest posts say the business closed or was sold, or the
      newest post is over 12 months old and the website does not resolve, stop with failure `business_closed` and the
      evidence in the reason.
-4. **Publish** with brand-deck's `publish.py` (through the proxy). Use only a url it prints after `published and verified:`
-   whose host is the job environment's deck site and path `/proto/<slug>`. A page that is "NOT on the deck site", or an
-   unverified publish, is failure `publish_failed`; never hand that url over.
+4. **Publish** with brand-deck's `publish.py` (through the proxy). In a job it publishes the deck as a Slides landing page
+   through yobo's page route (`POST …/jobs/{jobId}/page` prepare → content → publish), never as a Slides app. Use only the
+   url it prints after `published and verified:` (also `deck.json` `url`). An unverified publish, or a page step that
+   fails, is failure `publish_failed`; never hand that url over.
    - The deck site follows the job's environment (the proxy decides which Slides it reaches): prod jobs
     - `publish.py` says the slug already exists and this run did not make it: never overwrite. Set `brand.json` `slug` to
       `<slug>-2` (the one suffix publish.py accepts), publish again, and add the verdict line
       `slug <slug> already live from an earlier run; published as <slug>-2`.
      `deck.pages.yobolabs.ai`, dev and lf jobs `deck.pages-dev.yobolabs.ai`. Set `BRAND_DECK_LIVE_BASE=https://<that host>`
      before `publish.py`, so its verify checks the site the deck lands on.
-5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"https://<deck host>/proto/<slug>"}`,
+5. **Hand over the deck url.** Write `<job dir>/draft-body.json` = `{"kind":"deck_url","url":"<the url publish.py printed>"}`,
    then `<job-intake.sh> outreach-draft <job dir> <job dir>/draft-body.json` (`POST …/jobs/{jobId}/draft`; OUT-B4).
    - 200 `{state:"qa"}` → done, go to step 6.
    - 409 / 422 `{error: <code>}` → yobo refused the url (wrong host or path, another card). Report the code as the failure; do not post another url.

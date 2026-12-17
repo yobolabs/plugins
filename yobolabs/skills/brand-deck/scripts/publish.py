@@ -1,5 +1,9 @@
 """Upload the run's images and videos, create the Slides App deck (first time) and publish it.
 
+Job mode (seams.proxy_on(), an outreach job): the deck is published as a Slides LANDING PAGE through yobo's outreach page
+route (prepare -> content -> publish), never as a Slides app. Uploads still go through the slides proxy. The page url is
+saved in deck.json and printed after "published and verified:".
+
     python publish.py <run_dir> --dry      upload nothing, publish nothing: list what would happen
     python publish.py <run_dir>            upload, create or update, publish, verify
 
@@ -8,7 +12,7 @@ Safety: updates only the prototype id saved in <run_dir>/deck.json. If the slug 
 create it, it stops instead of overwriting someone else's deck.
 Garda approved auto-publish for decks made by /brand-deck (14 Dec 2026).
 """
-import hashlib, json, mimetypes, pathlib, re, shutil, sys, time, urllib.error, urllib.request, uuid
+import hashlib, html as htmllib, json, mimetypes, pathlib, re, shutil, sys, time, urllib.error, urllib.request, uuid
 
 import deck
 import seams
@@ -82,6 +86,96 @@ def public_url(slug):
     return None
 
 
+# ---- job mode: the deck as a Slides landing page (yobo page route) ----
+
+JS_TYPES = ("", "text/javascript", "application/javascript", "module")
+
+
+def page_content(doc, cid=None):
+    """Pure: a full deck html document -> the Puck content of a landing page holding it in one CustomCode block.
+    html = stylesheet <link> tags + the <body> inner html without scripts or styles; css = every <style> text;
+    js = the inline scripts, in order (the body's classes are put back on <body> first). An external <script src> stops."""
+    t = re.search(r"<title[^>]*>(.*?)</title>", doc, re.S | re.I)
+    title = htmllib.unescape(t.group(1).strip()) if t else ""
+    css = "\n".join(s.strip("\n") for s in re.findall(r"<style[^>]*>(.*?)</style>", doc, re.S | re.I))
+    links = [l for l in re.findall(r"<link\b[^>]*>", doc, re.I) if re.search(r"""\brel\s*=\s*["']?stylesheet\b""", l, re.I)]
+    js = []
+    for attrs, code in re.findall(r"<script\b([^>]*)>(.*?)</script>", doc, re.S | re.I):
+        if re.search(r"\bsrc\s*=", attrs, re.I):
+            raise ValueError("the deck has an external <script src>; a landing page carries inline scripts only")
+        ty = re.search(r"""\btype\s*=\s*["']?([^"'\s>]+)""", attrs, re.I)
+        if (ty.group(1).lower() if ty else "") in JS_TYPES and code.strip():
+            js.append(code.strip("\n"))
+    b = re.search(r"<body\b([^>]*)>(.*?)(?:</body>|$)", doc, re.S | re.I)
+    body = b.group(2) if b else re.sub(r"(?is)<!doctype[^>]*>|<head\b.*?</head>|</?html\b[^>]*>", "", doc)
+    body = re.sub(r"(?is)<script\b.*?</script>|<style\b.*?</style>", "", body).strip()
+    cls = re.search(r"""\bclass\s*=\s*["']([^"']*)["']""", b.group(1)) if b else None
+    if cls and cls.group(1).split():
+        js.insert(0, "document.body.classList.add(" + ",".join(json.dumps(c) for c in cls.group(1).split()) + ");")
+    return {"root": {"props": {"title": title}},
+            "content": [{"type": "CustomCode", "props": {
+                "id": cid or "CustomCode-" + str(uuid.uuid4()), "html": "\n".join(links + [body]), "css": css, "js": "\n;\n".join(js),
+                "backgroundColor": "transparent", "minHeight": "auto", "maxWidth": "full", "borderRadius": "0", "overflow": "visible"}}],
+            "zones": {}}
+
+
+def page_api(action, extra=None, timeout=280):
+    """POST {action, ...} to yobo's outreach page route with the job credential. -> (status, body)."""
+    req = urllib.request.Request(seams.page_url(), method="POST", data=json.dumps(dict({"action": action}, **(extra or {}))).encode(),
+                                 headers={"Authorization": "Bearer " + seams.job_cred(), "Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            d = json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as ex:
+        return ex.code, {"error": ex.read()[:300].decode("utf-8", "replace")}
+    return 200, d.get("data", d)
+
+
+def page_live(url):
+    """The published page answers 200 for a visitor."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def publish_job_page(run, html):
+    """Job mode: prepare the job's landing page, write the deck into it, publish, check it opens. -> meta (saved in deck.json)."""
+    code, r = page_api("prepare")
+    if code == 200 and r.get("prototypeId") and not r.get("micrositeId"):
+        sys.exit("page prepare answered a Slides app (yobo config outreach.template_prototype_id is set); the deck needs the landing page kind")
+    if code != 200 or not r.get("micrositeId"):
+        sys.exit(f"page prepare failed ({code}): {str(r)[:300]}")
+    content = page_content(html)
+    code, w = page_api("content", {"content": content})
+    if code != 200 or not w.get("ok"):
+        sys.exit(f"page content failed ({code}): {str(w)[:300]}")
+    code, p = page_api("publish")
+    url = p.get("url") if code == 200 else None
+    if not url:
+        sys.exit(f"page publish failed ({code}): {str(p)[:300]}")
+    meta_p = run / "deck.json"
+    meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
+    meta.update({"kind": "page", "siteId": r.get("siteId"), "micrositeId": r["micrositeId"], "subdomain": r.get("subdomain"),
+                 "url": url, "published": time.strftime("%Y-%m-%d %H:%M"), "verified": page_live(url)})
+    meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    return meta
+
+
+def copy_to_csm(run, B):
+    rj = run / "run.json"
+    if rj.exists():
+        csm = pathlib.Path(json.loads(rj.read_text(encoding="utf-8")).get("csm", ""))
+        if csm.is_dir():
+            (csm / "deck").mkdir(exist_ok=True)
+            shutil.copy2(run / "out" / "published.html", csm / "deck" / f"{B['slug']}-deck_{time.strftime('%Y-%m-%d')}.html")
+            (csm / "_data" / "brand-deck").mkdir(parents=True, exist_ok=True)   # own subfolder: never touch other _data files
+            for n in ("brand.json", "audit.json", "plan.json", "ledger.json", "deck.json", "run.json"):
+                if (run / n).exists():
+                    shutil.copy2(run / n, csm / "_data" / "brand-deck" / n)
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -111,7 +205,10 @@ def main():
     if dry:
         for rel, f, _ in todo:
             print(f"  would upload {rel} ({f.stat().st_size / 1024:.0f} KB)")
-        print(f"would publish to {LIVE}{B['slug']}", "(update)" if (run / "deck.json").exists() else "(new deck)")
+        if seams.proxy_on():
+            print("would publish as a landing page through", seams.page_url())
+        else:
+            print(f"would publish to {LIVE}{B['slug']}", "(update)" if (run / "deck.json").exists() else "(new deck)")
         deck.build(run)
         return
     for rel, f, h in todo:
@@ -125,6 +222,12 @@ def main():
     if d2.warn:
         sys.exit("not publishing with warnings; fix them or remove the missing parts first")
     (run / "out" / "published.html").write_text(html, encoding="utf-8")
+
+    if seams.proxy_on():   # job mode: a landing page through yobo's page route, never a Slides app
+        meta = publish_job_page(run, html)
+        copy_to_csm(run, B)
+        print("published and verified:" if meta["verified"] else "PUBLISH NOT VERIFIED:", meta["url"])
+        sys.exit(0 if meta["verified"] else 1)
 
     # 3. create or update
     meta_p = run / "deck.json"
@@ -166,16 +269,7 @@ def main():
     meta_p.write_text(json.dumps(meta, indent=1), encoding="utf-8")
 
     # 5. copy to the CSM folder
-    rj = run / "run.json"
-    if rj.exists():
-        csm = pathlib.Path(json.loads(rj.read_text(encoding="utf-8")).get("csm", ""))
-        if csm.is_dir():
-            (csm / "deck").mkdir(exist_ok=True)
-            shutil.copy2(run / "out" / "published.html", csm / "deck" / f"{B['slug']}-deck_{time.strftime('%Y-%m-%d')}.html")
-            (csm / "_data" / "brand-deck").mkdir(parents=True, exist_ok=True)   # own subfolder: never touch other _data files
-            for n in ("brand.json", "audit.json", "plan.json", "ledger.json", "deck.json", "run.json"):
-                if (run / n).exists():
-                    shutil.copy2(run / n, csm / "_data" / "brand-deck" / n)
+    copy_to_csm(run, B)
     print("published and verified:" if ok else "PUBLISH NOT VERIFIED:", meta["url"])
     if ok and not meta["on_deck_site"]:
         print("NOTE: the page is live, but NOT on the deck site. New pages made through the API land on the default site.\n"
