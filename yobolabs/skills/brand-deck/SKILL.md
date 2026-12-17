@@ -40,7 +40,7 @@ When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the sk
 - Slides upload and publish (`publish.py`) and Apify (`run_audit.py`) call the yobo job-credential proxy with the job credential. Nothing else changes.
 - Higgsfield is not connected. Every image and video goes through `"$BD_PY" scripts/gen.py <run> image|video <id> --prompt-file F ...` (see its header), which runs ledger `can`, the yobo spend step, the generation and ledger `add`, in that order.
 - Before the audit, run `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"`.
-- A spend refusal prints `SPEND REFUSED` and is written to `<run>/spend-facts.jsonl`. It is a fact for the report, never a reason to stop.
+- A spend refusal prints `SPEND REFUSED` and is written to `<run>/spend-facts.jsonl`. It is a fact for the report, never a reason to stop the job, and the refused paid step does not run: no `run_audit.py` collect after a refused audit take, and `gen.py` exits on a refused take. Finish with the free steps.
 - Hosts can be set with `BRAND_DECK_SLIDES_BASE`, `BRAND_DECK_LIVE_BASE`, `BRAND_DECK_APIFY_BASE` (defaults are today's hosts). See `scripts/seams.py`.
 - **Videos: make the 3 videos (step 6.6) through the proxy.** It renders the clip (MAGI-2) and hosts the mp4 on a public https link. Per video:
   1. the 9:16 start still: `"$BD_PY" scripts/gen.py <run> image v1-still --prompt-file F --aspect 9:16 --ref <photo url> ...`, then `finish.py image` with the logo as usual. Take its `--start` link from gen.py's `result url v1-still:` line (or `publish.upload()` the finished still).

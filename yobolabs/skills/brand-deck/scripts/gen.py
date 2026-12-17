@@ -56,7 +56,10 @@ def main():
     if subprocess.run([sys.executable, str(HERE / "ledger.py"), str(run), "can", str(credits), what]).returncode:
         sys.exit(1)        # ledger said STOP: do not generate
     status, out, take = spend_mod.spend(run, a.kind, credits, what, f"{run.name}-{a.id}")
-    print("spend:", "ok" if 200 <= status < 300 else f"REFUSED status {status} {out.get('error') if isinstance(out, dict) else ''} (fact, going on)")
+    if not 200 <= status < 300:
+        # a refused take does not run: record the fact, make no paid call
+        sys.exit(f"spend: REFUSED status {status} {out.get('error') if isinstance(out, dict) else ''} (fact): not generating {what}; use the free fallback")
+    print("spend: ok")
     body = {"kind": a.kind, "model": MODEL[a.kind], "prompt": pathlib.Path(a.prompt_file).read_text(encoding="utf-8"),
             "aspect_ratio": a.aspect or ("4:5" if a.kind == "image" else "9:16"), "quality": "high", "resolution": "1k",
             "references": a.ref, "takeId": take or f"{run.name}-{a.id}"}

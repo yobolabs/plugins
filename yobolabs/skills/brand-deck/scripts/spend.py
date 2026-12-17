@@ -53,7 +53,7 @@ def main():
     elif 200 <= status < 300:
         print(f"spend ok: take {take}")
     else:
-        print(f"SPEND REFUSED (fact, go on): take {take} status {status} error {out.get('error') if isinstance(out, dict) else None}")
+        print(f"SPEND REFUSED (fact): the paid step does not run: take {take} status {status} error {out.get('error') if isinstance(out, dict) else None}")
 
 
 if __name__ == "__main__":

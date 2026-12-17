@@ -83,8 +83,9 @@ another name, the entry is an object `{"kind": "video", "account": "<account id 
 3. **Spend step before every paid call.** Every audit run, image and video is charged in credits.
    `"$BD_PY" scripts/spend.py <run> audit 1.7 "social audit"` before `scripts/run_audit.py`; `gen.py` calls the step for each image and video itself
    (route: `POST …/jobs/{jobId}/spend`, one debit per take, idempotent on the take id; OUT-B3).
-   **A refusal is a fact, never a stop**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
-   yet) goes into `<run>/spend-facts.jsonl` and into the verdict; keep working. The brand-deck ledger cap still stops generation.
+   **A refusal is a fact, never a stop, and the refused step does not run**: `SPEND REFUSED` (for example 409 `payer_unset`, or the route does not exist
+   yet) goes into `<run>/spend-facts.jsonl` and into the verdict. No paid step runs on a refused take: skip `run_audit.py` (no Apify collect) and every
+   further `gen.py` call (gen.py exits on a refusal). Keep every free step and say in the verdict what the audit lacks. The brand-deck ledger cap still stops generation.
    - After the audit, before any generation: when the bio or the newest posts say the business closed or was sold, or the
      newest post is over 12 months old and the website does not resolve, stop with failure `business_closed` and the
      evidence in the reason.
