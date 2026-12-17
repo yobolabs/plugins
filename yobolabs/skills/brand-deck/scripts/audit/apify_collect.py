@@ -218,6 +218,12 @@ def main(a):
     fixture = a[a.index("--fixture") + 1] if "--fixture" in a else None
     max_ads = int(a[a.index("--max-ads") + 1]) if "--max-ads" in a else 50
     rows = list(csv.DictReader(open(a[0], encoding="utf-8-sig")))
+    if not fixture and seams.proxy_on():    # job mode: the audit take must be paid for first; refused = no Apify call (exit 3)
+        import spend as spend_mod
+        ok, _take, fact = spend_mod.gate(Path(a[0]).resolve().parent, "audit", spend_mod.AUDIT_CREDITS, spend_mod.AUDIT_WHAT)
+        if not ok:
+            print(fact)
+            sys.exit(3)
     done = []
     for r in rows:
         try:

@@ -5,6 +5,8 @@
     python run_audit.py <run_dir> --visual   draw only (after you filled the todo stats in story.json)
 
 Prints the audit folder. Cost is about USD 0.10 of Apify per brand.
+Job mode: the collect first asks the yobo spend step for the audit take; a refusal prints one SPEND REFUSED line and exits 3
+with no Apify call (the job goes on with the free steps).
 """
 import datetime, json, os, pathlib, subprocess, sys
 
@@ -32,6 +34,8 @@ def main():
     today = datetime.date.today().isoformat()
     if "--visual" not in sys.argv:
         r = subprocess.run([sys.executable, str(AUD / "apify_collect.py"), str(csv)], env=env)
+        if r.returncode == 3:    # spend refused the audit take: apify_collect printed the fact and made no Apify call
+            sys.exit(3)
         if r.returncode:
             sys.exit("collect failed")
     dirs = sorted((d for d in root.glob(f"*/{today}") if (d / "facts.json").exists()), key=lambda d: d.stat().st_mtime)

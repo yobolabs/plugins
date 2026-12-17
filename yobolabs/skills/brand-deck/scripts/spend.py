@@ -6,8 +6,10 @@ POST {yobo}/api/v1/internal/outreach/jobs/{jobId}/spend   Authorization: Bearer 
 body {"takeId": "<run slug>-<n>-<kind>", "kind": "image|video|audit", "credits": <number>, "what": "<text>"}
 Idempotent on (jobId, takeId): the same take id again is not charged twice. Pass your own take id to repeat a take safely.
 
-A refusal (409 payer_unset, a missing route, a network error) is a FACT, never a stop: it is printed as one line and
-appended to <run_dir>/spend-facts.jsonl, and the exit code stays 0 so the run goes on. Put every fact in the final report.
+A refusal (409 payer_unset, a missing route, a network error) is a FACT for the report and a STOP for that one paid take:
+it is printed as one line and appended to <run_dir>/spend-facts.jsonl, and this command's exit code stays 0 so the job goes on
+with its free steps. Every paid call asks the one shared check, gate(), and does not run when it says refused: gen.py (each
+image and video) and audit/apify_collect.py (the audit collect, so run_audit.py too). Put every fact in the final report.
 """
 import datetime, hashlib, json, pathlib, sys, urllib.error, urllib.request
 
@@ -42,6 +44,22 @@ def spend(run, kind, credits, what, take=None):
     with open(run / "spend-facts.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(fact, ensure_ascii=False) + "\n")
     return status, out, take
+
+
+AUDIT_CREDITS, AUDIT_WHAT = 1.7, "social audit"   # the audit take SKILL.md asks for; same take id again is not charged twice
+
+
+def gate(run, kind, credits, what, take=None):
+    """The one check every paid call in job mode makes first. Returns (ok, take_id, fact_line).
+    ok is True when the spend answered 2xx, or outside job mode (nothing to ask: behaviour unchanged).
+    ok is False on any other answer, a network error included: the caller must make no paid call for this take
+    and print fact_line, which names the take and the reason (it is also in <run>/spend-facts.jsonl)."""
+    status, out, take = spend(run, kind, credits, what, take)
+    if status == 0 and isinstance(out, dict) and out.get("skipped"):
+        return True, take, ""
+    if 200 <= status < 300:
+        return True, take, ""
+    return False, take, f"SPEND REFUSED (fact): take {take} ({what}) status {status} error {reason(out)}: not run, free steps go on"
 
 
 def reason(out):

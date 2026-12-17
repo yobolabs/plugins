@@ -3,7 +3,7 @@
     python gen.py <run_dir> image <id> --prompt-file F [--ref URL ...] [--aspect 4:5] [--credits 1.25] [--out PATH]
     python gen.py <run_dir> video <id> --prompt-file F --start URL [--duration 5] [--credits 12.5] [--out PATH]
 
-Order, every time: ledger.py can (exit 1 = STOP, nothing generated) -> spend.py step (a refusal is a fact, not a stop)
+Order, every time: ledger.py can (exit 1 = STOP, nothing generated) -> spend.py gate (a refusal is a fact for the report and stops this take: exit 1, nothing submitted)
 -> submit -> wait -> download -> ledger.py add. Default out: <run>/gen/raw/<id>.png (image) or <id>.mp4 (video).
 Reference photos: upload with publish.upload() first and pass the https links as --ref / --start.
 
@@ -55,10 +55,11 @@ def main():
     what = f"{a.id} {a.kind}"
     if subprocess.run([sys.executable, str(HERE / "ledger.py"), str(run), "can", str(credits), what]).returncode:
         sys.exit(1)        # ledger said STOP: do not generate
-    status, out, take = spend_mod.spend(run, a.kind, credits, what, f"{run.name}-{a.id}")
-    if not 200 <= status < 300:
-        # a refused take does not run: record the fact, make no paid call
-        sys.exit(f"spend: REFUSED status {status} {out.get('error') if isinstance(out, dict) else ''} (fact): not generating {what}; use the free fallback")
+    ok, take, fact = spend_mod.gate(run, a.kind, credits, what, f"{run.name}-{a.id}")
+    if not ok:
+        # a refused take does not run: the fact is recorded, no paid call is made
+        print(fact)
+        sys.exit(1)
     print("spend: ok")
     body = {"kind": a.kind, "model": MODEL[a.kind], "prompt": pathlib.Path(a.prompt_file).read_text(encoding="utf-8"),
             "aspect_ratio": a.aspect or ("4:5" if a.kind == "image" else "9:16"), "quality": "high", "resolution": "1k",
