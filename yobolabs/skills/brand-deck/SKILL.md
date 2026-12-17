@@ -90,11 +90,13 @@ It prints the audit folder. Check the Maps match is the right place. Open `story
   - Job mode with Maps and Yelp not collected (refused or failed take): read the Google Maps place page in a headless browser for the star rating, website and hours rows only (it shows no review count). Do not try Yelp or Google search: both answer bots with a wall (403, blank page, captcha). With no competitor number readable, leave the diagnostic and market numbers out and list them as not verified.
 - **Online-only brand (no shop to visit)**: in `brands.csv` write `none` in the `maps` column so no place or Yelp lookup runs, and `website` in `sell_dest` (the allowed values are `website`, a marketplace name, or delivery apps such as `gofood;grabfood`). Its three panels are Instagram, TikTok, and the shop: product page rating, review count, price, offer. Build the shop phone image from the real product page.
 - **Logo is an SVG or only on the pack**: take the wordmark from the site header or favicon, make it a transparent PNG, and check it reads on a dark page.
+  SVG to PNG: `magick -background none -density 400 <run>/photos/logo.svg -trim <run>/photos/logo.png` with absolute paths and no `PNG32:` prefix (the venv has no cairosvg); check alpha with `magick identify -format '%[channels]'`.
 - Crop the 9 current posts to a centred square before shrinking; Reel covers come in mixed shapes.
 - **Hidden likes**: when most posts hide likes the audit marks engagement as unknown. Show it as hidden with no target, and compare on posting pace and booking wording instead.
 - **Collab posts**: count posting pace on all grid posts, and show "N of 12 from their own account" as its own row.
 - **Maps matched the parent or sister business**: accept it only if their bio or site ties the two together, and say so in the source line.
 - **Maps or Yelp found by name alone**: after the collect, check the Yelp and Maps names and city match the brand. A mismatch is dropped from every panel and noted in the source line. When the city is unknown, write `none` in the `maps` column.
+  - The Maps leader and nearby rows too: a chain's leader can come from another district. One outside the matched store's city is dropped from every panel and noted in the source line.
 - On Windows set `PYTHONIOENCODING=utf-8` before running any script that prints captions.
 Then:
 - Copy the three most telling `phone_<key>.png` files to `<run>/shots/`.
@@ -171,9 +173,10 @@ Higgsfield tip: reference photos can be uploaded with `publish.upload()` and pas
 ### 7. Build and check
 ```bash
 "$BD_PY" scripts/deck.py <run>            # preview build; stops on dashes, missing fields or files
-"$BD_PY" -m http.server 8793 --directory <run>/out     # then open http://localhost:8793/index.html
+"$BD_PY" -m http.server <free port> --bind 127.0.0.1 --directory <run>/out     # then open http://127.0.0.1:<free port>/index.html (8793 is often taken by another job)
 ```
 Check on desktop and on phone size (375 wide): every slide fits, no broken images, every calendar day opens its post with the right caption, videos play, text is readable on the accent colour, the brand's own row and bar are highlighted. Do not press Like or Dislike while testing: it writes to the real votes sheet. Fix and rebuild until clean. Stop the preview server you started.
+To capture slide i in a browser: `p = document.querySelector('section.s').parentElement; p.scrollTo({left: i*p.clientWidth, behavior: 'instant'})`.
 Check at 1440 x 900, at 1024 x 768 and at 375 wide. Screenshots can lag behind a slide change: wait a second, or measure positions instead of trusting one screenshot. To capture each slide, set the slides' parent `scrollLeft = i * clientWidth` (behavior `instant`) in one JS call, wait a second, then capture: arrow keys and the next button scroll smoothly and lag, and each slide's own "N / M" counter is static, so it cannot tell which slide shows.
 
 ### 8. Publish
