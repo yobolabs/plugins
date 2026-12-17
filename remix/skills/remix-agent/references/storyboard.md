@@ -102,3 +102,7 @@ buildGroups), never storyboards. Do not re-raise this as a cost question.
 ## Safety refusal fallback (worn apparel and lingerie boards)
 
 In testing, Flare, Sunburst, Grok 2 and NB Pro refused these boards; Qwen Image 3 Edit accepted them with the product and cast kept. On a safety refusal the draw goes Flare, then Qwen Image 3 Edit (1-3 image inputs, its own aspect list, nearest ratio, never a default 1:1), then NB Pro, then NB, skipping any model that refused that shot.
+
+## Worn underwear photos
+
+- Send the picture models a garment-only image, never the person or close crops of the body. Build it in code: mask the dark garment pixels, close and fill holes to get the garment area, recolour skin seen through sheer parts to light grey, set everything else to white; check the straps and appliques survived.

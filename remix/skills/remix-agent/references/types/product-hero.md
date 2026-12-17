@@ -21,3 +21,7 @@ slot (the biggest pile, the first pour). Write this into the prompt; a 1:1 ingre
 On a swap this usually means more than one thing changes: use the storyboard pipeline (`../fast-swap.md` → "Swap only when ONE thing changes").
 - When every shot shows only copies of the product moving as rigid objects (fanning, spinning, stacking, orbiting) with no people or speech, build the shots in code from the merchant's photo cut-out (`content-creation:motion-graphics`): measure hub, size and spread curve from a few source frames, and match the ad's cut frames. It keeps the label exact (P5) and pays for nothing (P4); a video model redraws the label.
 - Dial or label swap in code: when the ad's product is a watch, gauge or label face seen in a mostly static shot, track a distinct coloured region of the old face per frame (hue mask, convex hull, fitEllipse, low-order fit over time), scale it to the face edge, and warp the merchant's own photo of the face onto it with a symmetric-stretch affine (keeps 12 up). Grade it to the scene light and add a soft inner shadow. No paid call, and the brand text stays exactly as in her photo, which a video model would garble (P4, P5).
+
+## Worn apparel
+
+- Worn underwear or swimwear (on a person or a mannequin): Seedance can refuse the finished part as unsafe even when every input passed. After one such result, switch the part to Kling O3 + video with the ad's own (text-cleaned) shot as the motion reference, keeping the approved storyboard; rewording the inputs for Seedance does not change it.
