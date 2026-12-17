@@ -14,7 +14,7 @@ Real screenshots: drop shots/<key>.png (instagram, tiktok, maps, yelp, ads) into
 it; otherwise the phone screen is rebuilt from the scraped data.
 --slides FOLDER_ID uploads deck.pptx to Google Drive as native Google Slides (needs gcloud with Drive scope).
 """
-import datetime as dt, html, io, json, re, shutil, statistics, subprocess, sys, urllib.request
+import datetime as dt, html, io, json, re, shutil, statistics, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -382,9 +382,14 @@ def shoot(html_path, png, w, h, scale=2):
     if not chrome:
         print("  (no Chrome found: open", html_path.name, "and screenshot it)")
         return None
-    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--force-device-scale-factor={scale}",
-                    "--allow-file-access-from-files", "--virtual-time-budget=4000", f"--window-size={w},{h}",
-                    f"--screenshot={png}", html_path.resolve().as_uri()], check=True, capture_output=True, timeout=120)
+    profile = tempfile.mkdtemp(prefix="bd-chrome-")   # own profile: a Chrome already open on the Mac cannot block the shot
+    try:
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--force-device-scale-factor={scale}",
+                        f"--user-data-dir={profile}", "--allow-file-access-from-files", "--virtual-time-budget=4000",
+                        f"--window-size={w},{h}", f"--screenshot={png}", html_path.resolve().as_uri()],
+                       check=True, capture_output=True, timeout=120)
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
     return png
 
 

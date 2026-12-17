@@ -38,10 +38,17 @@ def spend(run, kind, credits, what, take=None):
     except Exception as ex:   # network: a fact
         status, out = 0, {"error": type(ex).__name__}
     fact = {"at": datetime.datetime.now().isoformat(timespec="seconds"), "takeId": take, "kind": kind, "credits": float(credits),
-            "what": what, "status": status, "error": out.get("error") if isinstance(out, dict) else None}
+            "what": what, "status": status, "error": reason(out)}
     with open(run / "spend-facts.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(fact, ensure_ascii=False) + "\n")
     return status, out, take
+
+
+def reason(out):
+    """The refusal reason: the body's error or code field, else its key names (never values), else None."""
+    if not isinstance(out, dict) or not out:
+        return None
+    return out.get("error") or out.get("code") or ("keys: " + ",".join(sorted(out)[:5]))
 
 
 def main():
@@ -53,7 +60,7 @@ def main():
     elif 200 <= status < 300:
         print(f"spend ok: take {take}")
     else:
-        print(f"SPEND REFUSED (fact): the paid step does not run: take {take} status {status} error {out.get('error') if isinstance(out, dict) else None}")
+        print(f"SPEND REFUSED (fact): the paid step does not run: take {take} status {status} error {reason(out)}")
 
 
 if __name__ == "__main__":
