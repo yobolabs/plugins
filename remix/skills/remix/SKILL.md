@@ -93,6 +93,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 ## Live proof on dev: a quiet chat only
 
 - A dev proof rig never switches the org of a shared dev account. The current org is stored per user, so every session on that account moves. Use a business that account already acts for, or a dedicated rig account; if a switch is unavoidable, record the previous org and restore it before the rig ends.
+- A proof of a finding or Fix it on a Theme Pack item runs on a final: drafts show no findings by rule (the draft is the draft). Read `check.verdictNotes` on the draft for the stored fact; the merchant-visible half needs one final.
 
   - A short-credit proof (paywall, top-up line) needs a test org whose balance is below the ad's cost. When no rig login sits on one, switch a rig login's current org through the app (org-switch mutation, then refresh the session) under a DEPLOY-LOCK row; restore the previous org and read the stored current org back before releasing the row.
 - A proof that needs a fresh run starts from a ready ad the org never used: Use on an ad whose latest run is unfinished reopens that run; a finished latest run gets a new run. Confirm the page opened a new run id before counting it; when the test org has used every ready ad, ask for another org or a new ready ad.
