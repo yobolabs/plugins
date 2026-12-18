@@ -234,6 +234,7 @@ Every video made with remix is stored in context.
 - **Where every video is listed:** `_context/slides/_specs/p131-remix-in-ad-studio/videos/INDEX.md`, rebuilt daily by
   `_devtools/remix-video-index/build.py` (read-only, prod + dev; keys not links; lost originals named by run id).
   Get a file through the back-office page in the row, or presign the S3 key.
+- **Reuse a past run's outputs** (a model test, a re-make): "Your saved runs" (`#runsBtn`), then Show on a row lists that run's saved outputs (pictures, storyboards, parts) as presigned links valid one hour; download them at once. The source ad is not in that list: presign the run's `source.key`.
 - **Backfill a link-only original free first:** `yt-dlp` the post link, then store it through the lab store
   (`upload-url` → PUT → PATCH `source.key`). Apify only after asking.
 
