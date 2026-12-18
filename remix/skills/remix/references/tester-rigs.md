@@ -61,6 +61,8 @@ Rig typed-word cases: before each typed line, read the chat's open asks and conf
 
 A proof that typed words never start paid work runs with exactly ONE paid ask open (the case where a paid-yes receipt can match) and again with several; a pass that rests on "several paid asks open" proves nothing.
 
+A tap on `needs:use` submits the make and starts paid work; a no-spend brief taps `needs:change` for a free tap on a needs card.
+
 A progress or narration UI proof runs on a turn that hands off to a child (pane open plus an edit, so the editor child runs). First confirm a narration row arrived on the stream; if none arrived, the result is "not reached", never PASS or FAIL of the drawing.
 
 ## WebKit pane and entry links
