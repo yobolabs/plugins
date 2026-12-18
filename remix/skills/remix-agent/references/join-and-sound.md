@@ -21,6 +21,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
   audio, kept = its source slice); the full source track is never laid over a remade voice part (a drink ad's voiceover
   once played over gelato shots this way). A music-only source = the ad's music, cut to the scene windows. No separate
   voiceover, TTS or sound-effect track. Internal keys (`adMusic`) never reach text the agent can relay.
+  - A voiced ad with a music bed: split the ad's audio and the made part's audio into stems (`demucs --two-stems=vocals -n htdemucs`). Lay the ad's music stem once over the whole video and the part's voice stem on top; never the ad's full track. Before the join, transcribe the music stem: it must hold no words. Check the export by transcript (new lines heard) and volumedetect.
 - Parts WITHOUT voices are encoded with no audio (`-an`); a silent AAC per part pads every join and pushed later cuts 33-100 ms late.
 - Voiced parts keep the video model's own audio; the ad's track is never laid over them; their cuts follow the speech.
 - **With the ad's own audio, every cut lands on the source ad's cut frame exactly.** Never snap cuts to a computed beat grid
