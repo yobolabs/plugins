@@ -99,6 +99,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 - A proof that needs a fresh run starts from a ready ad the org never used: Use on an ad whose latest run is unfinished reopens that run; a finished latest run gets a new run. Confirm the page opened a new run id before counting it; when the test org has used every ready ad, ask for another org or a new ready ad.
 - Before any proof on the shared local lane, read the lane's deploy-live line for the web and the worker and compare its sha with the change; a pushed commit is not on the lane until that line names it. A run started before that time is not evidence.
 - When only one dev login is available, run every proof on it as ONE rig, steps in order. The login has one Main Chat and one current org, so parallel rigs post into each other's chat and one rig's org switch breaks the other's proof.
+  - Main Chat keeps one thread per user and org with no new-chat control, so earlier proof turns stay in the agent's history. Run a proof whose bar depends on the merchant's own words in an org whose Main Chat has no related earlier turn, or name those earlier turns on the proof line.
 - A run-page proof (Keep it, Fix it, any card button) runs as a member of the run's org (an org_members row). A non-member login is a viewer: the page drops every open ask, so a missing button there is access, not a finding. Read the login's membership before carding a missing button.
 - A change-a-finished-remix proof (edit job, lab load) runs on a run made by a make job; a run with no make job takes the older path, and its pass says nothing for new runs. Name the run's make job (or none) on the proof line.
   - An edit-job proof taps Keep on the delivered card first and reads the job's accepted fact before typing the change. A version still in the merchant's review (card open, not kept) takes the change as a send-back of the make job: correct behaviour, and it proves nothing about edit jobs.
@@ -112,6 +113,7 @@ The lead watches the prod-watch alerts log with a background job that exits on t
 Run a live proof only in a chat nobody else is using. Check the chat is quiet first, and never tap a confirm card in a shared chat. If a tap may have started another run, report it to the lead at once.
 
 - A paid prod proof brief opens with the standing paid-test OK (golden wiki `ad-studio-video/product-rules.md` row R16: paid test drafts are pre-authorized, prod included): a chief or lead clearance alone reads to a tester as no consent. Remix and Theme Pack cards carry no price by rule (`remix-agent` § No price in chat or on cards): a card with no cost is correct, a card with a price is the finding.
+  - R16 covers paid test drafts only: a final, an image edit or any other paid generation needs the owner's yes for that run, and a proof bought without it is reported as a miss, not counted.
   - The read-the-cost-before-tapping rule applies only to a tap cleared up to a credit cap.
 - A "card never reached the chat" finding is re-read at least 10 minutes after the ask (delivery row and chat) before it is carded; a late card is a latency finding, not a missing one.
 
