@@ -216,6 +216,8 @@ Scenes step, before the first storyboard draw: read each scene's words. A traili
 - Going back from step 5 (Scenes) to step 3 or earlier and forward again drops every storyboard, approved ones too, and resets each scene's words; scene splits and joins survive. Draw every reference picture and set every need in step 3 before the first storyboard; if you must go back, save the approved storyboards' words and redo notes to files first.
 - A scene's "Only my images" removes that scene's storyboard, so a make job loses its storyboard contract. Fix an old product leaking from the ad's frames with a reference picture and redo notes instead.
 - In a headless Agent Chrome slot, call `activate_tab` on the lab tab before every long wait (storyboard draws, video makes): polling alone does not stop the tab suspender, and the lab saves a run's plan only from Make onward, so a suspended tab loses every unsaved pick, word and storyboard.
+- The Make length can round up from the container duration (a longer audio track). Read the video stream's frame count with ffprobe; when frames/fps is a whole second, set Length to that and call spend with the same seconds.
+- Real-frame swap on a scene whose product appears only after a prop action (a pin, a knife, a key) can put the product in the hand in place of the prop. Read every pre-reveal panel; on a miss, Redo with one line per panel range: "panels <a>-<b>: NO <product>; the hand holds the <prop> exactly as in the ad", then the reveal panels, and "one <product>, never held".
 
 ## The lab keeps every video (v9.17–v9.18)
 

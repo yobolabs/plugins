@@ -64,6 +64,7 @@ Planned rule: when the original ad talks and no part has a spoken line, the join
 ## Post
 
 After export the video posts through the Buffer / Hootsuite route; direct Instagram / Facebook posting waits on Meta app review.
+- Before the logo card, look at the logo input: a business-profile logo can be another brand's mark (a link shortener, a platform icon). When it is not hers, cut her logo from her own inputs (a poster or flyer she supplied), whiten its background, and put the fact on the run summary and verdict; never draw another brand's mark into her ad.
 
 ## Sound and cuts 
 
