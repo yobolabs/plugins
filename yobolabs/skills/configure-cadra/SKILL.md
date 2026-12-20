@@ -191,6 +191,7 @@ Rules:
   - Mint from a cmux tab with an async XHR that stores status and body on `window`, then read it with a second eval straight into a mode-600 file. A sync XHR inside `browser eval` times out while the server still creates the key, and a lost response leaves a live key whose secret is gone: give every minted key a 1 h expiry.
   - After revoking a scripted dev key, read api_keys.revoked_at for its id from the DB before reporting done; a revoke in a finally block can fail silently. Put the revoke in the main path and read it back.
   - Mint a temporary API key from a signed-in session in the same org the key will act for. Check that the revoke path is reachable from that session before minting. A session in another org cannot revoke the key.
+    - Switching org on a shared login switches it for every session on that login: switch, mint, verify and switch back in one step, and post the other lanes on that login first.
 - A 401 `INVALID_API_KEY` on a key copied from the dialog usually means the copied text is not the secret: check that the sha256 of the copied value equals the stored key hash before anything else.
 Keys are **org-scoped** — every call only sees and edits that key's organization.
 The key inherits its **role's** permission set, so pick a role that has the verbs
