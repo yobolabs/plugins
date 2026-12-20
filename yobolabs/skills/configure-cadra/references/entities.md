@@ -53,6 +53,7 @@ Validation failures come back as **422 `VALIDATION_ERROR`** with a per-field
 
 Permissions: `agents:read` / `agents:create` / `agents:update` / `agents:delete`.
 `POST` validates with `createAgentSchema` directly.
+`/api/v1/agents/{id}` routes take the agent uuid (`getAgentByUuidSchema`); a numeric agent id returns 422 Invalid uuid. Look up the uuid first.
 
 | Field | Req | Type / range | Default |
 |---|---|---|---|
