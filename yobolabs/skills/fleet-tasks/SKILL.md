@@ -210,6 +210,8 @@ Cadra execution retention.
 Drawer, tabs, which control writes which column, preview vs preflight (Activate needs both). **Before
 editing a task in the UI, read `references/ops-surface.md`.**
 
+**Pause a wave.** A one-off (kind `once`) task runs for every audience merchant at its local hour, so the first wave is the largest timezone and later ones are smaller. To stop a wave that overloads Cadra, press Deactivate on the task in Back Office as the agent account (never SQL), under a DEPLOY-LOCK row, and read back `agent_task_definitions.is_active` and `updated_at`.
+
 ## Managing tasks over REST — no session, no psql
 
 `/api/v1/internal/agent-tasks` with `X-Internal-API-Key`; activation needs a signed `previewToken`
