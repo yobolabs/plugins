@@ -152,6 +152,7 @@ Rules:
   promote history yet), a target-only item, or an object shared with an unpinned target agent each stops
   it. Fix by porting that item to the source and proving it there; name an item in `--overwrite` /
   `--drop` / `--shared-ok` (ONE `kind:id` per flag) only when that is the decided outcome.
+  - A reverse promote (prod to dev, to port an agent) maps onto shared dev objects other dev agents use. Run its dry run with `--link` first: refusals `PROD_CHANGED_SINCE_LAST_PROMOTE` there mean the port would overwrite other lanes' dev work, and a fresh empty dev twin maps onto the same shared objects. Take the scope to the agents lead instead.
 - Every run writes its plan file. A prod promote is a prod agent change: the plan file goes inside the
   §2 review request, and the apply needs its gate id (section above).
 - **Env values keep the target's.** Ids, hosts, provider and credential names, role-lock providers and
