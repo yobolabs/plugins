@@ -138,6 +138,7 @@ The card shows it as `failure_code`. A spend refusal alone is not a failure.
 A posted failure gets the same two answers as step 5: an our-side code first answers `next:"retry"` (one more try), then `needs_input`.
 
 ## Proving an outreach job on prod
+- The page merchants get is the job's microsite (`facts.micrositeId`, read by `readPage`), never `facts.deckUrl`; a `/proto/<slug>` page is a prototype and is never approved or sent. An old per-merchant site moves to the one deck site at `<deck host>/<slug>` by `outreach.repointPage({jobId})` on the qa job (admin, idempotent), never by editing `deckUrl`.
 
 A proof counts only for the plugin version the job session loaded. A session loads plugins when it starts, so read
 the yobolabs cache version from the brand-deck path the job session read; a job started before the fix's version was
