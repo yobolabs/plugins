@@ -54,6 +54,7 @@ Agent REST routes take the **uuid**. The numeric id that `list` prints returns `
 - Right before a gated browser eval, read `document.readyState` in its own ungated eval and run the gated command only when it returns "complete". A gated eval that times out on page readiness never ran its call but still spends the id.
 - Before a gate request that names a tool id, resolve the tool on the target environment from the agent's served release pins (by name), never from the source environment's id: ids differ per environment and a source id can name another tool on the target.
 - Before a gated prod write, read the login's active org and its right for the exact verb (a harness write needs `harnesses:update`; not every prod login has it). When only a login on another org has it, the gate row names the org window (switch, write, switch back, read back the org).
+  - The org window needs the login to be a member of that org: read its orgs first (`userOrg.getUserOrganizations`). A system role does not let `switchOrg` enter an org the login is not a member of (403), and agent and harness reads from another org answer 404. Adding the membership is a prod write: its own DEPLOY-LOCK row, and for an org that is not ours its owner decides.
 - A prod gate request names the exact proof state it needs (for example an open card of a named kind) and says STOP if that state is absent; the prover never substitutes another state.
 
 ## Prod cut: from the sealed live release only
