@@ -29,6 +29,7 @@ Hosts, connection ids and secrets live in the inventory and the vault. Use the p
 - Sign in by NextAuth credentials in the same tab: `GET /api/auth/csrf`, then `POST /api/auth/callback/credentials` with the form fields `csrfToken`, `email`, `password`, `redirect=false`, `json=true`.
 - The "Continue with email" screen can hang on the auth service. Use the credentials call instead.
 - Prod web rig login for the remix test org: the vault key `agent_accounts.yobo_prod_remix_rig_password` (not a `yobo_*` section), injected with secret-run into the test's env. Run `secret-run --has` on that key before reporting a missing login.
+- Prod Back Office login for rigs (the agent account, which can also act for our own test businesses): vault key `agent_accounts.yobo_prod_bo_password`, passed through the secret-run env, never as an argument. Take the lock row first, note the login's current org, restore it at the end and read it back. Before you report any login as missing, run `secret-run --has` on the `agent_accounts` names.
 
 ## Side chat timing
 
