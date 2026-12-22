@@ -52,6 +52,7 @@ Back to [SKILL.md](../SKILL.md). Read when joining video parts, laying music, ex
 
 ## Music
 
+- Sound is approved by ears only: the merchant keeping the video, or a person who listened. A session reports measurements (entry point, loudness, old track gone) and writes "not checked by ear"; it never answers GO on how something sounds.
 Music: default = the source ad's own track; the merchant can search or pick a track we already have;
 similar-track matching only with a free source (no paid music vendor). From scratch, the same match and search, seeded by the script's mood.
 Planned rule: when the original ad talks and no part has a spoken line, the join lays one library track picked by the ad's mood and tempo, named in the ready line with [Change music]; the final QA states it as a fact. Until that is built, such a join is silent by design and the final QA says so without a hold.
