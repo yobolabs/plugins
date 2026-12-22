@@ -75,6 +75,7 @@ must get the same transform as the plate.
 - **Remotion** for every graphic and composite (house stack: `content-creation:remotion-overlays` — animate only
   with `useCurrentFrame` + `interpolate`/`spring`; props carry brand colours and copy; transparent ProRes 4444).
 - **FFmpeg** for grades, blurs, keying, scaling and the final mux.
+  - Before a brightness or grade edit on a named scene, read its luma per frame (`signalstats` YMIN/YMAX). YMIN = YMAX is a blank scene with nothing to lift: leave it, grade the nearest scene that has a picture and is what the request most likely means, and state both facts in the result. On flat art lift shadows with a linear luma map that keeps white fixed (`lutyuv` with `enable='between(n,<first>,<last>)'`) and copy the audio.
   - A long filter graph lives in a file and is passed with `-/filter_complex <file>` (ffmpeg 7+; `-filter_complex_script` no longer exists).
     - drawtext captions go in a file read with `textfile=<path>`, never inline `text='…'`: an apostrophe in the line breaks the filter graph parse.
   - FFmpeg 8 (ffmpeg-full): extract frames with `-fps_mode passthrough` (`-vsync` is gone). When re-rendered frames rejoin the plate with `concat`, give them the plate's SAR (`setsar=<plate SAR>`, read with ffprobe `sample_aspect_ratio`); concat refuses a SAR mismatch.
