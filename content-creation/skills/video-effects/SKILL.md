@@ -78,6 +78,7 @@ must get the same transform as the plate.
   - A long filter graph lives in a file and is passed with `-/filter_complex <file>` (ffmpeg 7+; `-filter_complex_script` no longer exists).
     - drawtext captions go in a file read with `textfile=<path>`, never inline `text='…'`: an apostrophe in the line breaks the filter graph parse.
   - FFmpeg 8 (ffmpeg-full): extract frames with `-fps_mode passthrough` (`-vsync` is gone). When re-rendered frames rejoin the plate with `concat`, give them the plate's SAR (`setsar=<plate SAR>`, read with ffprobe `sample_aspect_ratio`); concat refuses a SAR mismatch.
+  - Frames that go out to PNG and back: read the source's `color_space` first. When it is unknown, ffmpeg converts with bt601, so encode back with `scale=out_color_matrix=bt601:out_range=tv` and only tag the file bt709 with `setparams`. Converting to bt709 instead shifts the colour of every untouched frame.
 - **Proven components** live in `content-creation:remotion-overlays` → `src/effects/` (`WordCaptions`, `PromptBar`,
   `GradeSliderReveal`, `TextBehindSubject`, `MagazineCover`, `matte.tsx`). Proof entries `src/effects/root-proof1.tsx`
   and `root-proof2.tsx` show the wiring: `npx remotion render src/effects/root-proof1.tsx <id> out.mp4 --public-dir <media dir> --props=<json>`.
