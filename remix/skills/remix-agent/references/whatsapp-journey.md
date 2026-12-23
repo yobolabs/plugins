@@ -205,6 +205,10 @@ pipeline (swap fit, product fit, drift, source length, QA, credits, needs) and f
    and alert the team once (the run lands in the back-office Remix monitor "needs help" queue + one team post with the
    remix, the signal, and what was tried). Giving up at the first refusal is as wrong as looping. Never loop, never re-ask the same question, never spend more after the stop.
 
+**A video answers to every name the merchant has read for it** (page title, card, label, the ad it follows). Code that decides whether
+their words name a video reads all of them from one list; a name two videos share asks them. The question "which video do you mean" is
+always shown, also while another remix waits for an answer.
+
 A new check, gate or refusal is not done until it has its fix step and its question. Reviewers block a gate that
 only stops.
 
