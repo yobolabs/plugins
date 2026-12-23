@@ -91,6 +91,8 @@ A copy layer that does not fit at its floor size is left out and listed on the i
 
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
 
+On the local lane keep the run page open until the job ends: the lane reads a finished job back only on a page read, while prod reads it by itself. A job that stands at working after its session said DONE is that, not a fault, until the page has been open for a minute.
+
 ## Grading an ad ask
 
 - Find the `ad_requests` row created after the ask time, and check that each job's request id matches it. A repeated or reworded ask in the same chat can reuse an older staged request and start paid work without a Make ads tap.
