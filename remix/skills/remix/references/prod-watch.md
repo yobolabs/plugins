@@ -36,6 +36,7 @@ A Stop hook enforces rule 2 for sessions named `*prodwatch*` (chief-of-staff `ho
 - `ad_video_jobs` has no `updated_at` column. `remix_deliveries` carries `message_ids` (an array), `state` (delivered, provider_accepted, failed, skipped) and `reason`.
 - Image runs keep phase `reading` for good; never read it as a stall. Stall = no `state.image.adsJob` AND no open ask AND (needsFill running > 10 min OR done with open slots), excluding ended or superseded runs and chats with an agent turn in flight (msg-api `active_ai_execution_id`).
 - Before treating "ask open, no delivery" as a problem, check the run's surface: on a web-surface run the card shows in the web pane and has no delivery row. Before treating a silent wake as a problem, check the same conversation for a delivered reply within about a minute of the wake: a concurrent merchant turn often answers first and the wake then correctly ends quietly.
+- Before an edit job for a chat change is trusted, read the last video message in the chat. A teammate can send a video by hand from the CRM as the agent (`author_type` USER, `metadata.source` cs-console-as-agent), and the agent does not know it as a video it can change. The merchant's words then mean that video: tell the teammate who made it, and make nothing on another remix.
 
 ## Takeover: check the prodwatch job first
 
