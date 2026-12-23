@@ -92,6 +92,7 @@ A copy layer that does not fit at its floor size is left out and listed on the i
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
 
 On the local lane keep the run page open until the job ends: the lane reads a finished job back only on a page read, while prod reads it by itself. A job that stands at working after its session said DONE is that, not a fault, until the page has been open for a minute.
+- A FAIL on an old lane run names the row that caused it. Before it holds a cut, check two things: the current code can no longer make such a row, and a read-only count of that kind of row on prod. Both clear and the change itself passes: the cut goes, and the leftover is its own box. Rows on prod, or code that still makes them: it holds.
 
 ## Grading an ad ask
 
