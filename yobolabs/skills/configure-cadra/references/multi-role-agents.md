@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [What becomes a role, a skill, a job](#what-becomes-a-role-a-skill-a-job)
 - [The core decision: wear vs spawn](#the-core-decision-wear-vs-spawn)
 - [Why one mega-agent degrades — the number](#why-one-mega-agent-degrades--the-number)
 - [Role descriptions are the router's only input](#role-descriptions-are-the-routers-only-input)
@@ -18,6 +19,34 @@ marketer does — creative, Klaviyo, data, segmentation."
 Everything here maps to a mechanism the platform actually implements. Where a rule
 has a machine check, `scripts/audit.mjs` runs it.
 
+## What becomes a role, a skill, a job
+
+**A role is expertise in one field; what every field needs is a skill.** Why: the main agent routes by asking whose expertise decides whether the work is done well. A role named after an activity (projects, documents, research) fits every request and no request, so routing turns into a guess.
+
+| Part | What it is | Test |
+|---|---|---|
+| Main agent | the one voice; its own craft is the conversation, priorities and follow-through | stays with it when nearly every chat needs it |
+| Job | one request or initiative with an outcome, a date and one leading role | it can be finished |
+| Role | an expert in one field: knows what others do not, judges differently, has its own sources and tools | would you hire a different person for this? |
+| Skill | a way of working any role can use (run a project, research, write, compare options, prepare a meeting), or the know-how and notes of one topic, read when it comes up | the same steps serve three fields, or the matter is settled in a few steps |
+
+**Pick the lightest way that does the job well:**
+
+| Way | What happens | When |
+|---|---|---|
+| Main agent plus a skill | stays in the chat; the skill brings the know-how and its knowledge base when the topic comes up | the default |
+| Worn role | part of every message, the main agent speaks with its abilities | nearly every chat needs it; one worn role is the norm |
+| Spawned role (hand-off) | a separate focused session with its own brief, sources and tools; the result comes back to the main agent | all three hold: it can be written as a brief with a clear result, it takes many steps or much reading, and it needs its own library, tools or judgement |
+
+A short errand in an expert's field (excuse a child from school, book a check-up, find a report) is no hand-off: the main agent does it with a skill. A field becomes a role when its jobs grow into real sessions. A hand-off that comes back after one step was not worth it.
+
+1. List the real requests the agent will get, then ask for each: whose expertise decides if this is good? Group by that answer, never by the verb in the request. "Write a letter" is legal, school or investor work.
+2. Name each role after its field, with what it knows that the others do not. A role that cannot fill that line is a skill.
+3. Give shared skills to the main agent and to every role that uses them; never copy their text into a role.
+4. A job has one leading role; it may ask another role for a part. The main agent alone answers the user.
+5. A request with no fitting role, or too small for a session, is done by the main agent with its skills. The same kind coming back is the reason to add a role.
+6. Before a role list goes live, run a list of real requests, each marked skill or hand-off, with the role. Two roles that get confused are merged or cut along the field.
+
 ## The core decision: wear vs spawn
 
 An agent does not hold capability directly at scale. It **wears** roles, and each
@@ -26,7 +55,7 @@ worn role is in one of two modes:
 | Mode | What happens | Cost | Use when |
 |---|---|---|---|
 | **`wear`** | the role's abilities merge into the agent's own context (the *wear-union*, deduped by tool/skill id) | paid on **every turn** — the tools sit in the static prompt | the capability is used in most conversations |
-| **`spawn`** | the role becomes a delegation target, spawned at its **golden lock** | paid only when delegated to | the capability is occasional, deep, or has its own method |
+| **`spawn`** | the role becomes a delegation target, spawned at its **golden lock** | paid only when delegated to | the work meets the three-part hand-off test above |
 
 Constraints the platform enforces:
 
@@ -42,10 +71,9 @@ Constraints the platform enforces:
   team/org pool: the effective set is `declared ∩ pool`, deduped, fail-closed. An
   empty pool grants nothing. *"The orchestrator may narrow, never expand."*
 
-**So the master agent is mostly `spawn`, not mostly `wear`.** Wear the handful of
-abilities every conversation needs; spawn the rest. A "growth marketer" that wears
-creative + Klaviyo + analytics + segmentation all at once pays for all four on
-every "hi".
+**So the master agent wears one role at most in the normal case.** Wear what nearly every conversation needs, bring occasional know-how in as a
+skill, and spawn the work that meets the hand-off test. A "growth marketer" that wears creative + Klaviyo + analytics + segmentation all at once
+pays for all four on every "hi".
 
 ## Why one mega-agent degrades — the number
 
