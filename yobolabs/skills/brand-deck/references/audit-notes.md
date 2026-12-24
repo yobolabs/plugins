@@ -12,4 +12,4 @@ Read in step 3 when a panel, the ads row or the phone cards look wrong, in step 
 
 - The logo is part of the start still, so ask for a locked camera or keep it well clear of the product: a push-in grows the product into it. Compare the first and last frame before you use the clip.
 - The raw clip can carry generated sound that nobody asked for. Check it with `ffmpeg -i <clip> -af volumedetect -vn -f null -` and name it in the report.
-- A clip does not play in the job browser: play one of the template's sample Reels as a control. Both stuck means the browser cannot load video: check that the url answers 200 `video/mp4`, look at frames with ffmpeg, and report playback as not verified.
+- A clip does not play in the job browser: a hidden tab loads no video, so `cdp("Page.bringToFront")` first. Still nothing: play one of the template's sample Reels as a control. Both stuck means the browser cannot load video: check that the url answers 200 `video/mp4`, look at frames with ffmpeg, and report playback as not verified.
