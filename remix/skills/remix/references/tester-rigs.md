@@ -47,7 +47,7 @@ Before a dev remix proof, count the proof org's open runs. Run proofs in an org 
 
 To judge an image-remix run, read `remix_runs.state.image` (`read.status`, `needsFill.asked`/`picked`, `adsJob`), never the `phase` column: image runs keep the same phase by design.
 
-A proof that needs a fresh run starts from a ready ad the org never used: "Use" on an ad whose latest run is unfinished reopens that run and no new owner turn fires; when the latest run is finished, Use opens a new run. Read the run id in the database. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty).
+A proof that needs a fresh run starts from a ready ad the org never used: "Use" on an ad whose latest run is unfinished reopens that run and no new owner turn fires; when the latest run is finished, Use opens a new run. Read the run id in the database. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty), then pick a card whose `?preview=` id is not among them. The row counts only when the run's created_at is after the tap.
 
 A low-credit cancel proof starts from the Ad Library path (the run carries `adLibraryItemId`): its credit gate fires at reading time. A ready-ad Use in a low-credit org does not hit the gate at start and goes to needs.
 
