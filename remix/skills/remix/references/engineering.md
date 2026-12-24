@@ -869,3 +869,7 @@ A card or ask the owner should post goes through prepared asks (`prepared-ask.ts
 ## Tap-turn facts are read before the advance
 
 Tap-turn facts are read before the advance applies a recorded press. A fact that gates on her other open asks excludes the ask this tap answers, or the owner is woken again when that ask closes.
+
+## Work after the answer reads its run
+
+Work that goes on after the answer (a writer, a reader, a deferred start) reads its own run twice: before it starts anything and before it posts anything. Cancelled since the ask: it starts nothing, asks nothing, and hands the owner at most one silent fact. Why: she stopped it, and work that still runs on brings it back. The test stops the run between the answer and the end of the work.
