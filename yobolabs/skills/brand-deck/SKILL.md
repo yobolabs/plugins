@@ -98,6 +98,7 @@ It prints the audit folder. Check the Maps match is the right place. Open `story
 - **Maps matched the parent or sister business**: accept it only if their bio or site ties the two together, and say so in the source line.
 - **Maps or Yelp found by name alone**: after the collect, check the Yelp and Maps names and city match the brand. A mismatch is dropped from every panel and noted in the source line. When the city is unknown, write `none` in the `maps` column.
   - The Maps leader and nearby rows too: a chain's leader can come from another district. One outside the matched store's city is dropped from every panel and noted in the source line.
+- Several stores, an ads row that reads 0, Chrome that cannot start in a job, a wrong pack label: `references/audit-notes.md`.
 - On Windows set `PYTHONIOENCODING=utf-8` before running any script that prints captions.
 Then:
 - Copy the three most telling `phone_<key>.png` files to `<run>/shots/`.

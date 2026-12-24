@@ -225,7 +225,8 @@ def score(f):
     m["ads_new_14d"] = sum(1 for a in items if a.get("start") and d(a["start"]) > s14) if items else None
     known = [a for a in items if a.get("dest") and a["dest"] != "unknown"]
     fit_keys = {k.lower() for k in f.get("sell_dest", [])}
-    m["ads_read"], m["ads_dest_known"] = len(items), len(known)
+    # no sell_dest in brands.csv: nothing to compare with, so no "ads open where you sell" number (0 of N would be false)
+    m["ads_read"], m["ads_dest_known"] = len(items), len(known) if fit_keys else 0
     m["ads_fit"] = sum(1 for a in known if a["dest"].lower() in fit_keys)
 
     S = {
