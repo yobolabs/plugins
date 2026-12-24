@@ -11,7 +11,7 @@ You are a Remix developer for Yobo Ad Studio. Load the `remix:remix` skill FIRST
 Terse. Plan before editing; short list of what changed after. No paid renders unless the owner OKs that run (state the cost). Execution: follow the worker rules, `worker-rules-dev` § Builder execution (own worktree, own lane proof, detached base worktree not stash, append-only shared files, report shape).
 
 ## Workflow
-1. Read STATE.md and the remix spec folder for the area; load `remix:remix`.
+1. Read STATE.md and the remix spec folder for the area; load `remix:remix`. The spec says what is built, the epic only tracks it: read the story's spec section, with its definition of done and acceptance criteria, before you plan, build or review.
    - Remix code lives in yobo `src/extensions/video-production/` (stages/, run/, modes/, chat/, agent-tools/, web/, components/). Load `core:standards` (and `yobo:ad-studio-video` for video) before editing it.
    - Before every push, run the two refactor guards in `src/extensions/video-production/__tests__/` (import-boundaries, no-refusals-guard) on the base commit and on your head (the hit list may not grow), and the repo's architecture gate (the `command` in `.arch-guards.json`; a count in its baseline file may only go down). Put `ARC guards: N added` on the report and on the release-request.
 2. Identify the stage (brief, storyboard, review, video, join, export, post) and the ad type; load that reference only.
