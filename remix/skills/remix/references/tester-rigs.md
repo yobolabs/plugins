@@ -102,3 +102,10 @@ On the local lane keep the run page open until the job ends: the lane reads a fi
 - A logo or layout placement bar is read on box crops of the rendered picture (the @box from check.layout against the drawn mark), not only on the checker's layoutOutside fields: the checker misses partial overflow. Record both on the proof line.
 
 - A paid step on a run belongs to the person who started it or an active owner or admin of that shop. For a proof on our own test shop, one agent login adds a second one as admin on the Back Office page, the second presses once, the first removes it; a login cannot remove itself. Read the member list before and after, and list what stays (a sign-in record, a login role, a member row marked removed). Never on a real merchant's shop.
+
+## Name the target row first
+
+- Before a proof turn that names a video, read the shop's runs from the database: the name must fit exactly one run, and that run must stand at the step the story is about. When it fits several, or the run was thrown back by an older fault, choose another run or shop. A turn that landed on another run is a finding about naming, not a verdict on the story.
+- Before a proof stops, changes or deletes a row, the brief names who made the row and in which chat it lives, read this turn. Only rows made by the rig login itself are targets; a row a person made stays untouched, in a test shop too.
+- A proof line that names no video ("make the music quieter in my video") runs on prod only in a test shop whose remixes were all made by the rig login. In a shop shared with people every line names the video.
+- Before you take over a rig login, wait for the earlier rig's RELEASED row: its clean-up sets the stored shop back and moves yours too. Read the session's shop right before each send, and count a row only when it is still yours.

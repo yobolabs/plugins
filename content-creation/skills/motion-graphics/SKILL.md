@@ -66,7 +66,7 @@ Picture first, sound after the picture is locked. Re-timing the picture after so
 |---|---|---|
 | 2D code | Shapes, cards, UI, text, logos, devices | Remotion: `content-creation:remotion-overlays` → `src/motion/` (opaque mp4, full frame) |
 | Puppet | Existing illustrations brought to life | Remotion + cut-out layers with pivot rigs (`puppet-cutout`) |
-| 3D product | A physical product as the hero | Blender headless, driven by a Python script (`product-void-3d`); not installed on the Macs yet |
+| 3D product | A physical product as the hero | Blender headless, driven by a Python script (`product-void-3d`); installed on the main Mac mini (`which blender` elsewhere) |
 
 - Render a 480p draft first; look at a contact sheet (2 fps) before the full render.
 - **Check against the real product and the real app**, frame by frame: shape, buttons, colours, stems, text. 3D

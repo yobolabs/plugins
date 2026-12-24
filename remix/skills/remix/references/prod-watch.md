@@ -41,3 +41,4 @@ A Stop hook enforces rule 2 for sessions named `*prodwatch*` (chief-of-staff `ho
 ## Takeover: check the prodwatch job first
 
 - On takeover, run `launchctl list | grep remix-prodwatch` before trusting a quiet `alerts.log`. No pid means not running: `launchctl bootstrap gui/$(id -u) <plist>`, and keep the plist linked in `~/Library/LaunchAgents` so it loads after a reboot. A silent log with the job down hides every prod stall.
+- A make or edit that fails within a minute (`adapter_runtime_failed`) has no maker session: read `~/Library/Logs/job-intake.log` for the job id (spawned or REFUSED), then `~/.cadra-runner/jobs/<job>/spawn-fail-*.log`. `runner_unavailable`: read `remote_runners` (status, last_seen_at) and which Cadra API the environment points at. On prod it is harm: report it to the chief.
