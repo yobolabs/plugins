@@ -44,7 +44,7 @@ When `BRAND_DECK_PROXY_BASE` and `BRAND_DECK_JOB_CRED_FILE` are both set, the sk
 - Audit refused (unfunded job): read Instagram and Google Maps for free, signed out: `references/unfunded-free-read.md`.
 - Hosts can be set with `BRAND_DECK_SLIDES_BASE`, `BRAND_DECK_LIVE_BASE`, `BRAND_DECK_APIFY_BASE` (defaults are today's hosts). See `scripts/seams.py`.
 - **Videos: make the 3 videos (step 6.6) through the proxy.** It renders the clip (MAGI-2) and hosts the mp4 on a public https link. Per video:
-  1. the 9:16 start still: `"$BD_PY" scripts/gen.py <run> image v1-still --prompt-file F --aspect 9:16 --ref <photo url> ...`, then `finish.py image` with the logo as usual. Take its `--start` link from gen.py's `result url v1-still:` line (or `publish.upload()` the finished still).
+  1. the 9:16 start still: `"$BD_PY" scripts/gen.py <run> image v1-still --prompt-file F --aspect 9:16 --ref <photo url> ...`, then `finish.py image` with the logo as usual (a 9:16 still stays 1080x1920). `publish.upload()` the finished still: its link is `--start`. Logo against a push-in, sound on the clip, a clip that does not play: `references/audit-notes.md` § Clips.
   2. the clip: `"$BD_PY" scripts/gen.py <run> video v1 --prompt-file F --start <https still link> --duration 5`. It runs the ledger and the spend step, then polls until the mp4 is ready (each poll can take a minute; a clip takes 2 to 8 minutes, so work on other steps meanwhile) and saves `<run>/gen/raw/v1.mp4`.
   3. host: put the `result url v1:` link gen.py prints in `brand.json` `assets` for the video key (yobo already hosts it; do not run step 6.7's Higgsfield upload). Make the poster with `"$BD_PY" scripts/finish.py poster <run>/gen/raw/v1.mp4 <run>/gen/v1.jpg`.
   Only a refused or failed clip (gen.py exits with the reason) falls back to its poster image as the asset; say which and why in the report.
@@ -116,7 +116,7 @@ Copy the shape of the example files exactly.
 **`<run>/audit.json`**
 - `headline`: two parts. First the truth about their customers, then the problem (shown in the accent colour). Example: `["Guests love the food.", "Instagram went quiet."]`.
 - `panels`: exactly 3, each `{title, meta, phone_img: "shots/phone_instagram.png", rows: [3 rows]}`. A row is `{state: "ok"|"bad"|"unk", value, target, label, note, word}`. Only rows with a `target` count toward "N of M targets met". Use `word: true` when the value is words, not a number.
-- `diagnostic`: `{headline, cols: [3 column heads], unit, bars: [{name, stat, value}], cards: [4 x [icon, big number, one line]], source}`. One bar's `name` must equal the brand name exactly: that bar is highlighted. Card 2 is the highlighted one, so put the sharpest gap there. Keep column heads and card numbers short.
+- `diagnostic`: `{headline, cols: [3 column heads], unit, bars: [{name, stat, value}], cards: [4 x [icon, big number, one line]], source}`. One bar's `name` must equal the brand name exactly: that bar is highlighted. Card 2 is the highlighted one, so put the sharpest gap there. Keep card numbers short and the middle column head to about 5 letters (`Fans`, `Stars`): a longer one runs into the third head.
 - `market`: `{headline, cols: [5 heads], rows: [[5 cells]], insights: [3 x [icon, title, one line]], source}`. The brand's own row uses the exact brand name.
 - `source`: where and when, for example "Instagram, Google Maps and Yelp, read 15 December 2026."
 Leave `diagnostic` or `market` out only if there is truly no comparable data; the slide is then skipped.

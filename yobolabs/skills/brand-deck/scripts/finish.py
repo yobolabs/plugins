@@ -1,7 +1,7 @@
 """Finish generated assets so they are ready for the deck. No generation here, only local edits.
 
     python finish.py image  <in.png|jpg> <out.jpg> [--logo logo.png] [--pos br|bl|tr|tl|bc] [--logo-w 0.16]
-        -> 1080x1350 (4:5) JPEG, real logo pasted in the corner the prompt left empty
+        -> 1080x1350 (4:5) JPEG, or 1080x1920 when the source is a 9:16 still; real logo pasted in the corner the prompt left empty
     python finish.py video  <in.mp4> <out.mp4> [--logo logo.png] [--pos tl] [--end "Order at brand.com"]
         -> 1080x1920, H.264, no audio, web-ready; real logo on top; optional 1.5 s end card with one line of text
     python finish.py poster <in.mp4> <out.jpg>
@@ -32,12 +32,14 @@ def place(W, H, lw, lh, pos, m):
 
 
 def image(a):
-    im = cover(Image.open(a.src).convert("RGB"), 1080, 1350)
+    src = Image.open(a.src).convert("RGB")
+    H = 1920 if src.width / src.height < 0.6 else 1350   # a Reel start still keeps its top and bottom
+    im = cover(src, 1080, H)
     if a.logo:
         lg = Image.open(a.logo).convert("RGBA")
         lw = round(1080 * a.logo_w)
         lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
-        im.paste(lg, place(1080, 1350, lg.width, lg.height, a.pos, 48), lg)
+        im.paste(lg, place(1080, H, lg.width, lg.height, a.pos, 48), lg)
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     im.save(a.out, "JPEG", quality=90, optimize=True)
     print("wrote", a.out, im.size)
