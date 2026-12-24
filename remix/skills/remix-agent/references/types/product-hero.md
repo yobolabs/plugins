@@ -30,3 +30,7 @@ On a swap this usually means more than one thing changes: use the storyboard pip
 ## Worn apparel
 
 - Worn underwear or swimwear (on a person or a mannequin): Seedance can refuse the finished part as unsafe even when every input passed. After one such result, switch the part to Kling O3 + video with the ad's own (text-cleaned) shot as the motion reference, keeping the approved storyboard; rewording the inputs for Seedance does not change it.
+
+## Stick products (balm, lipstick)
+
+- A pale-pink or skin-tone stick is often refused by the video model's output check, even with no person in the shot; the picture model accepts it. Before a paid part, check whether the shot can be made in code from its storyboard picture (local warps for gel and bubbles, a lifted cap as its own layer). Keep the stick's cap on.
