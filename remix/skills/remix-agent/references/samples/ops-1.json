@@ -1,0 +1,82 @@
+{
+ "uploads": [
+  {
+   "opId": "11112222a1-join",
+   "role": "join_settings",
+   "file": "<job folder>/work/join-settings-1.json",
+   "mime": "application/json"
+  },
+  {
+   "opId": "11112222a1-sum",
+   "role": "summary",
+   "file": "<job folder>/work/summary-1.md",
+   "mime": "text/markdown"
+  },
+  {
+   "opId": "11112222a1-fin",
+   "role": "final",
+   "file": "<job folder>/candidate-1.mp4",
+   "mime": "video/mp4"
+  }
+ ],
+ "ops": [
+  {
+   "opId": "11112222a1-take",
+   "op": "addTake",
+   "unitId": "unit_1",
+   "assetId": "<assetId of the source in record-1.json>",
+   "tool": "ffmpeg",
+   "model": "code",
+   "prompt": "sample: the source as it is, sound 6 dB lower",
+   "requestId": "11112222a1-take"
+  },
+  {
+   "opId": "11112222a1-sel",
+   "op": "selectTake",
+   "unitId": "unit_1",
+   "takeId": "@11112222a1-take.takeId"
+  },
+  {
+   "opId": "11112222a1-rev",
+   "op": "addEditRev",
+   "rev": {
+    "base": "<assetId of the source in record-1.json>",
+    "fps": 30,
+    "segments": [
+     {
+      "segId": "seg_1",
+      "takeId": "@11112222a1-take.takeId",
+      "srcIn": 0,
+      "srcOut": 450,
+      "dstIn": 0,
+      "dstOut": 450,
+      "audio": "own",
+      "gainDb": -6
+     }
+    ],
+    "captions": [],
+    "overlays": [],
+    "mgSources": [],
+    "finish": {
+     "screens": []
+    }
+   }
+  },
+  {
+   "opId": "11112222a1-work",
+   "op": "setWorkingRev",
+   "revId": "@11112222a1-rev.revId"
+  },
+  {
+   "opId": "11112222a1-setsum",
+   "op": "setSummary",
+   "assetId": "@11112222a1-sum.assetId"
+  },
+  {
+   "opId": "11112222a1-addfin",
+   "op": "addFinal",
+   "assetId": "@11112222a1-fin.assetId",
+   "revId": "@11112222a1-rev.revId"
+  }
+ ]
+}

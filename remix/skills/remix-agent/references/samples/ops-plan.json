@@ -1,0 +1,36 @@
+{
+ "uploads": [],
+ "ops": [
+  {
+   "opId": "11112222a1-plan",
+   "op": "setPlan",
+   "scenes": [
+    {
+     "sceneId": "shot_1",
+     "from": 0,
+     "to": 210,
+     "kind": "motion",
+     "text": "",
+     "beats": []
+    },
+    {
+     "sceneId": "shot_2",
+     "from": 210,
+     "to": 450,
+     "kind": "motion",
+     "text": "",
+     "beats": []
+    }
+   ],
+   "units": [
+    {
+     "unitId": "unit_1",
+     "sceneIds": [
+      "shot_1",
+      "shot_2"
+     ]
+    }
+   ]
+  }
+ ]
+}
