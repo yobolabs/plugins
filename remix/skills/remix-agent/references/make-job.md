@@ -44,6 +44,8 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 - An ad that ends on the creator's own brand card or pack shot: load a trimmed copy holding only the shots the product plays in, so the lab plans and pays for those alone. Draw the end card (the merchant's logo) and a pack shot (the merchant's product photo, cut out) in code. `setPlan` still lists every measured shot of the full ad; the end units get code takes (`addTake{tool:"ffmpeg", model:"code"}`), so the export's cut list equals the ad's.
 - A make job with `facts.scriptPlan` and no source is a script start: the absent source is not a missing input. The lab has no script start, so give it the plan as a clip:
   1. For each plan scene draw a start and an end picture (lab step 3, "Draw a reference picture", the merchant's product photo ticked).
+     - Draw the start picture first, then the end picture with the start picture ticked first ("the same photograph as @Image1, <n> seconds later") and only the change described: set, light and hands stay.
+     - Several products in one picture: name each by its @Image number and its place in the frame, and say each is shown once. Named by words alone, one can be drawn twice and another left out.
   2. Join the start pictures in code, each held for its planned seconds with a slow zoom and quiet noise, and load that clip as the ad. The lab then reads the plan's scenes.
   3. Set each scene's storyboard to its start picture, pick its end picture, and write the Make words from the plan ("@Image1 is the first frame, @Image2 the last").
   4. The record needs no source: `setPlan` scenes are the plan's cuts, and `addEditRev` `base` is the uploaded final.
