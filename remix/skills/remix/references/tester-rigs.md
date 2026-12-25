@@ -79,6 +79,7 @@ Web login for a WhatsApp test phone's own org: mint a dev chat-entry link throug
 - A rig selects a product by the card's data-remix-tap (needs:r…) or the exact product name, never by position in the button list: org-switcher entries are buttons and a wrong click can switch the shared login's org.
 - A card that shows no buttons on web is read from the page's own history call (`/api/v1/copilot/webchat/main/history`): the card row needs contentRich (kind "buttons") and its remixId; a null contentRich is a payload fault, not a render fault. Report ids and keys only, never her text.
 - A choice-card tap fix (for example [Make ads]) is proven from a turn that makes the agent post that card, or a stored card: a plain "make ads" ask makes the agent start the ad set itself and post no card, so the fixed tap is never pressed. Check the card is on screen before the tap.
+- A proof of a button holds one run where another card is posted in a second chat between the offer and the tap: a button that works in one chat can be dead once a card lands in another. Read the action row after the tap, not only the reply.
 
 ## Theme Pack text-fit proofs need a new drafts run
 
