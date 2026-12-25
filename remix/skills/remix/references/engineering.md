@@ -623,6 +623,8 @@ credits per size, redo factor and margin are rate-card config rows (blank = `not
 
 ## Storyboard gate
 
+- A prompt list the picture model must draw holds only text to draw; places and rules stand in a sentence of their own, and the case with no text says so. Otherwise the note itself is drawn on the ad. Before a batch that changes picture prompts ships, look at one real picture with no words, one with some and one with all.
+
 - **The storyboard-first gate reads the same part groups as the planner.** Template runs store `plan.groups = []`. A gate that reads only the stored plan refuses every part as `unknown_part`. Read groups through the planner's helper (`groupsOf`: stored groups, else built from scenes).
 
 - Every paid video part passes the storyboard gate before it starts. Each remade scene needs an approved storyboard of that exact picture and a passed AI set review.
