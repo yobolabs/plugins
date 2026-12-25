@@ -89,6 +89,8 @@ A copy layer that does not fit at its floor size is left out and listed on the i
 
 ## Lane proofs read by the lane owner
 
+- Each proof set holds one run where the thing is named as a shop would say it (by its product or what happens in it, not by its title), and one where a second thing of the same kind is waiting or being made in another chat. Read the stored rows of both after the turn, not only the reply. A proof typed with the exact title passes where a shop's own words fail.
+
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
 
 On the local lane keep the run page open until the job ends: the lane reads a finished job back only on a page read, while prod reads it by itself. A job that stands at working after its session said DONE is that, not a fault, until the page has been open for a minute.
