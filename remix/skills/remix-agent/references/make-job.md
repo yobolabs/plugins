@@ -47,6 +47,7 @@ Load when a merchant orders a video from a ready ad (gallery, template or ad lin
 - A make job with `facts.scriptPlan` and no source is a script start: the absent source is not a missing input. The lab has no script start, so give it the plan as a clip:
   1. For each plan scene draw a start and an end picture (lab step 3, "Draw a reference picture", the merchant's product photo ticked).
      - Draw the start picture first, then the end picture with the start picture ticked first ("the same photograph as @Image1, <n> seconds later") and only the change described: set, light and hands stay.
+     - Draw the next scene's start picture with a picture of the scene before ticked; the words say what is new (distance, angle, what the hands hold) and that the product sits at the same place in the frame. With no product photo, nothing else keeps the product and the set the same across the cut.
      - Several products in one picture: name each by its @Image number and its place in the frame, and say each is shown once. Named by words alone, one can be drawn twice and another left out.
   2. Join the start pictures in code, each held for its planned seconds with a slow zoom and quiet noise, and load that clip as the ad. The lab then reads the plan's scenes.
   3. Set each scene's storyboard to its start picture, pick its end picture, and write the Make words from the plan ("@Image1 is the first frame, @Image2 the last").
