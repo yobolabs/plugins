@@ -12,6 +12,7 @@
 - [The master agent's system instruction](#the-master-agents-system-instruction)
 - [Teams](#teams)
 - [Auditing](#auditing)
+- [Team lead release cut](#team-lead-release-cut)
 
 The design question behind "one master chat agent that can do everything a growth
 marketer does — creative, Klaviyo, data, segmentation."
@@ -265,3 +266,7 @@ is on your own key".
 Order of work when the report is long: **descriptions → overlap → budget.** The
 first two gate the third's meaning, and overlap results are not trustworthy until
 descriptions pass.
+
+## Team lead release cut
+
+- **A team's lead needs a release cut after the team has its member rows.** A team root run loads the lead's deployed release; when that release does not pin the team, the run fails with `RELEASE_TEAM_NOT_PINNED`. A cut pins only teams where the agent has a `team_members` row with `is_lead`; creating a team with `leadAgentUuid` alone does not write that row. Order: create the team, set `memberAgentUuids` to include the lead (`teams.update`), cut and deploy a new release of the lead, then read back `snapshot.harness.teams`. Redeploying an already-deployed agent cuts nothing.

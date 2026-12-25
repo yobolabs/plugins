@@ -16,6 +16,8 @@
 - [Verified coverage gaps](#verified-coverage-gaps)
 - [Item routes take the uuid, not the numeric id](#item-routes-take-the-uuid-not-the-numeric-id)
 - [Fields no REST verb can set](#fields-no-rest-verb-can-set)
+- [Skill create example](#skill-create-example)
+- [Which verb update sends](#which-verb-update-sends)
 
 The **authoritative** create/update contract for each entity, taken from the
 server-side validators (`src/extensions/<entity>/schemas.ts` in cadra-web), not
@@ -417,3 +419,28 @@ real, bounds-checked field. Details in `roles.md` → *Structured output*.
   `INTERNAL_API_DATABASE_URL` as well as `DATABASE_URL` (privileged client); guard the DB host before writing.
 - A tool row inserted by raw SQL has no version until an UPDATE: see `cadra:agents` → `references/tools.md` →
   *A tool UPDATE mints a version by trigger*.
+
+## Skill create example
+
+### Skill
+
+A skill is a **prompt template** an agent can be granted. `template` is required —
+omitting it is a 400.
+Delete a skill by its uuid and read the row back (`references/entities.md`).
+
+```bash
+cadra skill create '{
+  "name": "Summarize Thread",
+  "description": "Condense a comment thread",
+  "template": "Summarize the following thread in {{maxBullets}} bullets:\n\n{{thread}}",
+  "inputs": ["thread", "maxBullets"],
+  "category": "content"
+}'
+```
+
+## Which verb update sends
+
+**`update` verb is not uniform across the API.** Most item routes implement
+**PUT**; `role`, `channel` and `remote-agent` implement PATCH; `board` implements
+neither. The helper sends the right one — hitting the wrong verb by hand returns
+a bare **405 with an empty body**.

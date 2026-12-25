@@ -88,6 +88,25 @@ cadra agent tools <id>                                        # what one agent c
 List payload shapes differ per entity (`items`, `configs`, a bare array). `find`
 and `apply` normalize this; raw `list` output does not.
 
+`list` tells you what is there; it does not tell you whether it is sound. The
+bundled auditor answers the second question — read-only, exit 1 on any error, so it
+doubles as a CI gate:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/skills/configure-cadra/scripts/audit.mjs"
+node "${CLAUDE_PLUGIN_ROOT}/skills/configure-cadra/scripts/audit.mjs" --json
+node "${CLAUDE_PLUGIN_ROOT}/skills/configure-cadra/scripts/audit.mjs" --only role-description,role-overlap
+```
+
+Eight checks over agents, roles, tools and teams: role description discipline,
+routing overlap, spawnability, prompt budget, tool legibility, dead agents,
+duplicate names, unresolvable model providers. The routing checks mirror
+cadra-web's own publish-time lint — same markers, same stopwords, same 0.50
+threshold — so a finding here is the finding the platform will report.
+
+Work the report in order: **descriptions → overlap → budget.** Overlap results are
+meaningless until descriptions pass (a role with no when-to-use never overlaps).
+
 ## Using this from Codex or a plain terminal
 
 The helper has no Claude-specific dependency. Point at the checked-out path:

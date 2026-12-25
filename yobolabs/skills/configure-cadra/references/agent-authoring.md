@@ -13,6 +13,8 @@
 - [Checklist before calling an agent done](#checklist-before-calling-an-agent-done)
 - [Cloning an existing agent](#cloning-an-existing-agent)
 - [New agents land in the creator's PERSONAL workspace](#new-agents-land-in-the-creators-personal-workspace)
+- [Skill triggers, output fields and workspaces](#skill-triggers-output-fields-and-workspaces)
+- [Create and deploy an agent](#create-and-deploy-an-agent)
 
 The API call is the easy part. This is what makes the agent actually work.
 
@@ -213,3 +215,40 @@ role created over REST shows up immediately while the agent from the same script
 does not.
 
 Pass `workspaceId` explicitly at create time to avoid it.
+
+## Skill triggers, output fields and workspaces
+
+- A new task kind whose instructions live in a skill reference gets ONE trigger line in the agent's root instruction ("A task that starts with <MARKER> …: activate skill <name> and follow references/<file>.md"), placed before any root rule that could answer that task first. Skills load just-in-time: without the trigger the agent never opens the reference. Prove it on dev by the run log showing activate_skill and a read of that file.
+
+- An AI function output field that the calling code reads goes in the output schema's `required` array (an empty list or null is a valid answer). An optional field is skipped by the model on most runs, and the code reads "not asked". After a schema change, read one real execution's response for the field before calling it live.
+
+- **A deployed agent is listed only in workspaces the viewer can reach.** An agent in another user's personal workspace stays out of a member's agent list even when deployed; move it to the org's default workspace (`agents.moveToWorkspace`) to share it. tRPC `agents.deploy` cuts a pinned release when release pins are on; `agents.undeploy` sets visibility draft and status DRAFT, so an undo that must keep ACTIVE also calls `agents.update {status:'ACTIVE'}`.
+  - Before a scripted config write with an org API key, check the agent's workspace type. A personal workspace is invisible to a userless key even when the agent is deployed; ask the owner to move it to the org default workspace (Agent > Settings > Workspace). Deploying does not help.
+
+## Create and deploy an agent
+
+### Agent
+
+```bash
+cadra agent create '{
+  "name": "Drafting Agent",
+  "agentType": "SPECIALIST",
+  "systemInstruction": "You draft social posts in the brand voice…",
+  "modelProvider": "google",
+  "modelId": "gemini-3-flash-preview",
+  "temperature": 0.7,
+  "maxTokens": 4096
+}'
+cadra agent deploy <id>          # REQUIRED — a draft agent is invisible to the runtime
+```
+
+`deploy` is a **two-call composite**: `POST /agents/{id}/publish` (visibility
+flip → `deployed` + status `ACTIVE`) then `POST /agents/{id}/deploy` (activate).
+The server's `/deploy` route only activates and 412s on a fresh agent, so calling
+it alone never works. Verify with `cadra agent get <id>` — you want
+`visibility: "deployed"` **and** `status: "ACTIVE"`.
+
+The identity field is **`systemInstruction`**, not `systemPrompt`.
+Read `references/agent-authoring.md` before writing one — it covers the
+system-instruction structure, model/provider resolution, capability wiring
+(skills/tools/KBs/connectors), teams, guardrails and structured output.

@@ -8,6 +8,7 @@
 - [Making results clickable — `viewPath`](#making-results-clickable--viewpath)
 - [Testing](#testing)
 - [Gotchas](#gotchas)
+- [Create a tool and its credential](#create-a-tool-and-its-credential)
 
 A tool is what lets an agent do something outside the model. Three
 `implementation` kinds; pick by how the capability is reached.
@@ -210,3 +211,28 @@ the shape.
   If it is newer, another session has an unreleased edit there and your PUT would overwrite it. Coordinate first.
 - To make a tool equal another environment's text, patch field by field: description, agentInstructions, schema, endpoint texts.
   Map hosts back to this environment. Never pin an older version instead: the next working-copy cut picks up the newer head again.
+
+## Create a tool and its credential
+
+### Tool
+
+- A rule the agent must act on goes in the tool's result text, not only its description. A description-only change did not change behaviour on 3 of 3 fresh dev chats. Test a description change on fresh chats before shipping; if behaviour does not change, move the rule into the result.
+
+```bash
+cadra tool create '{
+  "name": "Get Customer",
+  "implementation": "API",
+  "category": "EXTERNAL",
+  "endpoint": "https://api.example.com/customers/{id}",
+  "method": "GET",
+  "schema": { "type":"object", "properties": { "id": {"type":"string"} }, "required":["id"] },
+  "agentInstructions": "Use to fetch one customer by id. Do not call for lists."
+}'
+```
+
+`implementation` is `API | MCP | WEBHOOK`. Multi-endpoint tools, MCP servers,
+credential binding, and the `viewPath` link-enrichment contract are all in
+`references/tool-authoring.md`.
+
+- Creating a tool credential has no REST route: use tRPC `tools.createCredential` with a session cookie of an agent account whose active org is the target org (the session org decides the credential's org). Capture the cookie from the browser straight into a mode-600 file, inject it with secret-run, delete it after, and read back org_id before creating the tool.
+- Tools read their key from a `credentials` row (`authCredentialId`); AI functions read `providers`, and a `providers` row cannot back a tool. Before creating a tool on another environment, check that environment's `credentials` for the provider. If only a `providers` row holds the key, create a credentials row from the same vault key (compare by length and sha256 prefix, never by value) and record both undo steps: delete the tool, then the credential.

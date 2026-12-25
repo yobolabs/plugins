@@ -201,3 +201,7 @@ A tool pinned natively in a release can be absent from the agent belt (agent_too
 
 - Harness change on a prod agent: take `numbers` whole from the harness version the DEPLOYED release pins (not the harness head, which can hold an undeployed version), add the change, write it, then read the new harness version id from the DB (`harness_versions` newest for that harness) before the cut. Do not rely on a version id in the harnesses.update response.
 - A harness change: read the uuid from `harnesses` (by harness id), never from a run log title; `harnesses.update` writes a new harness_versions row. Ship it with `agents.cutRelease {base: {fromVersionId: <served>}, pinOverrides: [{kind: "harness", subjectId: <harness id>, versionId: <new harness_versions id>}], deploy: false}`, then check `getReleaseDiff` shows the harness pin only. A working_copy cut can return a release with no pins: never move a pointer to it.
+
+## Channel-profile cuts
+
+- Before a channel-profile cut, read the deployed cadra-web channel-profile schema for the field you change: the cut is validated by the web, not by the api or msg-api that consume it. A new shape ships its web schema change first.

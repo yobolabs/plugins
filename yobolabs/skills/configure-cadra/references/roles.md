@@ -9,6 +9,7 @@
 - [Structured output (`outputSchema`)](#structured-output-outputschema)
 - [Core roles (private, per-agent)](#core-roles-private-per-agent)
 - [Gotchas](#gotchas)
+- [Role create and structured output](#role-create-and-structured-output)
 
 A **role** is a reusable configuration for an agent — identity, method
 (system instruction), model settings, and a capability preset. Two distinct
@@ -272,3 +273,36 @@ listings; do not try to reuse or reassign one.
 ## Role tool text is frozen in the role lock
 
 Role tool text is frozen in the role lock (a "Role tool description, <tool>" prompt version). After a tool row PUT, re-promote the role so the lock picks up the new text, then read the lock.
+
+## Role create and structured output
+
+### Role
+
+A **role** is a reusable starter config that pre-fills a new agent, and (as a
+*product role*, `agentType: "ROLE"`) the unit a team spawns at runtime. Roles have
+their own versioning + golden-lock lifecycle — see `references/roles.md`.
+
+**Building one big agent with many roles?** Read
+`references/multi-role-agents.md` first — wear-vs-spawn, the prompt budget that
+caps how much one agent can hold, and the when-to-use / NOT-for description rule
+the platform gates on.
+
+A role description **must** carry both sections or the publish gate fails:
+
+```
+When to use: writing and iterating ad creative — headlines, body copy, image briefs.
+Not for: choosing WHO to send to (segmentation owns that) or sending in Klaviyo
+(lifecycle owns that).
+```
+
+```bash
+cadra role apply @roles/researcher.json
+cadra agent create '{"name":"Researcher #2","roleUuid":"<role-uuid>"}'
+```
+
+**Structured output on a role** is `outputSchema` on role create/update (object;
+`null` clears), bounds-checked on save, live for spawns only after promote. Live on dev
+and prod since 2026-09-21 (cadra-web p81); an origin without p81 drops it silently (200,
+nothing stored), so `cadra role get` after a write. In the app: Agents → Roles → open a
+role → **Output** tab. `references/roles.md` → *Structured output* has the limits, error
+codes, the Core-role rule and the app steps.
