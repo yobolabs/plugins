@@ -59,6 +59,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 ## Shipping and proving
 
+- A proof line on made ads or videos says what the tester saw in the picture itself: open every finished picture, not only the message, the row or the checker's verdict. Why: the checker passed ads with a black box round the logo.
+
 - A dev proof that shows a feature never fires: first read every config row and function key the code path reads (system_config rows, Cadra function keys) on dev and prod. A row missing on both means the feature has never run anywhere; decide the design (drop the dependency or ship the row with the release) before adding the row.
 
 - A change that deletes remix imports lowers the import-boundary counts: run `npx tsx src/extensions/remix/__tests__/import-boundaries.lower.ts` and commit the baseline in the same change (never raise it by hand). A rebase conflict in `import-boundaries.baseline.json`: take develop's file, run lower.ts again, commit.
