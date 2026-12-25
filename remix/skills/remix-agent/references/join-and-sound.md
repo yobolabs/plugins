@@ -122,6 +122,7 @@ After export the video posts through the Buffer / Hootsuite route; direct Instag
 
 ## Final QA
 
+- Measure the true peak on the finished MP4 too (`-af ebur128=peak=true`), not only silence. A peak well above the limiter's ceiling is a click that the AAC encoder added on a sharp sound, not a loud mix: do not lower the gain, encode the sound again with `-aac_coder fast -b:a 256k` (video stream copied) and measure again.
 - The audio check runs `ffmpeg -hide_banner -i <export> -af volumedetect -vn -f null -` at info level (never `-v error`, which hides the result); not silent = mean_volume above -60 dB.- A join built from an image sequence maps the frames and the ad's audio with `-shortest` omitted: audio a few ms shorter than the frames makes `-shortest` drop the last frame. Check `nb_frames` equals the ad's frame count.
 
 - An overlay added after the join (her logo, a badge, a caption) never covers our own mark. When she names only "the corner", use a corner the mark does not occupy and keep captions out of the mark's box.
