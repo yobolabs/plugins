@@ -5,6 +5,7 @@ Rules the team's own remixes proved (2+ posts or a seen result). Source and evid
 - Write counts in capitals with the layout ("EXACTLY SIX, three by two"); models over-fill.
 - On branded or embossed products write "plain, NO lettering" and avoid flat lays; they invite readable marks.
 - Keep only the clean 1-1.5 s of each generated clip; pours and stretches go wrong after about 2 s.
+- A first bite with the utensil out of frame: the start picture shows one small bite already held between the front teeth, the end picture shows the smile. Food near the mouth with nothing holding it makes the video model invent a hand. Draw the whole face, then crop in code to the mouth. Use plain lunch words: "bare", "lips parted" and "no clothing" get the picture refused as unsafe.
 - Read the reference ad's camera behaviour (cut length, light, lens, movement) and write it into every shot prompt.
 - Keep light fixtures and pop-out objects out of food prompts; a dark subject beside a dark tool merges into one shape.
 - One subject per cut, filling the frame; never a collage.
