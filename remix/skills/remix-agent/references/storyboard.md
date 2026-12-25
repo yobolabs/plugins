@@ -86,6 +86,7 @@ buildGroups), never storyboards. Do not re-raise this as a cost question.
 - Never the same product twice in one shot or ad (several items in the source: show ONE of the merchant's, or different catalog items); real-photo look, merchant's own photo first (R30).
 - When the new product has a different shape from the ad's product and a person holds it, draw a reference picture of the cast holding the new product first and pick it in that scene: "Put my product in the storyboard" draws from the ad's real frames, so the held product keeps the old silhouette, and redo notes do not fix held shots.
 - A drawn picture can come back with a transparent backdrop that shows as black. Read its channels (`magick identify`) and flatten it on the set's backdrop colour before the review; it is not a failed draw.
+- A product that lies, leans or hangs: the picture model draws its label upright again, whatever the words say. Cut the product out of the merchant's photo, turn and scale it, paste it into the scene picture in code, and send that guide as Image 1 with "change only the light, contact and set; keep the printing in this direction" and the turned photo as Image 2. Then read every printed word at full size: an end picture drawn from the start picture can lose a letter; paste the label back from the start picture when the product sits at the same place.
 
 ## Keyframe sheet
 
