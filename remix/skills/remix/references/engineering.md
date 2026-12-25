@@ -202,6 +202,8 @@ Music: `../remix-agent/references/join-and-sound.md` § Music.
 
 ## Who decides, budget, pricing (`../remix-agent/SKILL.md` P4)
 
+- **A word matcher in code never overrules what the owner agent named by id.** "No name matched" is not a no: a tool that checks which video, ad or picture she means reads her words against its title, its products and her own asking words, and when that finds nothing, the one the agent named stands. The next step in an answer never points at a thing she did not speak of. Why: the matcher knows exact names only, and it refused the right video four times in one chat.
+
 - **The remix lead decides; never ask the owner for sign-off on video work**.
   Architecture calls go to the agents lead's gate, template approval is the lead's QC check (frames, product right and
   real size, no other brand, no garbled faces/text), spend stays inside the day's budget. No paid third-party vendor
