@@ -72,6 +72,8 @@ No fit → say so in one line and offer the forward option (a fitting ready ad, 
 - [ ] Product is the product, shape and real size right (block when clearly wrong); its own logo clearly unreadable or another brand's mark = block; small drawing differences in a script logo pass
 - [ ] No drawn text, captions, logos; no old-brand logos, mascots or signs (block)
 - [ ] Anatomy and scale believable (block when broken)
+- [ ] Each prop is on the same hand, arm or side on every card of that person (block): the video draws both
+- [ ] No motion lines, blur rings or drawn trails (block): they come out as solid shapes; the prompt says the motion in words
 - [ ] Screens are a phone held by a character with a flat green screen (block)
 - [ ] Feeling, room, background people, framing as the brief says (pass/info: good enough wins)
 
