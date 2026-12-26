@@ -49,6 +49,8 @@ To judge an image-remix run, read `remix_runs.state.image` (`read.status`, `need
 
 A proof that needs a fresh run starts from a ready ad the org never used: "Use" on an ad whose latest run is unfinished reopens that run and no new owner turn fires; when the latest run is finished, Use opens a new run. Read the run id in the database. Find unused ads by `remix_runs.ready_ad_template_id` OR `state->>'templateId'` (the column alone is often empty), then pick a card whose `?preview=` id is not among them. The row counts only when the run's created_at is after the tap.
 
+A proof run is found by the chat it was started in, never as "the new one in the list": read `remix_runs` of the shop by `state.webChat.startedIn` (a video asked for in a side chat lives in Main Chat) or `state.conversationUuid`. So several scripts can run side by side in one shop, each in its own side chat and tab.
+
 A low-credit cancel proof starts from the Ad Library path (the run carries `adLibraryItemId`): its credit gate fires at reading time. A ready-ad Use in a low-credit org does not hit the gate at start and goes to needs.
 
 On Main Chat the first textarea can be the org switcher search. Select the chat composer by a textarea whose placeholder does not match search, confirm focus before typing, and after a typed ask read `users.current_org_id` to prove no org switch.
@@ -95,6 +97,7 @@ A copy layer that does not fit at its floor size is left out and listed on the i
 A lane proof whose bar is a DB row or log line names who reads it before the run starts: the lane owner holds the lane DB and logs (testers cannot read them). Ask for the read with the run id and tap time.
 
 On the local lane keep the run page open until the job ends: the lane reads a finished job back only on a page read, while prod reads it by itself. A job that stands at working after its session said DONE is that, not a fault, until the page has been open for a minute.
+- A look at what a worker writes (list, script, video) counts only for a run started after the captain's workers line, not after the web line: the two can be 15 minutes apart, and the old worker's text looks like a failed fix. Name both times on the proof line.
 - A FAIL on an old lane run names the row that caused it. Before it holds a cut, check two things: the current code can no longer make such a row, and a read-only count of that kind of row on prod. Both clear and the change itself passes: the cut goes, and the leftover is its own box. Rows on prod, or code that still makes them: it holds.
 
 ## Grading an ad ask
