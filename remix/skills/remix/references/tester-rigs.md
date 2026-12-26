@@ -98,6 +98,7 @@ A lane proof whose bar is a DB row or log line names who reads it before the run
 
 On the local lane keep the run page open until the job ends: the lane reads a finished job back only on a page read, while prod reads it by itself. A job that stands at working after its session said DONE is that, not a fault, until the page has been open for a minute.
 - A look at what a worker writes (list, script, video) counts only for a run started after the captain's workers line, not after the web line: the two can be 15 minutes apart, and the old worker's text looks like a failed fix. Name both times on the proof line.
+- A new button is proven by a real tap answered by the served agent, on the lane, at least twice. Tests call the tool the author had in mind; the agent may answer the same tap with `press_button`, `remix_job_post` or `remix_set`, and one of them can still follow an older rule. The test table holds the tap through each of them.
 - A FAIL on an old lane run names the row that caused it. Before it holds a cut, check two things: the current code can no longer make such a row, and a read-only count of that kind of row on prod. Both clear and the change itself passes: the cut goes, and the leftover is its own box. Rows on prod, or code that still makes them: it holds.
 
 ## Grading an ad ask
