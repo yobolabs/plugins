@@ -51,6 +51,7 @@ Decide from the reading, before the brief: people who SPEAK -> people-dialogue; 
 | Source ad is | Load |
 |---|---|
 | people on screen, speech or dialogue | `../remix-agent/references/types/people-dialogue.md` |
+| one continuous shot past several people, or a clip that goes on from an earlier one | `../remix-agent/references/types/one-take-people.md` (with people-dialogue) |
 | a product moving through shots, no people speaking | `../remix-agent/references/types/product-hero.md` |
 | fast cuts of stills held on beats | `../remix-agent/references/types/montage.md` |
 | video and stills mixed (keep/mine clips) | `../remix-agent/references/types/mixed.md` |

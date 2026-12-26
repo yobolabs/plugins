@@ -121,6 +121,16 @@ Picture models behave differently here; pick by what the shot needs:
 
 Never merge several people into one cast sheet for a model that can take them one by one.
 
+### A short request that worked (people videos)
+
+A worked example beside the full layout, not in its place; it comes from one video.
+1. ACTIVE REFERENCES: one line per storyboard picture ("@Image3, STORYBOARD, SHOT 3: one picture of this shot. Match its people, faces, clothes, framing, light."), then one line per named person ("@Image17, <NAME>: hair, skin, clothes").
+2. CORE RULES: four lines (look, people, nothing added, camera).
+3. SCENE: one paragraph (place, who wants what, mood).
+4. SHOTS: one line per shot: "SHOT 3 (4.2-6.3 s, @Image3): MEDIUM CLOSE-UP of <NAME>, place, feeling, one action, line if any."
+
+Written from the approved brief rows and cards only; words left over from the first reading are removed.
+
 ### Masters per camera setup: every shot is an edit of its master
 
 The fixed set and seat map are not enough on their own. Drawn one by one, each shot re-imagines the desks and seats

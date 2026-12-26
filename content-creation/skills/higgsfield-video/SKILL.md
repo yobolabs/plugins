@@ -132,7 +132,7 @@ invented screen. Method and checks: [references/screen-keying.md](references/scr
 | **Product storyboard** (the source's real frames, product swapped in by an image model, 1 paid picture per shot) | Real environment, light, angle, distance, where the subject is | — strongest layout reference we have |
 | Line-drawing storyboard traced from the source | Position and framing, as the step before the storyboard images | Sending to the video model alone — it carries the OLD subject's outline (a mouse came out with car taillights) and no colours, set or people (a whole part came back with wrong room colours and swapped cast) |
 | Cast (person) sheet | What each role's person looks like | Use before it is clean: logos, emblems or symbols on clothes are removed first, or they appear in every scene |
-| Video reference (the source ad or its shot) | Camera moves, cuts, timing | Looks — say "never how anything looks" |
+| Video reference (the source ad or its shot); not for a remix with new people, Fast Swap keeps its own rule | Camera moves, cuts, timing | Looks — say "never how anything looks" |
 | A "hero still" of the product in the scene | Nothing — dropped | It sets the opening framing and is copied as frame 1 |
 
 How to make each one, prompts included: `references/references-and-sheets.md`.
