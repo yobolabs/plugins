@@ -60,23 +60,24 @@ Decide from the reading, before the brief: people who SPEAK -> people-dialogue; 
 | ingredients turning into the product (making-of) | `../remix-agent/references/types/product-hero.md` "A making-of ad needs a real recipe" (any type) |
 | a no-footage motion ad (shapes, UI cards, text and logos morphing into each other) | see also `content-creation:motion-graphics` (built in code, no generation); this pipeline is unchanged |
 
-## References (load on demand)
+## References (load at the step named; the first status line names the pages read)
 
 | File | When |
 |---|---|
 | `references/lab.md` | every invocation: open the lab, drive it, who does what, lab defaults |
 | `../remix-agent/references/fast-swap.md` | "Just swap the product", templates, reuse, source download, swap allowed or not |
 | `../remix-agent/references/brief.md` | writing, rewriting or feeding the brief |
-| `../remix-agent/references/storyboard.md` | line drawings, storyboard cards, per-card fields. Required reading, in full, for any storyboard-stage change (with review.md and the lab manual) |
+| `../remix-agent/references/storyboard.md` | before the first picture, in full, with the type file; and for any storyboard-stage change (with review.md and the lab manual) |
+| `content-creation:higgsfield-video` | before the first video request: prompt layout, core rules |
 | `../remix-agent/references/review.md` | AI review, fit, benchmark verdicts, set check, code checks, known gaps |
-| `../remix-agent/references/join-and-sound.md` | joining parts, music, beats, export |
+| `../remix-agent/references/join-and-sound.md` | before the join: parts, music, beats, export |
 | `../remix-agent/references/whatsapp-journey.md` | tap ids, words, copy rows, buttons, problem solver, failure lines |
 | `references/engineering.md` | builders: shipping and proof rules, who decides, budget, pricing |
 | `references/code-map.md` | where each step runs in slides / yobo / msg-api / Cadra |
 | `references/learnings.md` | after every finished or failed paid remix: the learnings note + Remix KB upload |
 | `references/team-craft.md` | before writing stills or shot prompts and before paying for motion: craft rules the team's own builds proved |
 | `references/setup.md` | first use on a machine: connect the Remix KB MCP (nothing else) |
-| `../remix-agent/references/types/*.md` | one per ad type |
+| `../remix-agent/references/types/*.md` | the ad's own type, before the first picture |
 
 Related: `remix:ready-ads` (team: make a ready ad, QC saved ones), `yobo:ad-studio-video`, `yobo:whatsapp`, `yobo:social`, `yobo:messaging`; KB search "p131", "remix lab", "higgsfield gotchas".
 

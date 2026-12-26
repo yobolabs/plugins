@@ -4,7 +4,7 @@ Back to [SKILL.md](../SKILL.md). Read when deciding which pictures and videos to
 
 ## The ACTIVE REFERENCES block
 
-One line per reference: `<Image|Video N> — <TYPE> — <NAME>: <what it controls>. <what it must not do>.`
+One line per reference: `<@ImageN|@VideoN> — <TYPE> — <NAME>: <what it controls>. <what it must not do>.`
 Close the block with: "Preserve these exact bindings. References control their assigned roles; framing and
 camera movement follow the shot instructions."
 

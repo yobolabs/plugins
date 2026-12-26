@@ -72,7 +72,7 @@ CAMERA
 SHOT 1 (0–2 s): <size>, <height + position: head-on / side-on / three-quarter>, <distance>, <lens>; <subject size + place in frame>; <static camera, no movement | the move with direction + speed>.
 
 ACTION TIMING
-0–2 s SHOT 1 (Image 1, camera as in CAMERA). <action, second by second; subject's place in frame in brackets>.
+0–2 s SHOT 1 (@Image1, camera as in CAMERA). <action, second by second; subject's place in frame in brackets>.
 HARD CUT.
 2–16 s SHOT 2 …
 
@@ -100,7 +100,8 @@ Rules that came from failed runs — each one cost a paid video:
    Higgsfield model, Seedance included: bind each input ONCE in ACTIVE REFERENCES by input order (`@Image1` = first
    image, `@Image2` = second, `@Video1` = first video) with its name and job, then write `@Image1`, never "the
    reference image", "the product" or "Image 1", in every later line (action, camera, rules). Shared prompts from
-   template reels already use this form (`@Image1 visible in the breast pocket`).
+   template reels already use this form (`@Image1 visible in the breast pocket`). A named person gets their own tag
+   there and again in every shot line that shows them: a person only described in words comes out as somebody else.
 7. **No logo added in the video, never strip the product's own print.** End cards and logos are added in
    post-production (below), so no logo picture is sent as a video reference. The product's printed design (a can's
    label, a box's artwork) IS the product: "its own labels, logo and text stay exactly as in its pictures". Forbid
