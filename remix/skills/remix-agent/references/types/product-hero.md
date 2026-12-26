@@ -11,6 +11,9 @@ Back to [SKILL.md](../../SKILL.md). Load when a product moves through the shot(s
 - First frame exactness: pick the video model that opens on an exact frame; per-scene clips are allowed here (no voices).
 - The product stores one keyframe sheet per moving scene (moments = first frame, beat starts, stars, last frame). Known gap: a change over time with no beat or star (a colour change, a morph between items) is not planned as a moment, so the sheet misses it (builder map: `remix` skill `references/code-map.md`).
 - An ad whose trick recolours the product (a creature or effect turns it another colour): the merchant's product keeps its real colours in every frame. Move the change onto the ad's character or set, using a colour her product really has (P5): a recoloured product is a variant she never supplied.
+  - The merchant asks for the product itself in another colour on a finished video: do it (their words win) in code on the clean parts, before words, logo and panel are drawn. Use a 3D colour table (`lut3d`, made in OKLCh: new hue, the product's own chroma scaled, lightness nearly kept), so shape, texture and light stay exact and nothing is paid. On a plain black or neutral set no mask is needed; on a coloured set limit it to the product with a matte.
+    - Give near-neutral parts (flour, icing, highlights) a small chroma floor in the new hue: left neutral they look dirty beside a strong colour. Look at a large frame of each scene.
+    - Say in `done` that the product photo shows another colour and that the new colour exists only in this video.
 - Product sheet: turnaround from the merchant's own photos only, never a frame of the source ad.
 
 ## Making-of ads (ingredients turn into the product)
